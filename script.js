@@ -585,21 +585,21 @@ const spaceData = {
   },
   camera2: {
     kicker: 'Seconda camera',
-    title: 'Seconda camera · fino a 4 posti letto',
-    desc: 'La seconda camera è più flessibile ed è adatta a bambini, ragazzi o piccoli gruppi. I posti letto sono due lettini singoli e un letto a castello.',
+    title: 'Seconda camera · fino a 3 posti letto',
+    desc: 'La seconda camera è più flessibile ed è adatta a bambini, ragazzi o piccoli gruppi. I posti letto sono due lettini singoli e il letto alto del letto a castello.',
     photos: ['assets/camera-2-1.webp', 'assets/camera-2-2.webp', 'assets/camera-2-3.webp', 'assets/camera-2-4.webp'],
     items: [
       ['single_bed', '2 lettini singoli: 2 posti letto.'],
-      ['bedroom_child', 'Letto a castello: 2 posti letto, uno sopra e uno sotto.'],
+      ['bedroom_child', 'Letto a castello: solo il letto alto, 1 posto letto.'],
       ['family_restroom', 'Soluzione comoda per famiglie o gruppi fino a 5 ospiti totali.']
     ],
     en: {
       kicker: 'Second bedroom',
-      title: 'Second bedroom · sleeps up to 4',
-      desc: 'The second room is more flexible and suits children, teenagers or small groups. The sleeping spots are two single beds and a bunk bed.',
+      title: 'Second bedroom · sleeps up to 3',
+      desc: 'The second room is more flexible and suits children, teenagers or small groups. The sleeping spots are two single beds and the upper bunk of the bunk bed.',
       items: [
         ['single_bed', 'Two single beds: 2 sleeping spots.'],
-        ['bedroom_child', 'Bunk bed: 2 sleeping spots, one above the other.'],
+        ['bedroom_child', 'Bunk bed: upper bunk only, 1 sleeping spot.'],
         ['family_restroom', 'A comfortable setup for families or groups of up to 5 guests in total.']
       ]
     }
@@ -818,7 +818,7 @@ const T_EN = {
   'home.chipsAria': 'Key facts about the house',
   'home.ch1': '<span class="material-symbols-outlined">cottage</span> Entire home',
   'home.ch2': '<span class="material-symbols-outlined">groups</span> Up to 5 guests',
-  'home.ch3': '<span class="material-symbols-outlined">bed</span> 2 bedrooms · 4 beds',
+  'home.ch3': '<span class="material-symbols-outlined">bed</span> 2 bedrooms · 5 beds',
   'home.ch4': '<span class="material-symbols-outlined">shower</span> 1 bathroom',
   'home.ch5': '<span class="material-symbols-outlined">child_care</span> 1 cot on request',
   'home.pointsAria': 'Highlights for relaxation',
@@ -883,7 +883,7 @@ const T_EN = {
   'spazi.a2': 'Open details: Second bedroom',
   'spazi.t2': 'Second bedroom',
   'spazi.d2': '<strong>Two single beds</strong> and a bunk bed.',
-  'spazi.g3': 'Sleeps 4',
+  'spazi.g3': 'Sleeps 3',
   'spazi.g4': 'Great for families',
   'spazi.a3': 'Open details: Bathroom',
   'spazi.t3': 'Bathroom',
