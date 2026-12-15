@@ -7,7 +7,7 @@
     'cinema.subtitle': '<em>Your quiet corner in Salerno.</em>',
     'cinema.reserve': 'Choose your dates', 'cinema.tour': 'Come on in',
     'cinema.location': 'SALERNO, CAMPANIA · ITALY', 'cinema.entire': 'A home of your own',
-    'cinema.guests': 'Up to 6 guests', 'cinema.garden': 'Private garden', 'cinema.parking': 'Free parking',
+    'cinema.guests': 'Up to 5 guests', 'cinema.garden': 'Private garden', 'cinema.parking': 'Free parking',
     'cinema.caption': 'A little corner of green. Just for you.',
     'cinema.tourTitle': 'A look around Casa di Marco', 'cinema.tourNote': 'The full tour, at your own pace.',
     'cinema.close': 'Close tour', 'home.kicker': '01 / The pleasure of slowing down',

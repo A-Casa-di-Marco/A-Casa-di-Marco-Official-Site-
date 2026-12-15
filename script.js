@@ -246,10 +246,10 @@ if (todayBtn) {
 
 /* ---------------------------
    MODULO OSPITI + BAMBINI
-   massimo 6 persone totali
+   massimo 5 persone totali
 ---------------------------- */
 
-const MAX_TOTAL_GUESTS = 6;
+const MAX_TOTAL_GUESTS = 5;
 const MAX_COTS = 1;
 
 const adultsSelect = document.getElementById('adults');
@@ -591,7 +591,7 @@ const spaceData = {
     items: [
       ['single_bed', '2 lettini singoli: 2 posti letto.'],
       ['bedroom_child', 'Letto a castello: 2 posti letto, uno sopra e uno sotto.'],
-      ['family_restroom', 'Soluzione comoda per famiglie o gruppi fino a 6 ospiti totali.']
+      ['family_restroom', 'Soluzione comoda per famiglie o gruppi fino a 5 ospiti totali.']
     ],
     en: {
       kicker: 'Second bedroom',
@@ -600,7 +600,7 @@ const spaceData = {
       items: [
         ['single_bed', 'Two single beds: 2 sleeping spots.'],
         ['bedroom_child', 'Bunk bed: 2 sleeping spots, one above the other.'],
-        ['family_restroom', 'A comfortable setup for families or groups of up to 6 guests in total.']
+        ['family_restroom', 'A comfortable setup for families or groups of up to 5 guests in total.']
       ]
     }
   },
@@ -813,11 +813,11 @@ const T_EN = {
   'hero.scrollAria': 'Scroll to continue',
   'home.kicker': 'Welcome',
   'home.h2': 'Fresh, quiet, away from the chaos',
-  'home.p1': '<strong>A Casa di Marco</strong> is your retreat in Salerno: an entire home with a private garden, off-street parking and comfortable spaces for up to 6 guests.',
+  'home.p1': '<strong>A Casa di Marco</strong> is your retreat in Salerno: an entire home with a private garden, off-street parking and comfortable spaces for up to 5 guests.',
   'home.p2': 'After the sea, the centre and the Coast, you come back here to a calmer, cooler and more private place: ideal for breathing, sleeping well and setting off again with more energy.',
   'home.chipsAria': 'Key facts about the house',
   'home.ch1': '<span class="material-symbols-outlined">cottage</span> Entire home',
-  'home.ch2': '<span class="material-symbols-outlined">groups</span> Up to 6 guests',
+  'home.ch2': '<span class="material-symbols-outlined">groups</span> Up to 5 guests',
   'home.ch3': '<span class="material-symbols-outlined">bed</span> 2 bedrooms · 4 beds',
   'home.ch4': '<span class="material-symbols-outlined">shower</span> 1 bathroom',
   'home.ch5': '<span class="material-symbols-outlined">child_care</span> 1 cot on request',
@@ -971,7 +971,6 @@ const T_EN = {
   'disp.ad3': '3 adults',
   'disp.ad4': '4 adults',
   'disp.ad5': '5 adults',
-  'disp.ad6': '6 adults',
   'disp.lblChildren': 'Children',
   'disp.agesTitle': 'Children\u2019s ages',
   'disp.cot': 'I would like a cot for a child up to 3 years old, if available. Maximum 1 cot available.',
@@ -990,7 +989,7 @@ const T_EN = {
   'info.t1': 'Check-in and check-out',
   'info.d1': 'Check-in between 3:00 PM and 10:00 PM. Check-out by 10:00 AM.',
   'info.t2': 'Capacity',
-  'info.d2': 'Up to 6 guests. The cot is available on request and subject to availability.',
+  'info.d2': 'Up to 5 guests. The cot is available on request and subject to availability.',
   'info.t3': 'Breakfast',
   'info.d3': 'Breakfast is not included in the price, but can be requested for a supplement through a partner café.',
   'info.t4': 'City tax',
