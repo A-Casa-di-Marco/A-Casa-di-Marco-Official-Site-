@@ -586,22 +586,20 @@ const spaceData = {
   camera2: {
     kicker: 'Seconda camera',
     title: 'Seconda camera · fino a 4 posti letto',
-    desc: 'La seconda camera è più flessibile ed è adatta a bambini, ragazzi o piccoli gruppi. I posti letto sono distribuiti tra futon, lettino singolo e letto rialzato.',
-    photos: ['assets/camera-2-1.webp', 'assets/camera-2-4.webp', 'assets/camera-2-2.webp'],
+    desc: 'La seconda camera è più flessibile ed è adatta a bambini, ragazzi o piccoli gruppi. I posti letto sono due lettini singoli e un letto a castello.',
+    photos: ['assets/camera-2-1.webp', 'assets/camera-2-2.webp', 'assets/camera-2-3.webp', 'assets/camera-2-4.webp'],
     items: [
-      ['bed', 'Futon piazza e mezzo: può ospitare fino a 2 persone.'],
-      ['single_bed', 'Lettino singolo: 1 posto letto.'],
-      ['bedroom_child', 'Letto rialzato a castello: 1 posto letto.'],
+      ['single_bed', '2 lettini singoli: 2 posti letto.'],
+      ['bedroom_child', 'Letto a castello: 2 posti letto, uno sopra e uno sotto.'],
       ['family_restroom', 'Soluzione comoda per famiglie o gruppi fino a 6 ospiti totali.']
     ],
     en: {
       kicker: 'Second bedroom',
       title: 'Second bedroom · sleeps up to 4',
-      desc: 'The second room is more flexible and suits children, teenagers or small groups. The sleeping spots are spread across a futon, a single bed and a bunk bed.',
+      desc: 'The second room is more flexible and suits children, teenagers or small groups. The sleeping spots are two single beds and a bunk bed.',
       items: [
-        ['bed', '1.5-person futon: sleeps up to 2 people.'],
-        ['single_bed', 'Single bed: 1 sleeping spot.'],
-        ['bedroom_child', 'Bunk bed: 1 sleeping spot.'],
+        ['single_bed', 'Two single beds: 2 sleeping spots.'],
+        ['bedroom_child', 'Bunk bed: 2 sleeping spots, one above the other.'],
         ['family_restroom', 'A comfortable setup for families or groups of up to 6 guests in total.']
       ]
     }
@@ -884,7 +882,7 @@ const T_EN = {
   'spazi.g2': 'Cot on request',
   'spazi.a2': 'Open details: Second bedroom',
   'spazi.t2': 'Second bedroom',
-  'spazi.d2': '<strong>1.5-person futon</strong>, a single bed and a bunk bed.',
+  'spazi.d2': '<strong>Two single beds</strong> and a bunk bed.',
   'spazi.g3': 'Sleeps 4',
   'spazi.g4': 'Great for families',
   'spazi.a3': 'Open details: Bathroom',
