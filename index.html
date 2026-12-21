@@ -17,6 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="cinematic.css?v=phone-reveal-2" />
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="extras.css?v=1" />
 </head>
 
 <body>
@@ -58,6 +60,7 @@
           <a class="btn primary" href="#disponibilita"><span data-i18n="cinema.reserve">Scegli le tue date</span><span aria-hidden="true">↗</span></a>
           <button class="tour-trigger" type="button"><span class="play-circle" aria-hidden="true">▷</span><span data-i18n="cinema.tour">Entra, sei a casa</span></button>
         </div>
+        <p class="hero-trust"><span class="material-symbols-outlined" aria-hidden="true">star</span><span data-i18n="x.trust">4,88 su Airbnb · 9,0 su Booking · Superhost</span></p>
       </div>
       <div class="hero-footer"><span data-i18n="cinema.location">SALERNO, CAMPANIA · ITALIA</span><button id="videoToggle" type="button" aria-label="Riproduci video" aria-pressed="false"><span aria-hidden="true">▷</span> <span data-video-label>Riproduci</span></button></div>
       <a class="scroll-hint" href="#casa" aria-label="Scorri per continuare" data-i18n-aria="hero.scrollAria">
@@ -236,6 +239,19 @@
             <button class="btn primary" id="guideExplore" type="button" data-i18n="guide.explore" aria-haspopup="dialog" aria-controls="guideDialog">Sfoglia un esempio ↗</button>
             <span data-i18n="guide.note">La guida completa viene inviata agli ospiti.</span>
           </div>
+
+          <form class="lead-form" id="leadForm" novalidate>
+            <p class="lead-title" data-i18n="x.leadTitle">Ricevi la mini-guida di Salerno</p>
+            <p class="lead-sub" data-i18n="x.leadSub">Una selezione dei nostri indirizzi preferiti, via email. Prima di prenotare, per farti un’idea.</p>
+            <div class="lead-row">
+              <label class="sr-only" for="leadEmail" data-i18n="x.leadLabel">La tua email</label>
+              <input id="leadEmail" name="email" type="email" autocomplete="email" placeholder="nome@email.it" data-i18n-ph="x.leadPh" required>
+              <button class="btn primary" type="submit" data-i18n="x.leadBtn">Inviami la guida</button>
+            </div>
+            <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="lead-consent"><input type="checkbox" id="leadConsent" required><span data-i18n="x.leadConsent">Accetto di ricevere la guida e, ogni tanto, qualche novità da A Casa di Marco. Posso annullare l’iscrizione quando voglio.</span></label>
+            <p class="lead-status" id="leadStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
 
         <div class="phone-stage" role="group" aria-label="Anteprima della guida digitale" data-i18n-aria="guide.phoneLabel">
@@ -293,6 +309,30 @@
       </div>
     </section>
 
+    <section class="section for-section" id="ideale">
+      <div class="section-heading centered">
+        <span class="section-kicker" data-i18n="x.forKicker">Per chi è</span>
+        <h2 data-i18n="x.forH2">Una casa, tanti modi di viverla.</h2>
+      </div>
+      <div class="for-grid">
+        <article class="for-card">
+          <span class="material-symbols-outlined" aria-hidden="true">family_restroom</span>
+          <h3 data-i18n="x.for1h">In famiglia</h3>
+          <p data-i18n="x.for1p">Due camere, un letto a castello, culla su richiesta e un giardino privato dove i bambini possono giocare mentre voi vi riposate.</p>
+        </article>
+        <article class="for-card">
+          <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+          <h3 data-i18n="x.for2h">In coppia</h3>
+          <p data-i18n="x.for2p">Camera matrimoniale, ingresso indipendente e serate in giardino: la calma dopo una giornata tra costa e centro.</p>
+        </article>
+        <article class="for-card">
+          <span class="material-symbols-outlined" aria-hidden="true">luggage</span>
+          <h3 data-i18n="x.for3h">Per soggiorni lunghi</h3>
+          <p data-i18n="x.for3p">Cucina attrezzata, lavatrice nell’alloggio, Wi-Fi incluso e parcheggio: tutto quello che serve per sentirsi a casa anche per più settimane.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section around-section" id="posizione">
       <div class="section-heading centered">
         <span class="section-kicker" data-i18n="pos.kicker">Dove siamo</span>
@@ -300,70 +340,93 @@
         <p data-i18n="pos.p">Dalla città alla costa, dai templi greci ai borghi della Costiera: a sinistra dove siamo, a destra le distanze in auto dalla casa.</p>
       </div>
 
+      <div class="season-switch" role="group" aria-label="Stagione" data-i18n-aria="x.seasonAria">
+        <button type="button" data-season-pick="all" aria-pressed="true" data-i18n="x.seasonAll">Tutto l’anno</button>
+        <button type="button" data-season-pick="summer" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span><span data-i18n="x.seasonSummer">Estate</span></button>
+        <button type="button" data-season-pick="winter" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">ac_unit</span><span data-i18n="x.seasonWinter">Inverno</span></button>
+      </div>
+
       <div class="around-layout">
         <aside class="map-card">
           <h3 data-i18n="pos.mapH3">Zona Brignano, Salerno</h3>
-          <div class="map-embed" aria-label="Mappa zona A Casa di Marco" data-i18n-aria="pos.mapAria">
-            <iframe
-              title="Mappa zona A Casa di Marco" data-i18n-title="pos.mapAria"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Via%20Brignano%20Inferiore%2069%20Salerno&output=embed"></iframe>
+          <div class="map-embed interactive" id="stayMap" aria-label="Mappa interattiva dei dintorni" data-i18n-aria="x.mapAria">
+            <noscript><a href="https://www.google.com/maps/search/?api=1&query=Brignano%20Salerno" target="_blank" rel="noopener">Google Maps</a></noscript>
           </div>
+          <button type="button" class="map-reset" id="mapReset"><span class="material-symbols-outlined" aria-hidden="true">zoom_out_map</span><span data-i18n="x.mapAll">Mostra tutto</span></button>
           <p data-i18n="pos.mapNote">La posizione precisa viene confermata agli ospiti prima dell’arrivo.</p>
-          <a class="btn secondary full" href="https://www.google.com/maps/search/?api=1&query=Salerno%20Via%20Brignano%20Inferiore%2069" target="_blank" rel="noopener" data-i18n="pos.mapBtn">Apri zona su Google Maps</a>
+          <a class="btn secondary full" href="https://www.google.com/maps/search/?api=1&query=Brignano%20Salerno" target="_blank" rel="noopener" data-i18n="pos.mapBtn">Apri zona su Google Maps</a>
         </aside>
 
         <div class="around-grid">
-          <article class="around-item">
+          <article class="around-item" data-lat="40.6755" data-lng="14.7705" data-season="summer">
             <span class="around-num material-symbols-outlined" aria-hidden="true">beach_access</span>
             <span class="around-season" data-i18n="pos.i7s">Estate</span>
             <h3 data-i18n="pos.i7h">Il mare</h3>
             <p data-i18n="pos.i7p">In estate il mare è vicino: spiagge e lungomare di Salerno, a un breve tragitto in auto.</p>
             <span class="around-time" data-i18n="pos.i7t"><span class="material-symbols-outlined">directions_car</span> 4,1 km · ~10 min in auto</span>
           </article>
-          <article class="around-item">
+          <article class="around-item" data-lat="40.6786" data-lng="14.7590" data-season="winter">
             <span class="around-num material-symbols-outlined" aria-hidden="true">auto_awesome</span>
             <span class="around-season" data-i18n="pos.i8s">Inverno</span>
             <h3 data-i18n="pos.i8h">Luci d’Artista</h3>
             <p data-i18n="pos.i8p">In inverno il centro si accende con le Luci d’Artista: il percorso lungo Via Roma e il lungomare, da novembre a gennaio.</p>
             <span class="around-time" data-i18n="pos.i8t"><span class="material-symbols-outlined">directions_car</span> 4,1 km · ~9 min in auto</span>
           </article>
-          <article class="around-item">
+          <article class="around-item" data-lat="40.6806" data-lng="14.7594">
             <span class="around-num material-symbols-outlined" aria-hidden="true">location_city</span>
             <h3 data-i18n="pos.i1h">Centro storico e lungomare</h3>
             <p data-i18n="pos.i1p">Il cuore di Salerno: via dei Mercanti, la cattedrale e il lungomare tra caffè, ristoranti e passeggiate.</p>
             <span class="around-time" data-i18n="pos.i1t"><span class="material-symbols-outlined">directions_car</span> 2,7 km · ~10 min in auto</span>
           </article>
-          <article class="around-item">
+          <article class="around-item" data-lat="40.6753" data-lng="14.7220">
             <span class="around-num material-symbols-outlined" aria-hidden="true">palette</span>
             <h3>Vietri sul Mare</h3>
             <p data-i18n="pos.i2p">La porta della Costiera, famosa per le ceramiche colorate e il centro storico affacciato sul mare.</p>
             <span class="around-time" data-i18n="pos.i2t"><span class="material-symbols-outlined">directions_car</span> 7,9 km · ~15 min in auto</span>
           </article>
-          <article class="around-item">
+          <article class="around-item" data-lat="40.6340" data-lng="14.6027">
             <span class="around-num material-symbols-outlined" aria-hidden="true">landscape</span>
             <h3 data-i18n="pos.i3h">Costiera Amalfitana</h3>
             <p data-i18n="pos.i3p">Amalfi e Ravello, con i borghi sospesi tra montagna e mare, raggiungibili in auto.</p>
             <span class="around-time" data-i18n="pos.i3t"><span class="material-symbols-outlined">directions_car</span> 27,2 km · ~30 min in auto</span>
           </article>
-          <article class="around-item">
+          <article class="around-item" data-lat="40.4228" data-lng="15.0053">
             <span class="around-num material-symbols-outlined" aria-hidden="true">account_balance</span>
             <h3>Paestum</h3>
             <p data-i18n="pos.i4p">I templi greci meglio conservati d'Italia e il museo archeologico, nella piana del Sele.</p>
             <span class="around-time" data-i18n="pos.i4t"><span class="material-symbols-outlined">directions_car</span> 39,3 km · ~55 min in auto</span>
           </article>
-          <article class="around-item">
+          <article class="around-item" data-lat="40.7509" data-lng="14.4869">
             <span class="around-num material-symbols-outlined" aria-hidden="true">museum</span>
             <h3>Pompei</h3>
             <p data-i18n="pos.i5p">L'area archeologica sepolta dall'eruzione del 79 d.C.: case, botteghe e affreschi ancora leggibili.</p>
             <span class="around-time" data-i18n="pos.i5t"><span class="material-symbols-outlined">directions_car</span> 32 km · ~35 min in auto</span>
           </article>
-          <article class="around-item">
+          <article class="around-item" data-lat="40.2790" data-lng="14.9540">
             <span class="around-num material-symbols-outlined" aria-hidden="true">forest</span>
             <h3>Cilento</h3>
             <p data-i18n="pos.i6p">Costa selvatica, paesi in pietra e Parco Nazionale: l'alternativa più tranquilla alla Costiera.</p>
             <span class="around-time" data-i18n="pos.i6t"><span class="material-symbols-outlined">directions_car</span> 67,5 km · ~80 min in auto</span>
+          </article>
+        </div>
+      </div>
+      <div class="getaround">
+        <h3 data-i18n="x.moveH">Come muoversi</h3>
+        <div class="getaround-grid">
+          <article>
+            <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
+            <h4 data-i18n="x.move1h">In auto</h4>
+            <p data-i18n="x.move1p">Parcheggio interno gratuito. Centro e lungomare a circa 10 minuti, Costiera Amalfitana in circa 30.</p>
+          </article>
+          <article>
+            <span class="material-symbols-outlined" aria-hidden="true">directions_bus</span>
+            <h4 data-i18n="x.move2h">Senza auto</h4>
+            <p data-i18n="x.move2p">Siamo in una zona collinare e tranquilla: per il centro puoi usare taxi o bus urbani. Scrivici su WhatsApp e ti consigliamo la soluzione migliore per i tuoi orari.</p>
+          </article>
+          <article>
+            <span class="material-symbols-outlined" aria-hidden="true">directions_boat</span>
+            <h4 data-i18n="x.move3h">Gite senza guidare</h4>
+            <p data-i18n="x.move3p">Da Salerno partono, in stagione, i traghetti per Amalfi e Positano; i treni dalla stazione arrivano a Pompei e Paestum. Controlla sempre gli orari aggiornati.</p>
           </article>
         </div>
       </div>
@@ -535,6 +598,26 @@
       </div>
     </section>
 
+    <section class="section faq-section" id="faq">
+      <div class="section-heading centered">
+        <span class="section-kicker" data-i18n="x.faqKicker">Domande frequenti</span>
+        <h2 data-i18n="x.faqH2">Prima di prenotare</h2>
+      </div>
+      <div class="faq-list">
+        <details name="faq"><summary data-i18n="x.q1">A che ora posso arrivare e quando devo partire?</summary><p data-i18n="x.a1">L’arrivo è indicativamente dalle 15:00 alle 22:00; la partenza entro le 10:00. Se prevedi di arrivare più tardi, scrivici su WhatsApp.</p></details>
+        <details name="faq"><summary data-i18n="x.q2">Quante persone può ospitare la casa?</summary><p data-i18n="x.a2">Fino a 5 persone in totale, bambini inclusi: una camera matrimoniale e una seconda camera con due lettini singoli e un letto a castello. È disponibile 1 culla su richiesta.</p></details>
+        <details name="faq"><summary data-i18n="x.q3">C’è parcheggio?</summary><p data-i18n="x.a3">Sì, il parcheggio interno è gratuito e riservato agli ospiti.</p></details>
+        <details name="faq"><summary data-i18n="x.q4">Serve l’auto?</summary><p data-i18n="x.a4">Consigliamo l’auto per muoversi con più libertà. Senza auto è comunque possibile: taxi e bus urbani per il centro, treni e traghetti per le gite. Trovi qualche dettaglio nella sezione “Come muoversi”.</p></details>
+        <details name="faq"><summary data-i18n="x.q5">Come funziona la richiesta di prenotazione?</summary><p data-i18n="x.a5">Scegli le date nel calendario e invia il modulo: si apre WhatsApp con la tua richiesta già scritta. Non è una prenotazione automatica: ti confermiamo noi disponibilità e prezzo.</p></details>
+        <details name="faq"><summary data-i18n="x.q6">La colazione è inclusa?</summary><p data-i18n="x.a6">No, ma può essere richiesta con supplemento tramite un bar convenzionato. In casa trovi comunque cucina attrezzata, espresso e moka.</p></details>
+        <details name="faq"><summary data-i18n="x.q7">C’è la lavatrice?</summary><p data-i18n="x.a7">Sì, nel bagno dell’alloggio: utile per i soggiorni di più giorni.</p></details>
+        <details name="faq"><summary data-i18n="x.q8">Quanto costa la tassa di soggiorno?</summary><p data-i18n="x.a8">Il Comune di Salerno richiede 3,00 € a notte per persona; i bambini sotto i 12 anni non pagano. La tassa non è inclusa nel prezzo del soggiorno.</p></details>
+        <details name="faq"><summary data-i18n="x.q9">Dov’è esattamente la casa?</summary><p data-i18n="x.a9">Siamo a Salerno, nella zona collinare di Brignano. L’indirizzo preciso e le indicazioni per arrivare ti vengono inviati prima dell’arrivo.</p></details>
+        <!-- DA COMPLETARE (vedi NUOVE-FUNZIONI.md): animali, fumo, cancellazione, riscaldamento, Wi-Fi, check-in autonomo. -->
+      </div>
+      <p class="faq-more"><span data-i18n="x.faqMore">Un’altra domanda?</span> <a href="https://wa.me/393923064010?text=Ciao%2C%20ho%20una%20domanda%20su%20A%20Casa%20di%20Marco." target="_blank" rel="noopener" data-i18n="x.faqAsk">Scrivici su WhatsApp</a></p>
+    </section>
+
     <section class="section reviews-section" id="recensioni">
       <div class="section-heading centered">
         <span class="section-kicker" data-i18n="rec.kicker">Recensioni</span>
@@ -624,6 +707,11 @@
     <p>© <span id="currentYear"></span> A Casa di Marco</p>
   </footer>
 
+  <div class="mobile-cta" id="mobileCta" aria-hidden="true">
+    <a class="btn primary" href="#disponibilita" tabindex="-1"><span data-i18n="cinema.reserve">Scegli le tue date</span><span aria-hidden="true">↗</span></a>
+    <a class="mobile-cta-wa" href="https://wa.me/393923064010?text=Ciao%2C%20vorrei%20informazioni%20per%20un%20soggiorno%20ad%20A%20Casa%20di%20Marco." target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp" data-i18n-aria="wa.aria" tabindex="-1"><span class="material-symbols-outlined" aria-hidden="true">chat</span></a>
+  </div>
+
   <a class="floating-whatsapp" href="https://wa.me/393923064010?text=Ciao%2C%20vorrei%20informazioni%20per%20un%20soggiorno%20ad%20A%20Casa%20di%20Marco." target="_blank" rel="noopener" aria-label="Scrivi su WhatsApp" data-i18n-aria="wa.aria"><span class="material-symbols-outlined">chat</span></a>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -642,5 +730,6 @@
   <script src="script.js?v=photos-guide-1"></script>
   <script src="guide-demo.js?v=photos-guide-1"></script>
   <script src="cinematic.js?v=phone-reveal-1"></script>
+  <script src="extras.js?v=1" defer></script>
 </body>
 </html>
