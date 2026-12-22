@@ -1601,6 +1601,9 @@ main { width: 100%; margin: 0; padding: 0 0 70px; }
 .guide-demo-meta { font-size: 10px; color: var(--muted); }
 .guide-demo-card h4 { font-size: 16px; line-height: 1.4; color: var(--verde-dark); margin: 6px 0; }
 .guide-demo-card p { font-size: 12px; line-height: 1.6; color: var(--muted); }
+.guide-demo-locked { display: grid; gap: 10px; margin-top: 10px; opacity: .55; pointer-events: none; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.guide-demo-locked span { display: block; height: 56px; background: #fff; border: 1px solid rgba(58,90,64,.14); border-radius: 16px; }
+.guide-demo-locked span:last-child { height: 40px; }
 .guide-demo button:focus-visible, #guideExplore:focus-visible { outline: 3px solid var(--verde-dark); outline-offset: 3px; }
 @media (max-width: 480px) {
   .guide-demo { padding: 14px; height: 530px; }
