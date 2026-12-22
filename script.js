@@ -127,13 +127,15 @@ function renderCalendar() {
 
     if (ymd === selectedStart || ymd === selectedEnd) {
       cell.classList.add('selected');
+    } else if (selectedStart && selectedEnd && ymd > selectedStart && ymd < selectedEnd) {
+      cell.classList.add('in-range');
     }
 
     cell.disabled = isPast || isBusy;
-    cell.innerHTML = `
-      <span class="day-number">${day}</span>
-      <span class="day-state">${isPast ? tt('Passata', 'Past') : isBusy ? tt('Occupata', 'Busy') : availabilityLoaded ? tt('Libera', 'Free') : tt('Da verificare', 'Unconfirmed')}</span>
-    `;
+    const state = isPast ? tt('passata', 'past') : isBusy ? tt('occupata', 'busy') : availabilityLoaded ? tt('libera', 'free') : tt('da verificare', 'unconfirmed');
+    cell.textContent = day;
+    cell.setAttribute('aria-label', `${formatItalianDate(ymd)}, ${state}`);
+    if (cell.classList.contains('selected')) cell.setAttribute('aria-pressed', 'true');
 
     cell.addEventListener('click', () => selectDate(ymd));
     calendarGrid.appendChild(cell);
@@ -952,7 +954,7 @@ const T_EN = {
   'disp.legendAria': 'Calendar legend',
   'disp.free': '<i class="dot free"></i> Free',
   'disp.busy': '<i class="dot busy"></i> Busy',
-  'disp.past': '<i class="dot past"></i> Past',
+  'disp.sel': '<i class="dot sel"></i> Your dates',
   'disp.w1': 'Mon',
   'disp.w2': 'Tue',
   'disp.w3': 'Wed',
@@ -985,19 +987,6 @@ const T_EN = {
   'disp.phMsg': 'Tell us about any special requests',
   'disp.submit': 'Send request on WhatsApp',
   'disp.smallNote': 'This request is not an instant booking: we will confirm availability and price for you.',
-  'info.kicker': 'Good to know',
-  'info.h2': 'Useful information',
-  'info.t1': 'Check-in and check-out',
-  'info.d1': 'Check-in between 3:00 PM and 10:00 PM. Check-out by 10:00 AM.',
-  'info.t2': 'Capacity',
-  'info.d2': 'Up to 5 guests. The cot is available on request and subject to availability.',
-  'info.t3': 'Breakfast',
-  'info.d3': 'Breakfast is not included in the price, but can be requested for a supplement through a partner café.',
-  'info.t4': 'City tax',
-  'info.d4': 'Salerno municipality: \u20ac3.00 per person per night. Children under 12 stay free.',
-  'info.t5': 'Property code',
-  'info.t6': 'Guide and support',
-  'info.d6': 'Before and during your stay you get support via WhatsApp and access to the digital guide with local tips.',
   'rec.kicker': 'Reviews',
   'rec.h2': 'What guests appreciate',
   'rec.p': 'Original reviews published by guests on Booking and Airbnb.',

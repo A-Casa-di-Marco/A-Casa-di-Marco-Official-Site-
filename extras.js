@@ -23,8 +23,32 @@
     'x.for2p': 'Double bedroom, independent entrance and evenings in the garden: calm after a day between coast and city.',
     'x.for3h': 'For longer stays',
     'x.for3p': 'Equipped kitchen, washing machine in the flat, Wi-Fi included and parking: everything you need to feel at home for weeks.',
-    'x.seasonAria': 'Season', 'x.seasonAll': 'All year', 'x.seasonSummer': 'Summer', 'x.seasonWinter': 'Winter',
+    'x.seasonAria': 'What to see', 'x.monuments': 'Monuments', 'x.seasonAll': 'All year', 'x.seasonSummer': 'Summer', 'x.seasonWinter': 'Winter',
     'x.mapAria': 'Interactive map of the surroundings', 'x.mapAll': 'Show all',
+    'x.m1h': 'Salerno Cathedral', 'x.m1t': '<span class="material-symbols-outlined">directions_car</span> ~10 min by car',
+    'x.m1p': 'The 11th-century Norman cathedral: its colonnaded courtyard, mosaics and the crypt with the relics of St Matthew.',
+    'x.m2h': 'Arechi Castle', 'x.m2t': '<span class="material-symbols-outlined">directions_car</span> ~15 min by car',
+    'x.m2p': 'The medieval fortress above the city, with one of the widest views over the Gulf of Salerno.',
+    'x.m3h': 'Minerva’s Garden', 'x.m3t': '<span class="material-symbols-outlined">directions_car</span> ~15 min by car',
+    'x.m3p': 'The terraced botanical garden linked to Salerno’s medieval medical school, with healing plants and sea views.',
+    'x.m4h': 'San Pietro a Corte', 'x.m4t': '<span class="material-symbols-outlined">directions_car</span> ~10 min by car',
+    'x.m4p': 'The Lombard palace of Prince Arechi II, built above Roman baths.',
+    'x.m5h': 'Medieval aqueduct', 'x.m5t': '<span class="material-symbols-outlined">directions_car</span> ~10 min by car',
+    'x.m5p': 'The tall stone arches locals call the “Devil’s Bridges”.',
+    'x.m6h': 'Provincial Archaeological Museum', 'x.m6t': '<span class="material-symbols-outlined">directions_car</span> ~10 min by car',
+    'x.m6p': 'Finds from the area and the famous bronze head of Apollo, recovered from the sea.',
+    'x.m7h': 'Abbey of Cava', 'x.m7t': '<span class="material-symbols-outlined">directions_car</span> ~20 min by car',
+    'x.m7p': 'The Benedictine abbey founded in the 11th century, in the green hills of Cava de’ Tirreni.',
+    'x.m8h': 'Villa Rufolo, Ravello', 'x.m8t': '<span class="material-symbols-outlined">directions_car</span> ~40 min by car',
+    'x.m8p': 'The medieval villa whose gardens over the Coast inspired Wagner.',
+    'x.m9h': 'Amalfi Cathedral', 'x.m9t': '<span class="material-symbols-outlined">directions_car</span> ~35 min by car',
+    'x.m9p': 'The grand staircase, the mosaic façade and the Cloister of Paradise.',
+    'x.m10h': 'Herculaneum', 'x.m10t': '<span class="material-symbols-outlined">directions_car</span> ~50 min by car',
+    'x.m10p': 'The Roman town buried by Vesuvius: smaller than Pompeii, with houses still two storeys high.',
+    'x.m11h': 'Royal Palace of Caserta', 'x.m11t': '<span class="material-symbols-outlined">directions_car</span> ~60 min by car',
+    'x.m11p': 'Vanvitelli’s royal palace and its vast park with fountains and a waterfall, a UNESCO site.',
+    'x.m12h': 'Padula Charterhouse', 'x.m12t': '<span class="material-symbols-outlined">directions_car</span> ~75 min by car',
+    'x.m12p': 'The baroque UNESCO monastery, with one of the largest cloisters in the world.',
     'x.moveH': 'Getting around',
     'x.move1h': 'By car',
     'x.move1p': 'Free private parking. The old town and seafront are about 10 minutes away, the Amalfi Coast about 30.',
@@ -43,15 +67,18 @@
     'x.q4': 'Do I need a car?',
     'x.a4': 'We recommend a car for more freedom. It is still possible without one: taxis and city buses for the centre, trains and ferries for day trips. You will find some details under “Getting around”.',
     'x.q5': 'How does the booking request work?',
-    'x.a5': 'Pick your dates in the calendar and send the form: WhatsApp opens with your request already written. It is not an automatic booking: we confirm availability and price ourselves.',
+    'x.a5': 'Pick your dates in the calendar and see your quote straight away. Send the form: WhatsApp opens with your request already written. It is not an automatic booking: we confirm availability and price ourselves.',
     'x.q6': 'Is breakfast included?',
-    'x.a6': 'No, but it can be requested for an extra charge through a partner café. At home you will find an equipped kitchen, espresso and moka pot.',
+    'x.a6': 'No, but you can add it in the form: the extra charge appears in your quote. It is served at a partner café. At home you will find an equipped kitchen, espresso and moka pot.',
     'x.q7': 'Is there a washing machine?',
     'x.a7': 'Yes, in the flat’s bathroom: handy for stays of several days.',
     'x.q8': 'How much is the tourist tax?',
     'x.a8': 'The Municipality of Salerno charges €3.00 per person per night; children under 12 don’t pay. The tax is not included in the price of the stay.',
     'x.q9': 'Where exactly is the house?',
     'x.a9': 'We are in Salerno, in the hilly Brignano area. The exact address and directions are sent before your arrival.',
+    'x.q10': 'Will I get help during my stay?',
+    'x.a10': 'Yes, before and during your stay we are on WhatsApp. You also receive the digital guide with our local tips.',
+    'x.offer': 'Book direct: 15% off the Airbnb price',
     'x.faqMore': 'Another question?', 'x.faqAsk': 'Message us on WhatsApp'
   });
   const refreshI18n = () => { applyLang(); };
@@ -71,8 +98,13 @@
   function setSeason(next, fit = true) {
     season = next;
     seasonBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.seasonPick === next)));
-    items.forEach(el => { el.hidden = !!(el.dataset.season && next !== 'all' && el.dataset.season !== next); });
+    items.forEach(el => {
+      const { season: only, monument } = el.dataset;
+      el.hidden = next === 'monuments' ? !monument : (monument && monument !== 'both') || !!(only && next !== 'all' && only !== next);
+      el.style.order = next === 'monuments' && monument === 'both' ? '1' : '';
+    });
     syncMarkers();
+    document.querySelector('.around-grid')?.scrollTo({ left: 0 });
     if (fit) fitAll();
   }
   seasonBtns.forEach(b => b.addEventListener('click', () => setSeason(b.dataset.seasonPick)));
@@ -94,18 +126,25 @@
     });
   }
   function popupHtml(el) {
-    return `<div class="map-pop"><strong>${titleOf(el)}</strong><span>${timeOf(el)}</span></div>`;
+    return `<div class="map-pop"><strong>${titleOf(el)}</strong><span>${timeOf(el)}</span>${el.dataset.monument ? `<p>${el.querySelector('p').textContent}</p>` : ''}</div>`;
   }
+  // I monumenti fuori città restano sempre sulla mappa; quelli in centro, molto vicini fra loro, solo da zoom 14.
+  const pinVisible = (el) => !el.hidden || el.dataset.monument === 'out' || (el.dataset.monument === 'city' && map.getZoom() >= 14);
   function syncMarkers() {
     if (!map) return;
     items.forEach(el => {
       const mk = markers.get(el);
       if (!mk) return;
-      if (el.hidden) map.removeLayer(mk); else if (!map.hasLayer(mk)) mk.addTo(map);
+      if (!pinVisible(el)) map.removeLayer(mk); else if (!map.hasLayer(mk)) mk.addTo(map);
     });
   }
   function fitAll() {
     if (!map) return;
+    if (season === 'monuments') {
+      const city = items.filter(el => el.dataset.monument === 'city').map(el => [+el.dataset.lat, +el.dataset.lng]);
+      map.fitBounds(L.latLngBounds(city), { padding: [30, 30], maxZoom: 15 });
+      return;
+    }
     const pts = [[HOME.lat, HOME.lng], ...items.filter(el => !el.hidden && el.dataset.near !== 'far').map(el => [+el.dataset.lat, +el.dataset.lng])];
     // Per non rendere la casa minuscola, escludi i luoghi molto lontani dal riquadro iniziale.
     const near = pts.filter(([la, ln]) => Math.abs(la - HOME.lat) < 0.12 && Math.abs(ln - HOME.lng) < 0.16);
@@ -140,6 +179,7 @@
     // Ctrl/⌘ + scroll per zoomare, così la pagina non resta "intrappolata" nella mappa.
     mapEl.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); map.scrollWheelZoom.enable(); clearTimeout(initMap.t); initMap.t = setTimeout(() => map.scrollWheelZoom.disable(), 600); } }, { passive: false });
     map.on('popupclose', () => setActive(null));
+    map.on('zoomend', syncMarkers);
     syncMarkers(); fitAll();
     setTimeout(() => map.invalidateSize(), 250);
   }

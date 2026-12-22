@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="style.css?v=anteprima-1" />
   <link rel="stylesheet" href="cinematic.css?v=phone-reveal-2" />
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="extras.css?v=2" />
+  <link rel="stylesheet" href="extras.css?v=6" />
 </head>
 
 <body>
@@ -49,7 +49,7 @@
 
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
-        <picture><source media="(max-width: 700px)" srcset="assets/video/poster-mobile.jpg"><img src="assets/video/poster-desktop.jpg" alt="" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 700px)" srcset="assets/video/poster-mobile-giardino.jpg"><img src="assets/video/poster-desktop.jpg" alt="" fetchpriority="high"></picture>
         <video id="heroVideo" muted loop playsinline preload="none" tabindex="-1"></video>
       </div>
       <div class="hero-content">
@@ -60,6 +60,7 @@
           <a class="btn primary" href="#disponibilita"><span data-i18n="cinema.reserve">Scegli le tue date</span><span aria-hidden="true">↗</span></a>
           <button class="tour-trigger" type="button"><span class="play-circle" aria-hidden="true">▷</span><span data-i18n="cinema.tour">Entra, sei a casa</span></button>
         </div>
+        <p class="hero-offer"><span class="material-symbols-outlined" aria-hidden="true">sell</span><span data-i18n="x.offer">Prenota diretto: −15% sul prezzo Airbnb</span></p>
         <p class="hero-trust"><span class="material-symbols-outlined" aria-hidden="true">star</span><span data-i18n="x.trust">4,88 su Airbnb · 9,0 su Booking · Superhost</span></p>
       </div>
       <div class="hero-footer"><span data-i18n="cinema.location">SALERNO, CAMPANIA · ITALIA</span><button id="videoToggle" type="button" aria-label="Riproduci video" aria-pressed="false"><span aria-hidden="true">▷</span> <span data-video-label>Riproduci</span></button></div>
@@ -115,6 +116,76 @@
           <img loading="lazy" decoding="async" src="assets/giardino-12.webp" alt="Il giardino privato di A Casa di Marco" onerror="this.src='assets/placeholder.svg'">
           <figcaption data-i18n="cinema.caption">Un piccolo angolo verde. Solo per te.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="recensioni">
+      <div class="section-heading centered">
+        <span class="section-kicker" data-i18n="rec.kicker">Recensioni</span>
+        <h2 data-i18n="rec.h2">Cosa apprezzano gli ospiti</h2>
+        <p data-i18n="rec.p">Le recensioni originali pubblicate dagli ospiti su Booking e Airbnb.</p>
+      </div>
+
+      <div class="review-summary-grid">
+        <article class="review-score-card airbnb">
+          <span class="platform">Airbnb</span>
+          <strong data-i18n="rec.s1">4,88/5</strong>
+          <p data-i18n="rec.s1p">17 recensioni · Amato dagli ospiti · Superhost</p>
+        </article>
+        <article class="review-score-card booking">
+          <span class="platform">Booking</span>
+          <strong data-i18n="rec.s2">9,0/10</strong>
+          <p data-i18n="rec.s2p">15 recensioni · Wonderful</p>
+        </article>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid">
+        <article class="review-card">
+          <p>“Ci siamo sentiti come a casa, la host è stata gentilissima”</p>
+          <span data-i18n="rec.attrV">– Vincenzo, Italia · Booking</span>
+        </article>
+        <article class="review-card">
+          <p>“Un luogo dove ci si sente bene, lontano dai rumori della città. Tranquillità circondata da natura e fiori. Un luogo perfetto per visitare la costa. L'host è molto gentile, reattiva e discreta. Lo consigliamo al 100%.”</p>
+          <span>– Prisca · Airbnb</span>
+        </article>
+        <article class="review-card">
+          <p>“Very nice house with two bedrooms and lovely garden. There are all facilities that you need. We are feeling like at home.”</p>
+          <span>– Tijana, Serbia · Booking</span>
+        </article>
+        <article class="review-card">
+          <p>“Very nice hosts, cozy and quiet appartment outside the hustle and bustle of the city”</p>
+          <span data-i18n="rec.attrT">– Tobias, Svizzera · Booking</span>
+        </article>
+        <article class="review-card">
+          <p>“Wonderful and comfortable apartment with super helpful hosts who provide extra attention &amp; quality services”</p>
+          <span>– Rowena, Australia · Booking</span>
+        </article>
+        <article class="review-card">
+          <p>“On peut garer la voiture dans la cour, ce qui est très pratique. Endroit calme, sur les hauteurs de la ville de Salerne, avec vue sur la montagne.”</p>
+          <span data-i18n="rec.attrM">– Maria, Francia · Booking</span>
+        </article>
+        <article class="review-card">
+          <p>“Abbiamo trascorso un piacevole soggiorno a casa di Marco. L'alloggio era perfetto, pulito e accogliente. Siamo stati accolti molto bene da Asja, che è stata anche sempre reattiva quando avevo una domanda. Piccolo extra: una guida da scaricare con un sacco di buoni indirizzi e idee. Raccomando questo alloggio. Grazie Asja per aver reso il nostro soggiorno così piacevole.”</p>
+          <span>– Laura · Airbnb</span>
+        </article>
+        <article class="review-card">
+          <p>“A Casa di Marco è un posto molto affascinante, lontano dalla trafficata Costiera Amalfitana. Tranquillo, silenzioso, con un bellissimo giardino in cui ci riposavamo ogni sera, caldo, piacevole con il suono dei grilli. La casa è molto ben attrezzata con tutto il necessario. Asja ci ha accolto calorosamente e ci ha fatto dei regali già all'ingresso. Nelle vicinanze ci sono molti negozi e ristoranti. Lo consigliamo a tutti e ne conserveremo un ricordo affettuoso.”</p>
+          <span>– Michal · Airbnb</span>
+        </article>
+        <article class="review-card">
+          <p>“Stefania e Asja sono due host fantastiche. Sempre disponibili. È la seconda volta che soggiorniamo in questa abitazione e sicuramente ci ritorneremo. Casa accogliente e riservata. Stefania è stata anche bravissima ed efficientissima a risolvere un guasto in casa, dimostrandosi anche molto professionale e attenta ai suoi ospiti. Come detto, ritorneremo. Grazie”</p>
+          <span>– Gregory · Airbnb</span>
+        </article>
+      </div>
+
+      <button class="reviews-toggle" id="reviewsToggle" type="button" aria-expanded="false" aria-controls="reviewsGrid" hidden>
+        <span class="reviews-show" data-i18n="rec.showAll">Leggi tutte le recensioni</span>
+        <span class="reviews-hide" data-i18n="rec.showLess">Mostra meno</span>
+        <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+      </button>
+      <div class="review-links">
+        <a class="btn secondary" href="https://www.booking.com/Share-uQFGj4" target="_blank" rel="noopener" data-i18n="rec.seeB">Vedi su Booking</a>
+        <a class="btn secondary" href="https://www.airbnb.it/rooms/1181843855745217150" target="_blank" rel="noopener" data-i18n="rec.seeA">Vedi su Airbnb</a>
       </div>
     </section>
 
@@ -340,10 +411,11 @@
         <p data-i18n="pos.p">Dalla città alla costa, dai templi greci ai borghi della Costiera: a sinistra dove siamo, a destra le distanze in auto dalla casa.</p>
       </div>
 
-      <div class="season-switch" role="group" aria-label="Stagione" data-i18n-aria="x.seasonAria">
+      <div class="season-switch" role="group" aria-label="Cosa vedere" data-i18n-aria="x.seasonAria">
         <button type="button" data-season-pick="all" aria-pressed="true" data-i18n="x.seasonAll">Tutto l’anno</button>
         <button type="button" data-season-pick="summer" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span><span data-i18n="x.seasonSummer">Estate</span></button>
         <button type="button" data-season-pick="winter" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">ac_unit</span><span data-i18n="x.seasonWinter">Inverno</span></button>
+        <button type="button" data-season-pick="monuments" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span><span data-i18n="x.monuments">Monumenti</span></button>
       </div>
 
       <div class="around-layout">
@@ -390,13 +462,13 @@
             <p data-i18n="pos.i3p">Amalfi e Ravello, con i borghi sospesi tra montagna e mare, raggiungibili in auto.</p>
             <span class="around-time" data-i18n="pos.i3t"><span class="material-symbols-outlined">directions_car</span> 27,2 km · ~30 min in auto</span>
           </article>
-          <article class="around-item" data-lat="40.4228" data-lng="15.0053">
+          <article class="around-item" data-lat="40.4228" data-lng="15.0053" data-monument="both">
             <span class="around-num material-symbols-outlined" aria-hidden="true">account_balance</span>
             <h3>Paestum</h3>
             <p data-i18n="pos.i4p">I templi greci meglio conservati d'Italia e il museo archeologico, nella piana del Sele.</p>
             <span class="around-time" data-i18n="pos.i4t"><span class="material-symbols-outlined">directions_car</span> 39,3 km · ~55 min in auto</span>
           </article>
-          <article class="around-item" data-lat="40.7509" data-lng="14.4869">
+          <article class="around-item" data-lat="40.7509" data-lng="14.4869" data-monument="both">
             <span class="around-num material-symbols-outlined" aria-hidden="true">museum</span>
             <h3>Pompei</h3>
             <p data-i18n="pos.i5p">L'area archeologica sepolta dall'eruzione del 79 d.C.: case, botteghe e affreschi ancora leggibili.</p>
@@ -407,6 +479,78 @@
             <h3>Cilento</h3>
             <p data-i18n="pos.i6p">Costa selvatica, paesi in pietra e Parco Nazionale: l'alternativa più tranquilla alla Costiera.</p>
             <span class="around-time" data-i18n="pos.i6t"><span class="material-symbols-outlined">directions_car</span> 67,5 km · ~80 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.6805" data-lng="14.76" data-monument="city" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">church</span>
+            <h3 data-i18n="x.m1h">Duomo di Salerno</h3>
+            <p data-i18n="x.m1p">La cattedrale normanna dell’XI secolo: il quadriportico, i mosaici e la cripta con le reliquie di San Matteo.</p>
+            <span class="around-time" data-i18n="x.m1t"><span class="material-symbols-outlined">directions_car</span> ~10 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.68445" data-lng="14.75473" data-monument="city" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">castle</span>
+            <h3 data-i18n="x.m2h">Castello di Arechi</h3>
+            <p data-i18n="x.m2p">La fortezza medievale sopra la città, con una delle viste più ampie sul Golfo di Salerno.</p>
+            <span class="around-time" data-i18n="x.m2t"><span class="material-symbols-outlined">directions_car</span> ~15 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.68119" data-lng="14.75354" data-monument="city" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">local_florist</span>
+            <h3 data-i18n="x.m3h">Giardino della Minerva</h3>
+            <p data-i18n="x.m3p">L’orto botanico a terrazze legato alla Scuola Medica Salernitana, tra piante officinali e vista mare.</p>
+            <span class="around-time" data-i18n="x.m3t"><span class="material-symbols-outlined">directions_car</span> ~15 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.67959" data-lng="14.75749" data-monument="city" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">account_balance</span>
+            <h3 data-i18n="x.m4h">San Pietro a Corte</h3>
+            <p data-i18n="x.m4p">Il palazzo longobardo del principe Arechi II, costruito sopra terme romane.</p>
+            <span class="around-time" data-i18n="x.m4t"><span class="material-symbols-outlined">directions_car</span> ~10 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.6799" data-lng="14.76489" data-monument="city" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">architecture</span>
+            <h3 data-i18n="x.m5h">Acquedotto medievale</h3>
+            <p data-i18n="x.m5p">Gli alti archi in pietra che i salernitani chiamano “Ponti del Diavolo”.</p>
+            <span class="around-time" data-i18n="x.m5t"><span class="material-symbols-outlined">directions_car</span> ~10 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.67899" data-lng="14.76222" data-monument="city" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">museum</span>
+            <h3 data-i18n="x.m6h">Museo Archeologico Provinciale</h3>
+            <p data-i18n="x.m6p">I reperti del territorio e la celebre testa bronzea di Apollo, ritrovata in mare.</p>
+            <span class="around-time" data-i18n="x.m6t"><span class="material-symbols-outlined">directions_car</span> ~10 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.68213" data-lng="14.68993" data-monument="out" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">church</span>
+            <h3 data-i18n="x.m7h">Badia di Cava</h3>
+            <p data-i18n="x.m7p">L’abbazia benedettina fondata nell’XI secolo, immersa nel verde di Cava de’ Tirreni.</p>
+            <span class="around-time" data-i18n="x.m7t"><span class="material-symbols-outlined">directions_car</span> ~20 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.64867" data-lng="14.61266" data-monument="out" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">villa</span>
+            <h3 data-i18n="x.m8h">Villa Rufolo, Ravello</h3>
+            <p data-i18n="x.m8p">La villa medievale con i giardini affacciati sulla Costiera che ispirarono Wagner.</p>
+            <span class="around-time" data-i18n="x.m8t"><span class="material-symbols-outlined">directions_car</span> ~40 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.63446" data-lng="14.60343" data-monument="out" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">church</span>
+            <h3 data-i18n="x.m9h">Duomo di Amalfi</h3>
+            <p data-i18n="x.m9p">La scalinata, la facciata a mosaico e il Chiostro del Paradiso.</p>
+            <span class="around-time" data-i18n="x.m9t"><span class="material-symbols-outlined">directions_car</span> ~35 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.8046" data-lng="14.34729" data-monument="out" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">history_edu</span>
+            <h3 data-i18n="x.m10h">Ercolano</h3>
+            <p data-i18n="x.m10p">La città romana sepolta dal Vesuvio: più raccolta di Pompei, con case ancora su due piani.</p>
+            <span class="around-time" data-i18n="x.m10t"><span class="material-symbols-outlined">directions_car</span> ~50 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="41.07315" data-lng="14.3271" data-monument="out" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">crown</span>
+            <h3 data-i18n="x.m11h">Reggia di Caserta</h3>
+            <p data-i18n="x.m11p">Il palazzo reale di Vanvitelli e il grande parco con fontane e cascata, patrimonio UNESCO.</p>
+            <span class="around-time" data-i18n="x.m11t"><span class="material-symbols-outlined">directions_car</span> ~60 min in auto</span>
+          </article>
+          <article class="around-item" data-lat="40.33716" data-lng="15.65167" data-monument="out" hidden>
+            <span class="around-num material-symbols-outlined" aria-hidden="true">church</span>
+            <h3 data-i18n="x.m12h">Certosa di Padula</h3>
+            <p data-i18n="x.m12p">Il monastero barocco patrimonio UNESCO, con uno dei chiostri più grandi al mondo.</p>
+            <span class="around-time" data-i18n="x.m12t"><span class="material-symbols-outlined">directions_car</span> ~75 min in auto</span>
           </article>
         </div>
       </div>
@@ -488,7 +632,7 @@
           <div class="calendar-legend" aria-label="Legenda calendario" data-i18n-aria="disp.legendAria">
             <span data-i18n="disp.free"><i class="dot free"></i> Libera</span>
             <span data-i18n="disp.busy"><i class="dot busy"></i> Occupata</span>
-            <span data-i18n="disp.past"><i class="dot past"></i> Passata</span>
+            <span data-i18n="disp.sel"><i class="dot sel"></i> Le tue date</span>
           </div>
         </div>
 
@@ -584,22 +728,6 @@
       </div>
     </section>
 
-    <section class="section info-section">
-      <div class="section-heading centered">
-        <span class="section-kicker" data-i18n="info.kicker">Da sapere</span>
-        <h2 data-i18n="info.h2">Informazioni utili</h2>
-      </div>
-
-      <div class="info-grid">
-        <article class="info-card"><span><span class="material-symbols-outlined">schedule</span></span><h3 data-i18n="info.t1">Arrivo e partenza</h3><p data-i18n="info.d1">Arrivo indicativo dalle 15:00 alle 22:00. Partenza entro le 10:00.</p></article>
-        <article class="info-card"><span><span class="material-symbols-outlined">groups</span></span><h3 data-i18n="info.t2">Capienza</h3><p data-i18n="info.d2">Massimo 5 ospiti. La culla è disponibile su richiesta e secondo disponibilità.</p></article>
-        <article class="info-card"><span><span class="material-symbols-outlined">bakery_dining</span></span><h3 data-i18n="info.t3">Colazione</h3><p data-i18n="info.d3">La colazione non è inclusa nel prezzo, ma può essere richiesta con supplemento tramite bar convenzionato.</p></article>
-        <article class="info-card"><span><span class="material-symbols-outlined">receipt_long</span></span><h3 data-i18n="info.t4">Tassa di soggiorno</h3><p data-i18n="info.d4">Comune di Salerno: 3,00 € a notte per persona. I bambini sotto i 12 anni non pagano.</p></article>
-        <article class="info-card"><span><span class="material-symbols-outlined">badge</span></span><h3 data-i18n="info.t5">Codice struttura</h3><p>CIN: IT065116C2KBNNPOHQ.</p></article>
-        <article class="info-card"><span><span class="material-symbols-outlined">support_agent</span></span><h3 data-i18n="info.t6">Guida e assistenza</h3><p data-i18n="info.d6">Prima e durante il soggiorno ricevi supporto via WhatsApp e accesso alla guida digitale con consigli locali.</p></article>
-      </div>
-    </section>
-
     <section class="section faq-section" id="faq">
       <div class="section-heading centered">
         <span class="section-kicker" data-i18n="x.faqKicker">Domande frequenti</span>
@@ -610,84 +738,15 @@
         <details name="faq"><summary data-i18n="x.q2">Quante persone può ospitare la casa?</summary><p data-i18n="x.a2">Fino a 5 persone in totale, bambini inclusi: una camera matrimoniale e una seconda camera con due lettini singoli e un letto a castello. È disponibile 1 culla su richiesta.</p></details>
         <details name="faq"><summary data-i18n="x.q3">C’è parcheggio?</summary><p data-i18n="x.a3">Sì, il parcheggio interno è gratuito e riservato agli ospiti.</p></details>
         <details name="faq"><summary data-i18n="x.q4">Serve l’auto?</summary><p data-i18n="x.a4">Consigliamo l’auto per muoversi con più libertà. Senza auto è comunque possibile: taxi e bus urbani per il centro, treni e traghetti per le gite. Trovi qualche dettaglio nella sezione “Come muoversi”.</p></details>
-        <details name="faq"><summary data-i18n="x.q5">Come funziona la richiesta di prenotazione?</summary><p data-i18n="x.a5">Scegli le date nel calendario e invia il modulo: si apre WhatsApp con la tua richiesta già scritta. Non è una prenotazione automatica: ti confermiamo noi disponibilità e prezzo.</p></details>
-        <details name="faq"><summary data-i18n="x.q6">La colazione è inclusa?</summary><p data-i18n="x.a6">No, ma può essere richiesta con supplemento tramite un bar convenzionato. In casa trovi comunque cucina attrezzata, espresso e moka.</p></details>
+        <details name="faq"><summary data-i18n="x.q5">Come funziona la richiesta di prenotazione?</summary><p data-i18n="x.a5">Scegli le date nel calendario e vedi subito il preventivo. Invia il modulo: si apre WhatsApp con la tua richiesta già scritta. Non è una prenotazione automatica: ti confermiamo noi disponibilità e prezzo.</p></details>
+        <details name="faq"><summary data-i18n="x.q6">La colazione è inclusa?</summary><p data-i18n="x.a6">No, ma puoi aggiungerla nel modulo: il supplemento compare subito nel preventivo. È servita in un bar convenzionato. In casa trovi comunque cucina attrezzata, espresso e moka.</p></details>
         <details name="faq"><summary data-i18n="x.q7">C’è la lavatrice?</summary><p data-i18n="x.a7">Sì, nel bagno dell’alloggio: utile per i soggiorni di più giorni.</p></details>
         <details name="faq"><summary data-i18n="x.q8">Quanto costa la tassa di soggiorno?</summary><p data-i18n="x.a8">Il Comune di Salerno richiede 3,00 € a notte per persona; i bambini sotto i 12 anni non pagano. La tassa non è inclusa nel prezzo del soggiorno.</p></details>
         <details name="faq"><summary data-i18n="x.q9">Dov’è esattamente la casa?</summary><p data-i18n="x.a9">Siamo a Salerno, nella zona collinare di Brignano. L’indirizzo preciso e le indicazioni per arrivare ti vengono inviati prima dell’arrivo.</p></details>
+        <details name="faq"><summary data-i18n="x.q10">Ricevo assistenza durante il soggiorno?</summary><p data-i18n="x.a10">Sì, prima e durante il soggiorno ci trovi su WhatsApp. Ricevi anche la guida digitale con i nostri consigli locali.</p></details>
         <!-- DA COMPLETARE (vedi NUOVE-FUNZIONI.md): animali, fumo, cancellazione, riscaldamento, Wi-Fi, check-in autonomo. -->
       </div>
       <p class="faq-more"><span data-i18n="x.faqMore">Un’altra domanda?</span> <a href="https://wa.me/393923064010?text=Ciao%2C%20ho%20una%20domanda%20su%20A%20Casa%20di%20Marco." target="_blank" rel="noopener" data-i18n="x.faqAsk">Scrivici su WhatsApp</a></p>
-    </section>
-
-    <section class="section reviews-section" id="recensioni">
-      <div class="section-heading centered">
-        <span class="section-kicker" data-i18n="rec.kicker">Recensioni</span>
-        <h2 data-i18n="rec.h2">Cosa apprezzano gli ospiti</h2>
-        <p data-i18n="rec.p">Le recensioni originali pubblicate dagli ospiti su Booking e Airbnb.</p>
-      </div>
-
-      <div class="review-summary-grid">
-        <article class="review-score-card airbnb">
-          <span class="platform">Airbnb</span>
-          <strong data-i18n="rec.s1">4,88/5</strong>
-          <p data-i18n="rec.s1p">17 recensioni · Amato dagli ospiti · Superhost</p>
-        </article>
-        <article class="review-score-card booking">
-          <span class="platform">Booking</span>
-          <strong data-i18n="rec.s2">9,0/10</strong>
-          <p data-i18n="rec.s2p">15 recensioni · Wonderful</p>
-        </article>
-      </div>
-
-      <div class="reviews-grid" id="reviewsGrid">
-        <article class="review-card">
-          <p>“Very nice hosts, cozy and quiet appartment outside the hustle and bustle of the city”</p>
-          <span data-i18n="rec.attrT">– Tobias, Svizzera · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“Wonderful and comfortable apartment with super helpful hosts who provide extra attention &amp; quality services”</p>
-          <span>– Rowena, Australia · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“Very nice house with two bedrooms and lovely garden. There are all facilities that you need. We are feeling like at home.”</p>
-          <span>– Tijana, Serbia · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“On peut garer la voiture dans la cour, ce qui est très pratique. Endroit calme, sur les hauteurs de la ville de Salerne, avec vue sur la montagne.”</p>
-          <span data-i18n="rec.attrM">– Maria, Francia · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“Ci siamo sentiti come a casa, la host è stata gentilissima”</p>
-          <span data-i18n="rec.attrV">– Vincenzo, Italia · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“Abbiamo trascorso un piacevole soggiorno a casa di Marco. L'alloggio era perfetto, pulito e accogliente. Siamo stati accolti molto bene da Asja, che è stata anche sempre reattiva quando avevo una domanda. Piccolo extra: una guida da scaricare con un sacco di buoni indirizzi e idee. Raccomando questo alloggio. Grazie Asja per aver reso il nostro soggiorno così piacevole.”</p>
-          <span>– Laura · Airbnb</span>
-        </article>
-        <article class="review-card">
-          <p>“A Casa di Marco è un posto molto affascinante, lontano dalla trafficata Costiera Amalfitana. Tranquillo, silenzioso, con un bellissimo giardino in cui ci riposavamo ogni sera, caldo, piacevole con il suono dei grilli. La casa è molto ben attrezzata con tutto il necessario. Asja ci ha accolto calorosamente e ci ha fatto dei regali già all'ingresso. Nelle vicinanze ci sono molti negozi e ristoranti. Lo consigliamo a tutti e ne conserveremo un ricordo affettuoso.”</p>
-          <span>– Michal · Airbnb</span>
-        </article>
-        <article class="review-card">
-          <p>“Stefania e Asja sono due host fantastiche. Sempre disponibili. È la seconda volta che soggiorniamo in questa abitazione e sicuramente ci ritorneremo. Casa accogliente e riservata. Stefania è stata anche bravissima ed efficientissima a risolvere un guasto in casa, dimostrandosi anche molto professionale e attenta ai suoi ospiti. Come detto, ritorneremo. Grazie”</p>
-          <span>– Gregory · Airbnb</span>
-        </article>
-        <article class="review-card">
-          <p>“Un luogo dove ci si sente bene, lontano dai rumori della città. Tranquillità circondata da natura e fiori. Un luogo perfetto per visitare la costa. L'host è molto gentile, reattiva e discreta. Lo consigliamo al 100%.”</p>
-          <span>– Prisca · Airbnb</span>
-        </article>
-      </div>
-
-      <button class="reviews-toggle" id="reviewsToggle" type="button" aria-expanded="false" aria-controls="reviewsGrid" hidden>
-        <span class="reviews-show" data-i18n="rec.showAll">Leggi tutte le recensioni</span>
-        <span class="reviews-hide" data-i18n="rec.showLess">Mostra meno</span>
-        <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
-      </button>
-      <div class="review-links">
-        <a class="btn secondary" href="https://www.booking.com/Share-uQFGj4" target="_blank" rel="noopener" data-i18n="rec.seeB">Vedi su Booking</a>
-        <a class="btn secondary" href="https://www.airbnb.it/rooms/1181843855745217150" target="_blank" rel="noopener" data-i18n="rec.seeA">Vedi su Airbnb</a>
-      </div>
     </section>
 
     <section class="section contact-section" id="contatti">
@@ -706,7 +765,7 @@
 
   <footer class="footer">
     <p><strong>A Casa di Marco</strong> · Garden Cottage Escape · Salerno</p>
-    <p>© <span id="currentYear"></span> A Casa di Marco</p>
+    <p>© <span id="currentYear"></span> A Casa di Marco · CIN IT065116C2KBNNPOHQ</p>
   </footer>
 
   <div class="mobile-cta" id="mobileCta" aria-hidden="true">
@@ -729,10 +788,10 @@
     <video id="fullTour" controls playsinline preload="none" aria-label="Tour degli ambienti della casa"></video>
     <p data-i18n="cinema.tourNote">Il tour completo, al tuo ritmo.</p>
   </dialog>
-  <script src="script.js?v=preventivo-1"></script>
+  <script src="script.js?v=design-1"></script>
   <script src="preventivo.js?v=1"></script>
   <script src="guide-demo.js?v=anteprima-1"></script>
-  <script src="cinematic.js?v=phone-reveal-1"></script>
-  <script src="extras.js?v=2" defer></script>
+  <script src="cinematic.js?v=design-1"></script>
+  <script src="extras.js?v=5" defer></script>
 </body>
 </html>

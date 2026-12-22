@@ -38,6 +38,7 @@
 .pin.is-active { transform: scale(1.18); background: var(--gold); color: var(--verde-dark); }
 .map-pop strong { display: block; font: 500 17px/1.2 'Fraunces', Georgia, serif; color: var(--verde-dark); margin-bottom: 4px; }
 .map-pop span { display: block; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.map-pop p { margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: var(--verde-dark); }
 .leaflet-popup-content-wrapper { border-radius: 2px; }
 .leaflet-popup-content { margin: 12px 16px; }
 .around-item { position: relative; transition: background .25s, outline-color .25s; outline: 1px solid transparent; outline-offset: -1px; }
@@ -120,3 +121,85 @@
 .preventivo .preventivo-garanzia { margin-top: 8px; font-weight: 600; color: var(--verde); }
 .preventivo .preventivo-garanzia:first-child { margin-top: 0; }
 .preventivo .preventivo-nota { margin-top: 6px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+/* ===== Revisione design ===== */
+
+/* Offerta nella hero */
+.hero-offer { display: inline-flex; align-items: center; gap: 9px; margin-top: 30px; padding-bottom: 5px; border-bottom: 1px solid #e6cf9b88; color: #fff; font-size: 15px; font-weight: 500; }
+.hero-offer .material-symbols-outlined { font-size: 20px; color: #e6cf9b; }
+.hero-offer + .hero-trust { margin-top: 16px; }
+
+/* Calendario: numeri puliti, occupate in secondo piano, periodo scelto in verde */
+.calendar-nav-btn { background: transparent; border: 1px solid var(--line); box-shadow: none; font-weight: 400; font-size: 26px; width: 46px; height: 46px; }
+.calendar-nav-btn:hover { background: var(--verde-soft); }
+.calendar-title-wrap .mini-label { display: none; }
+.calendar-title-wrap h3 { font-size: 27px; font-weight: 400; }
+.chip-btn { width: auto; padding: 6px 0; background: none; border-radius: 0; border-bottom: 1px solid var(--gold); font-size: 13px; font-weight: 500; }
+.calendar-legend { width: auto; gap: 16px; font-size: 13px; font-weight: 400; }
+.dot { width: 14px; height: 14px; border-radius: 2px; }
+.dot.free { background: #fff; border: 1px solid #3a5a4066; }
+.dot.busy { background: linear-gradient(to top right, transparent 46%, #8b9386 46% 54%, transparent 54%) #e4e5dc; }
+.dot.sel { background: var(--verde); }
+.calendar-status { padding: 0; margin-bottom: 18px; background: none; border-radius: 0; font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--muted); }
+.weekday-row, .calendar-grid { gap: 5px; }
+.weekday-row { font-size: 12px; font-weight: 500; color: var(--muted); text-transform: none; }
+.day-cell { display: grid; place-items: center; min-height: 0; aspect-ratio: 1 / .92; padding: 0; border: 1px solid transparent; border-radius: 2px; box-shadow: none; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; text-align: center; transition: background .15s, border-color .15s; }
+.day-cell.free { background: #fff; border: 1px solid #3a5a4033; }
+.day-cell.free:hover { border-color: var(--verde); background: var(--verde-soft); }
+.day-cell.busy { background: #e4e5dc; color: #767e71; font-weight: 400; text-decoration: line-through; }
+.day-cell.past { background: transparent; color: #a3aa9d; font-weight: 400; }
+.day-cell.in-range { background: #cfdccb; border-color: #cfdccb; }
+.day-cell.selected, .day-cell.selected:hover { background: var(--verde); border-color: var(--verde); color: #fff; outline: 0; transform: none; }
+.day-cell:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Recensioni: tre in vista, le altre su richiesta */
+.reviews-grid.is-collapsed > .review-card:nth-child(n+4) { display: none; }
+.reviews-toggle:not([hidden]) { display: inline-flex; justify-self: center; align-items: center; gap: 10px; min-height: 46px; padding: 10px 18px; margin: 14px auto 0; background: transparent; border: 1px solid var(--line); border-radius: 2px; color: var(--verde-dark); cursor: pointer; }
+.reviews-toggle:hover { background: var(--verde-soft); }
+
+/* Leggibilità: descrizioni 15-16px, note e dettagli almeno 13px */
+.section-heading p, .reviews-section .section-heading p, .calm-copy p, .guide-copy p, .faq-list details p { font-size: 16px; line-height: 1.75; }
+.calm-copy .calm-points p, .space-card p, #servizi .feature-card p, .for-card p, .getaround p, .around-item p { font-size: 15px; line-height: 1.65; }
+.hero-text { font-size: 17px; }
+.btn, .hero-actions .btn, .tour-trigger, .review-links .btn, .request-card label, .season-switch button, .reviews-toggle:not([hidden]), .hero-trust, .faq-more, .lead-sub { font-size: 14px !important; }
+.stay-strip > div, .refuge-chips > span, .space-tags span, .guide-actions > span, .calendar-note, .small-note, .guest-limit-note, .around-time, .around-pin, .map-reset, .map-card p, .map-pop span, .map-pop p, .review-card span, .review-score-card p, .lead-consent, .lead-status, .footer, .preventivo .preventivo-nota { font-size: 13px !important; line-height: 1.6; }
+.section-kicker, .hero .eyebrow, .review-score-card .platform, .around-season { font-size: 12px; }
+.section-kicker, .hero .eyebrow { letter-spacing: 1.8px; }
+.nav-links a { font-size: 14px; }
+.hero-footer, #videoToggle { font-size: 12px; letter-spacing: .8px; }
+
+@media (max-width: 1100px) and (min-width: 861px) { .nav-links a { font-size: 12px; } }
+@media (max-width: 860px) {
+  .nav-links a { font-size: 16px; }
+  .reviews-grid.is-collapsed > .review-card:nth-child(n+3) { display: none; }
+}
+@media (max-width: 600px) {
+  .hero-offer { margin-top: 20px; }
+  .hero .eyebrow { margin-bottom: 18px; letter-spacing: 1.2px; }
+  .hero-text { font-size: 16px; margin: 16px 0 20px; }
+  .calendar-tools { justify-content: space-between; }
+  .calendar-legend { gap: 12px; }
+  .around-item p { font-size: 14px; }
+}
+
+/* Allineamenti e ritmo su telefono */
+.calendar-head { grid-template-columns: 46px minmax(0, 1fr) 46px; }
+#servizi .feature-card { align-self: start; align-content: start; }
+@media (max-width: 600px) {
+  .section { padding: 50px 0; }
+  .section-heading { margin-bottom: 24px; }
+  .calendar-head { grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 6px; }
+  .calendar-nav-btn { width: 40px; height: 40px; }
+  .calendar-title-wrap h3 { font-size: 23px; }
+  #servizi .feature-card { padding: 16px 0; }
+  .getaround { margin-top: 36px; padding-top: 30px; }
+  .around-pin { margin-top: 8px; text-align: left; }
+}
+/* Luoghi: fila da scorrere col dito su telefono */
+@media (max-width: 600px) {
+  .around-section .around-layout, .around-grid { min-width: 0; }
+  .around-layout > * { min-width: 0; }
+  .around-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #e6cf9b88 transparent; margin-right: -24px; padding-bottom: 12px; }
+  .around-item { flex: 0 0 76%; scroll-snap-align: start; padding: 20px 18px; }
+  .around-item p { font-size: 15px; }
+}

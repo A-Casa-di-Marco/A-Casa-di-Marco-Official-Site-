@@ -88,6 +88,10 @@
     toggle.firstElementChild.textContent = playing ? 'Ⅱ' : '▷';
     toggle.querySelector('[data-video-label]').textContent = playing ? tt('Pausa', 'Pause') : tt('Riproduci', 'Play');
   }
+  // Su telefono il filmato parte dal giardino e, ripetendosi, salta i primi secondi (cortile e facciata).
+  const GARDEN_START = 20, COURTYARD_END = 6.2;
+  hero.addEventListener('loadedmetadata', () => { hero.loop = !mobile.matches; if (mobile.matches) hero.currentTime = GARDEN_START; });
+  hero.addEventListener('ended', () => { hero.currentTime = COURTYARD_END; reconcile(); });
   async function playHero() {
     if (!hero.getAttribute('src')) hero.src = mediaPath('hero');
     try { await hero.play(); } catch { /* Poster remains visible when autoplay is unavailable. */ }
