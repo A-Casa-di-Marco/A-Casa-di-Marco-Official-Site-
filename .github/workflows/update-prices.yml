@@ -1,0 +1,54 @@
+name: Aggiorna prezzi
+
+on:
+  schedule:
+    - cron: '0 3 * * *'   # ogni giorno alle 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit di data/prezzi.json
+  pages: write      # richiesta di pubblicazione del sito
+
+concurrency:
+  group: update-prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - run: pip install -r scripts/requirements.txt
+
+      - name: Leggi i prezzi da Airbnb
+        run: python scripts/fetch_prices.py
+
+      - name: Salva solo se ci sono variazioni
+        id: commit
+        run: |
+          git add data/prezzi.json
+          if git diff --cached --quiet; then
+            echo "Nessuna variazione."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Aggiorna prezzi"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # I commit fatti con GITHUB_TOKEN possono non far ripartire GitHub Pages:
+      # la pubblicazione va chiesta esplicitamente.
+      - name: Pubblica il sito
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="style.css?v=anteprima-1" />
   <link rel="stylesheet" href="cinematic.css?v=phone-reveal-2" />
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="extras.css?v=1" />
+  <link rel="stylesheet" href="extras.css?v=2" />
 </head>
 
 <body>
@@ -568,7 +568,7 @@
             <label for="breakfastInterest" data-i18n="disp.lblBreakfast">Colazione</label>
             <select id="breakfastInterest">
               <option value="No" data-i18n="disp.brkNo">No, grazie</option>
-              <option value="Sì, vorrei informazioni" data-i18n="disp.brkYes">Sì, vorrei informazioni</option>
+              <option value="si" data-i18n="disp.brkYes">Sì, per tutti gli ospiti</option>
             </select>
           </div>
         </div>
@@ -576,8 +576,10 @@
         <label for="message" data-i18n="disp.lblMsg">Messaggio</label>
         <textarea id="message" rows="4" placeholder="Scrivi eventuali richieste particolari" data-i18n-ph="disp.phMsg"></textarea>
 
+        <div class="preventivo" id="preventivo" aria-live="polite" hidden></div>
+
         <button type="submit" class="btn primary full" data-i18n="disp.submit">Invia richiesta su WhatsApp</button>
-        <p class="small-note" data-i18n="disp.smallNote">La richiesta non è una prenotazione automatica: ti confermeremo noi disponibilità e prezzo. La tassa di soggiorno non è inclusa.</p>
+        <p class="small-note" data-i18n="disp.smallNote">La richiesta non è una prenotazione automatica: ti confermeremo noi disponibilità e prezzo.</p>
       </form>
       </div>
     </section>
@@ -727,7 +729,8 @@
     <video id="fullTour" controls playsinline preload="none" aria-label="Tour degli ambienti della casa"></video>
     <p data-i18n="cinema.tourNote">Il tour completo, al tuo ritmo.</p>
   </dialog>
-  <script src="script.js?v=photos-guide-1"></script>
+  <script src="script.js?v=preventivo-1"></script>
+  <script src="preventivo.js?v=1"></script>
   <script src="guide-demo.js?v=anteprima-1"></script>
   <script src="cinematic.js?v=phone-reveal-1"></script>
   <script src="extras.js?v=2" defer></script>

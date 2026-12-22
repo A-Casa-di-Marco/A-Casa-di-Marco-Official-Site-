@@ -420,7 +420,8 @@ if (bookingRequestForm) {
       childrenCount > 0 ? tt('Culla: ', 'Cot: ') + cotText : '',
       tt('Colazione: ', 'Breakfast: ') + breakfastInterest,
       tt('Vi ho trovati tramite: ', 'I found you via: ') + source,
-      message ? tt('Richieste: ', 'Requests: ') + message : ''
+      message ? tt('Richieste: ', 'Requests: ') + message : '',
+      ...(window.righePreventivo ? window.righePreventivo() : [])
     ].filter(Boolean).join('\n');
 
     window.open('https://wa.me/393923064010?text=' + encodeURIComponent(text), '_blank');
@@ -979,11 +980,11 @@ const T_EN = {
   'disp.srcOther': 'Other',
   'disp.lblBreakfast': 'Breakfast',
   'disp.brkNo': 'No, thank you',
-  'disp.brkYes': 'Yes, I would like information',
+  'disp.brkYes': 'Yes, for all guests',
   'disp.lblMsg': 'Message',
   'disp.phMsg': 'Tell us about any special requests',
   'disp.submit': 'Send request on WhatsApp',
-  'disp.smallNote': 'This request is not an instant booking: we will confirm availability and price for you. The city tax is not included.',
+  'disp.smallNote': 'This request is not an instant booking: we will confirm availability and price for you.',
   'info.kicker': 'Good to know',
   'info.h2': 'Useful information',
   'info.t1': 'Check-in and check-out',

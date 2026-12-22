@@ -107,3 +107,16 @@
   .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
   .mobile-cta { transition: none; }
 }
+
+/* Preventivo nel modulo di richiesta */
+.preventivo { margin-top: 20px; padding: 18px 20px; background: var(--cream); border: 1px solid var(--line); border-radius: 4px; color: var(--verde-dark); font-size: 14px; }
+.preventivo[hidden] { display: none; }
+.preventivo p { margin: 0; }
+.preventivo-riga { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; font-variant-numeric: tabular-nums; }
+.preventivo-riga span:last-child { white-space: nowrap; }
+.preventivo-piattaforme { color: var(--muted); }
+.preventivo-piattaforme span:last-child { text-decoration: line-through; }
+.preventivo .preventivo-totale { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 600; }
+.preventivo .preventivo-garanzia { margin-top: 8px; font-weight: 600; color: var(--verde); }
+.preventivo .preventivo-garanzia:first-child { margin-top: 0; }
+.preventivo .preventivo-nota { margin-top: 6px; font-size: 12px; line-height: 1.6; color: var(--muted); }
