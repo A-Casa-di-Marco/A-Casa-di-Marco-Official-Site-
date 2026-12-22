@@ -151,6 +151,7 @@ def detect_rules(client, calendar: dict, runs: list[list[date]]) -> dict:
     ]
     step = max(1, len(starts) // 6)
     samples = Counter()
+    rejected = []  # campioni scartati, per capire il motivo in caso di errore
 
     for start in starts[::step]:
         day = lambda n: start + timedelta(n)
@@ -162,6 +163,7 @@ def detect_rules(client, calendar: dict, runs: list[list[date]]) -> dict:
         short = gross(0, SHORT_STAY) if allows_short else 0
         week = client.quote(start, 7)
         if None in four + three + guests + [short, week]:
+            rejected.append(f"{start}: preventivi mancanti 4n={four} 3n={three} ospiti={guests} 2n={short} 7n={week}")
             continue
 
         nights = [four[n] - three[n + 1] for n in range(3)]
@@ -173,13 +175,14 @@ def detect_rules(client, calendar: dict, runs: list[list[date]]) -> dict:
         linear = steps == [0] * (included - 1) + [extra] * (MAX_GUESTS - included)
         weekly = round(week[1] / (week[0] - cleaning), 3)
         if cleaning < 0 or cleaning_short < 0 or extra < 0 or not linear or not 0 <= weekly < 0.6:
+            rejected.append(f"{start}: pulizie={cleaning}/{cleaning_short} ospiti={steps} settimana={weekly}")
             continue
         rule = (cleaning, cleaning_short, extra, included, weekly)
         samples[rule] += 1
         if samples[rule] == 2:
             break
     else:
-        raise FetchError(f"Costi fissi non determinabili con certezza: {dict(samples)}")
+        raise FetchError(f"Costi fissi non determinabili con certezza: {dict(samples)} {rejected[:2]}")
 
     return {
         "ospiti_inclusi": included,
@@ -288,12 +291,21 @@ def save_if_changed(data: dict, path: Path = OUTPUT) -> bool:
     return True
 
 
+def report_error(error: Exception) -> None:
+    message = f"{type(error).__name__}: {error}"[:1500]
+    print(f"ERRORE: {message}\nIl file dei prezzi precedente non è stato modificato.", file=sys.stderr)
+    if os.environ.get("GITHUB_ACTIONS"):
+        # Rende il motivo visibile nella pagina dell'esecuzione, senza aprire il log.
+        escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::error title=Lettura prezzi Airbnb::{escaped}")
+
+
 def main() -> int:
     try:
         data = build(Airbnb(), date.today())
         changed = save_if_changed(data)
     except Exception as error:
-        print(f"ERRORE: {error}\nIl file dei prezzi precedente non è stato modificato.", file=sys.stderr)
+        report_error(error)
         return 1
     print(f"{len(data['giorni'])} notti lette. {'File aggiornato.' if changed else 'Nessuna variazione.'}")
     return 0

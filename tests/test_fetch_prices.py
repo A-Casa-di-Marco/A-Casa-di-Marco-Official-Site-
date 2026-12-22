@@ -107,6 +107,13 @@ class Saving(unittest.TestCase):
                 self.assertEqual(fp.main(), 1)
             self.assertEqual(self.path.read_bytes(), before)
 
+    def test_error_is_shown_on_github(self):
+        with mock.patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}), mock.patch("sys.stderr"), \
+                mock.patch("builtins.print") as output:
+            fp.report_error(fp.FetchError("blocco 403\n100%"))
+        self.assertEqual(output.call_args.args[0],
+                         "::error title=Lettura prezzi Airbnb::FetchError: blocco 403%0A100%25")
+
 
 if __name__ == "__main__":
     unittest.main()
