@@ -203,3 +203,5 @@
   .around-item { flex: 0 0 76%; scroll-snap-align: start; padding: 20px 18px; }
   .around-item p { font-size: 15px; }
 }
+/* Giorno occupato selezionabile solo come partenza */
+.day-cell.checkout-only { border-style: dashed; border-color: var(--verde); }

@@ -120,10 +120,12 @@ function renderCalendar() {
     const ymd = toYMD(date);
     const isPast = date < today;
     const isBusy = occupiedDates.has(ymd);
+    // Il giorno in cui arriva un altro ospite è occupato di notte, ma al mattino si può partire.
+    const isCheckoutOnly = isBusy && selectedStart && !selectedEnd && ymd > selectedStart && !hasBusyDateBetween(selectedStart, ymd);
 
     const cell = document.createElement('button');
     cell.type = 'button';
-    cell.className = 'day-cell ' + (isPast ? 'past' : isBusy ? 'busy' : 'free');
+    cell.className = 'day-cell ' + (isPast ? 'past' : isCheckoutOnly ? 'free checkout-only' : isBusy ? 'busy' : 'free');
 
     if (ymd === selectedStart || ymd === selectedEnd) {
       cell.classList.add('selected');
@@ -131,9 +133,10 @@ function renderCalendar() {
       cell.classList.add('in-range');
     }
 
-    cell.disabled = isPast || isBusy;
-    const state = isPast ? tt('passata', 'past') : isBusy ? tt('occupata', 'busy') : availabilityLoaded ? tt('libera', 'free') : tt('da verificare', 'unconfirmed');
+    cell.disabled = isPast || (isBusy && !isCheckoutOnly);
+    const state = isPast ? tt('passata', 'past') : isCheckoutOnly ? tt('solo partenza', 'check-out only') : isBusy ? tt('occupata', 'busy') : availabilityLoaded ? tt('libera', 'free') : tt('da verificare', 'unconfirmed');
     cell.textContent = day;
+    if (isCheckoutOnly) cell.title = tt('Solo partenza', 'Check-out only');
     cell.setAttribute('aria-label', `${formatItalianDate(ymd)}, ${state}`);
     if (cell.classList.contains('selected')) cell.setAttribute('aria-pressed', 'true');
 
@@ -151,7 +154,7 @@ function selectDate(ymd) {
     if (checkoutInput) checkoutInput.value = '';
 
     if (calendarStatus) {
-      calendarStatus.textContent = tt('Arrivo selezionato. Ora scegli una data di partenza libera.', 'Check-in selected. Now choose a free check-out date.');
+      calendarStatus.textContent = tt('Arrivo selezionato. Ora scegli la data di partenza.', 'Check-in selected. Now choose your check-out date.');
     }
   } else {
     if (ymd <= selectedStart) {
