@@ -4,7 +4,7 @@
   // Posizione APPROSSIMATA della casa (zona Brignano). Il cerchio sulla mappa ha raggio ~450 m,
   // così l'indirizzo esatto non viene rivelato. Correggi lat/lng se il punto non cade nella zona giusta.
   const HOME = { lat: 40.7000, lng: 14.7850, radius: 450 };
-  // URL che riceve le email della guida (Google Apps Script, Formspree, ecc.). Vedi NUOVE-FUNZIONI.md.
+  // URL che riceve le email della newsletter (Google Apps Script, Formspree, ecc.). Vedi NUOVE-FUNZIONI.md.
   // Se vuoto, il form apre una email precompilata verso l'indirizzo qui sotto.
   const LEAD_ENDPOINT = '';
   const LEAD_FALLBACK_EMAIL = 'acasadimarco17@gmail.com';
@@ -12,10 +12,10 @@
   /* ---------- TRADUZIONI ---------- */
   Object.assign(T_EN, {
     'x.trust': '4.88 on Airbnb · 9.0 on Booking · Superhost',
-    'x.leadTitle': 'Get the Salerno mini-guide',
-    'x.leadSub': 'A selection of our favourite spots, by email. A little taste before you book.',
-    'x.leadLabel': 'Your email', 'x.leadPh': 'name@email.com', 'x.leadBtn': 'Send me the guide',
-    'x.leadConsent': 'I agree to receive the guide and the occasional update from A Casa di Marco. I can unsubscribe at any time.',
+    'x.leadTitle': 'Subscribe to our newsletter',
+    'x.leadSub': 'Exclusive discounts, news about the house and local events, straight to your inbox.',
+    'x.leadLabel': 'Your email', 'x.leadPh': 'name@email.com', 'x.leadBtn': 'Subscribe',
+    'x.leadConsent': 'I agree to receive the A Casa di Marco newsletter with discounts, news about the house and events. I can unsubscribe at any time.',
     'x.forKicker': 'Who it’s for', 'x.forH2': 'One home, many ways to enjoy it.',
     'x.for1h': 'As a family',
     'x.for1p': 'Two bedrooms, a bunk bed, a cot on request and a private garden where the kids can play while you rest.',
@@ -169,7 +169,7 @@
   function onLangChange() { if (map) { homeMarker.setPopupContent(`<div class="map-pop"><strong>A Casa di Marco</strong><span>${tt('La zona della casa', 'The house area')}</span></div>`); } }
   setSeason(defaultSeason(), false);
 
-  /* ---------- LEAD FORM ---------- */
+  /* ---------- NEWSLETTER FORM ---------- */
   const lead = document.getElementById('leadForm');
   if (lead) {
     const status = document.getElementById('leadStatus');
@@ -179,20 +179,20 @@
       const email = lead.elements.email.value.trim();
       if (lead.elements.company.value) return; // honeypot
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Controlla l’indirizzo email.', 'Please check the email address.', true);
-      if (!document.getElementById('leadConsent').checked) return say('Serve il tuo consenso per inviarti la guida.', 'We need your consent to send you the guide.', true);
+      if (!document.getElementById('leadConsent').checked) return say('Serve il tuo consenso per iscriverti alla newsletter.', 'We need your consent to subscribe you to the newsletter.', true);
       if (!LEAD_ENDPOINT) {
-        const subject = encodeURIComponent(tt('Richiesta mini-guida di Salerno', 'Salerno mini-guide request'));
-        const body = encodeURIComponent(tt(`Ciao, vorrei ricevere la mini-guida di Salerno.\nLa mia email: ${email}\nAccetto di ricevere novità da A Casa di Marco.`, `Hi, I'd like to receive the Salerno mini-guide.\nMy email: ${email}\nI agree to receive updates from A Casa di Marco.`));
+        const subject = encodeURIComponent(tt('Iscrizione newsletter A Casa di Marco', 'A Casa di Marco newsletter subscription'));
+        const body = encodeURIComponent(tt(`Ciao, vorrei iscrivermi alla newsletter di A Casa di Marco.\nLa mia email: ${email}\nAccetto di ricevere sconti, novità sulla casa ed eventi.`, `Hi, I'd like to subscribe to the A Casa di Marco newsletter.\nMy email: ${email}\nI agree to receive discounts, news about the house and events.`));
         location.href = `mailto:${LEAD_FALLBACK_EMAIL}?subject=${subject}&body=${body}`;
-        return say('Si apre la tua email: invia il messaggio e riceverai la guida.', 'Your email app is opening: send the message and you will get the guide.');
+        return say('Si apre la tua email: invia il messaggio per completare l’iscrizione.', 'Your email app is opening: send the message to complete your subscription.');
       }
       say('Invio in corso…', 'Sending…');
       try {
         const data = new FormData();
-        data.append('email', email); data.append('lang', LANG); data.append('source', 'mini-guida'); data.append('consent', 'yes');
+        data.append('email', email); data.append('lang', LANG); data.append('source', 'newsletter'); data.append('consent', 'yes');
         await fetch(LEAD_ENDPOINT, { method: 'POST', body: data, mode: 'no-cors' });
         lead.reset();
-        say('Grazie! Controlla la tua casella email.', 'Thank you! Check your inbox.');
+        say('Grazie! Iscrizione registrata.', 'Thank you! Your subscription is confirmed.');
       } catch (err) {
         say('Qualcosa non ha funzionato. Riprova o scrivici su WhatsApp.', 'Something went wrong. Try again or message us on WhatsApp.', true);
       }
