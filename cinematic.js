@@ -3,7 +3,7 @@
   Object.assign(T_EN, {
     'nav.spaces': 'The spaces', 'nav.reserve': 'Your stay ↗',
     'cinema.eyebrow': 'Private garden · Between city and coast',
-    'cinema.title': 'A Casa <span class="hero-name">di <em>Marco</em></span>',
+    'cinema.title': 'A Casa <span class="hero-name">di <em>Marco</em></span><span class="hero-suffix">Garden Cottage Escape</span>',
     'cinema.subtitle': '<em>Your quiet corner in Salerno.</em>',
     'cinema.reserve': 'Choose your dates', 'cinema.tour': 'Come on in',
     'cinema.location': 'SALERNO, CAMPANIA · ITALY', 'cinema.entire': 'A home of your own',

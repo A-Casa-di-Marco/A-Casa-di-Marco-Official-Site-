@@ -33,6 +33,7 @@ html[data-lang="it"] .lang-switch .lang-opt[data-lang-opt="it"], html[data-lang=
 .hero h1 { font-size: clamp(66px,7.3vw,108px); font-weight: 400; line-height: 1.04; letter-spacing: -4px; text-shadow: none; }
 .hero h1 em { font-weight: 400; color: #e6cf9b; }
 .hero-name { white-space: nowrap; }
+.hero h1 .hero-suffix { display: block; margin-top: .7rem; font-family: 'Poppins', sans-serif; font-size: clamp(10px, 1.05vw, 15px); font-weight: 500; letter-spacing: .34em; line-height: 1.5; text-transform: uppercase; color: rgba(255,255,255,.86); }
 .hero-text { max-width: 520px; font-size: 15px; line-height: 1.85; font-weight: 300; margin: 26px 0 32px; text-shadow: none; color: #fff; }
 .hero-actions { gap: 28px; margin: 0; justify-content: flex-start; align-items: center; }
 .btn { border-radius: 2px; font-weight: 500; font-size: 13px; min-height: 48px; padding: 14px 24px; gap: 16px; box-shadow: none; transition: background .2s, transform .2s; }
