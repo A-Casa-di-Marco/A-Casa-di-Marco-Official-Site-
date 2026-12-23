@@ -75,6 +75,15 @@ class Prices(unittest.TestCase):
 
 
 class Parsing(unittest.TestCase):
+    def test_discounted_subtotal_is_not_a_discount(self):
+        # Dai server negli USA (GitHub) Airbnb aggiunge il subtotale già scontato.
+        self.assertEqual(fp.parse_details({
+            "7 notti a 147,14\xa0€": "1030,00\xa0€",
+            "Sconto per i soggiorni settimanali": "-79,20\xa0€",
+            "Prezzo dopo lo sconto": "950,80\xa0€",
+            "Totale": "950,80\xa0€",
+        }), (1030.0, 79.2))
+
     def test_details(self):
         self.assertEqual(fp.parse_details({"3 notti a 139,33\xa0€": "418,00\xa0€"}), (418.0, 0.0))
         self.assertEqual(fp.parse_details({"8 notti a 131,00 €": "1.048,00 €",

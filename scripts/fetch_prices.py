@@ -68,7 +68,8 @@ def parse_details(details: dict) -> tuple[float, float]:
         if re.match(r"\d+\s+nott[ei]\s+a\s", label):
             gross = parse_euro(value)
         elif "sconto" in label.lower():
-            discount += abs(parse_euro(value))
+            # Solo gli importi negativi: "Prezzo dopo lo sconto" è un subtotale.
+            discount += max(0.0, -parse_euro(value))
     if gross is None:
         raise FetchError(f"Formato del preventivo non riconosciuto: {details}")
     return gross, discount
