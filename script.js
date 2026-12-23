@@ -918,7 +918,7 @@ const T_EN = {
   'modal.title': 'Space details',
   'pos.kicker': 'Where we are',
   'pos.h2': 'Between city, coast and history.',
-  'pos.p': 'From the city to the coast, from Greek temples to the villages of the Coast: on the left where we are, on the right the driving distances from the house.',
+  'pos.p': 'From the city to the coast, from Greek temples to the villages of the Coast, with driving distances from the house.',
   'pos.mapH3': 'Brignano area, Salerno',
   'pos.mapAria': 'Map of the A Casa di Marco area',
   'pos.mapNote': 'The exact address is confirmed to guests before arrival.',

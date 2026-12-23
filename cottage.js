@@ -1,7 +1,7 @@
 /* Direzione "cottage": cancello, tramonto, giro di casa, libro degli ospiti, giornata, cartolina. */
 (() => {
   Object.assign(T_EN, {
-    'c.sub': 'A cottage in the green, 10&nbsp;minutes from the centre of Salerno.', 'c.navGio': 'Plan your day',
+    'c.sub': 'A cottage in the green, 10&nbsp;minutes from the centre of Salerno.', 'c.navAltro': 'More', 'c.navGuida': 'Salerno guide', 'c.navFaq': 'FAQ', 'c.navCont': 'Contact', 'c.navGio': 'Plan your day',
     'c.paeAria': 'Where the house is', 'c.p1': 'Mountains', 'c.p1p': 'seen from the garden', 'c.p2': 'Home', 'c.p2p': 'in the green',
     'c.p3': 'Centre', 'c.p3p': '10 min by car', 'c.p4p': '15 min by car',
     'c.giroH': 'Take a look around', 'c.targhe': 'Choose a room', 'c.foto': 'See the photos',
@@ -226,6 +226,19 @@
     a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }, 'image/png'));
+
+  /* ---------- MENU: tendina "Altro" da computer ---------- */
+  const altro = $('navAltro'), altroBtn = $('navAltroBtn');
+  const apriAltro = (si) => { altro.classList.toggle('aperto', si); altroBtn.setAttribute('aria-expanded', String(si)); };
+  altroBtn.addEventListener('click', () => apriAltro(!altro.classList.contains('aperto')));
+  document.addEventListener('click', (e) => { if (!altro.contains(e.target) || e.target.closest('a')) apriAltro(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && altro.classList.contains('aperto')) { apriAltro(false); altroBtn.focus(); } });
+
+  /* ---------- "Come muoversi": sempre aperto da computer, si apre con un tocco da telefono ---------- */
+  const telefono = matchMedia('(max-width: 760px)'), muoversi = document.querySelectorAll('.getaround details');
+  const sistemaMuoversi = () => muoversi.forEach((d) => { d.open = !telefono.matches; d.firstElementChild.tabIndex = telefono.matches ? 0 : -1; });
+  telefono.addEventListener('change', sistemaMuoversi);
+  sistemaMuoversi();
 
   const tutto = () => aggiorna.forEach((f) => f());
   $('langSwitch').addEventListener('click', tutto);

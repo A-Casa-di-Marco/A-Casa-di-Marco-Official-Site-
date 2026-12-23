@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="cinematic.css?v=phone-reveal-2" />
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="extras.css?v=7" />
-  <link rel="stylesheet" href="cottage.css?v=7" />
+  <link rel="stylesheet" href="cottage.css?v=14" />
 </head>
 
 <body>
@@ -51,6 +51,16 @@
         <a href="#spazi" data-i18n="nav.spaces">Gli spazi</a>
         <a href="#giornata" data-i18n="c.navGio">Che giornata vuoi?</a>
         <a href="#posizione" data-i18n="nav.dove">Dove siamo</a>
+        <div class="nav-altro" id="navAltro">
+          <button type="button" id="navAltroBtn" aria-expanded="false" aria-controls="navAltroLista"><span data-i18n="c.navAltro">Altro</span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></button>
+          <div class="nav-altro-lista" id="navAltroLista">
+            <a href="#recensioni" data-i18n="c.libroH">Il libro degli ospiti</a>
+            <a href="#guida" data-i18n="c.navGuida">Guida di Salerno</a>
+            <a href="#servizi" data-i18n="nav.servizi">Servizi</a>
+            <a href="#faq" data-i18n="c.navFaq">Domande frequenti</a>
+            <a href="#contatti" data-i18n="c.navCont">Contatti</a>
+          </div>
+        </div>
         <a href="#disponibilita" class="nav-cta" data-i18n="nav.reserve">Il tuo soggiorno ↗</a>
       </div>
 
@@ -298,7 +308,7 @@
       <div class="section-heading centered">
         <span class="section-kicker" data-i18n="pos.kicker">Dove siamo</span>
         <h2 data-i18n="pos.h2">Tra città, costa e storia.</h2>
-        <p data-i18n="pos.p">Dalla città alla costa, dai templi greci ai borghi della Costiera: a sinistra dove siamo, a destra le distanze in auto dalla casa.</p>
+        <p data-i18n="pos.p">Dalla città alla costa, dai templi greci ai borghi della Costiera, con le distanze in auto dalla casa.</p>
       </div>
 
       <div class="season-switch" role="group" aria-label="Cosa vedere" data-i18n-aria="x.seasonAria">
@@ -448,19 +458,22 @@
         <h3 data-i18n="x.moveH">Come muoversi</h3>
         <div class="getaround-grid">
           <article>
-            <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
-            <h4 data-i18n="x.move1h">In auto</h4>
-            <p data-i18n="x.move1p">Parcheggio interno gratuito. Centro e lungomare a circa 10 minuti, Costiera Amalfitana in circa 30.</p>
+            <details open>
+              <summary><span class="material-symbols-outlined" aria-hidden="true">directions_car</span><h4 data-i18n="x.move1h">In auto</h4></summary>
+              <p data-i18n="x.move1p">Parcheggio interno gratuito. Centro e lungomare a circa 10 minuti, Costiera Amalfitana in circa 30.</p>
+            </details>
           </article>
           <article>
-            <span class="material-symbols-outlined" aria-hidden="true">directions_bus</span>
-            <h4 data-i18n="x.move2h">Senza auto</h4>
-            <p data-i18n="x.move2p">Siamo in una zona collinare e tranquilla: per il centro puoi usare taxi o bus urbani. Scrivici su WhatsApp e ti consigliamo la soluzione migliore per i tuoi orari.</p>
+            <details open>
+              <summary><span class="material-symbols-outlined" aria-hidden="true">directions_bus</span><h4 data-i18n="x.move2h">Senza auto</h4></summary>
+              <p data-i18n="x.move2p">Siamo in una zona collinare e tranquilla: per il centro puoi usare taxi o bus urbani. Scrivici su WhatsApp e ti consigliamo la soluzione migliore per i tuoi orari.</p>
+            </details>
           </article>
           <article>
-            <span class="material-symbols-outlined" aria-hidden="true">directions_boat</span>
-            <h4 data-i18n="x.move3h">Gite senza guidare</h4>
-            <p data-i18n="x.move3p">Da Salerno partono, in stagione, i traghetti per Amalfi e Positano; i treni dalla stazione arrivano a Pompei e Paestum. Controlla sempre gli orari aggiornati.</p>
+            <details open>
+              <summary><span class="material-symbols-outlined" aria-hidden="true">directions_boat</span><h4 data-i18n="x.move3h">Gite senza guidare</h4></summary>
+              <p data-i18n="x.move3p">Da Salerno partono, in stagione, i traghetti per Amalfi e Positano; i treni dalla stazione arrivano a Pompei e Paestum. Controlla sempre gli orari aggiornati.</p>
+            </details>
           </article>
         </div>
       </div>
@@ -666,12 +679,12 @@
     <video id="fullTour" controls playsinline preload="none" aria-label="Tour degli ambienti della casa"></video>
     <p data-i18n="cinema.tourNote">Il tour completo, al tuo ritmo.</p>
   </dialog>
-  <script src="script.js?v=cottage-2"></script>
+  <script src="script.js?v=cottage-3"></script>
   <script src="preventivo.js?v=2"></script>
   <script src="guide-demo.js?v=anteprima-1"></script>
   <script src="cinematic.js?v=cottage-2"></script>
   <script src="extras.js?v=6" defer></script>
-  <script src="stagioni.js?v=2" defer></script>
-  <script src="cottage.js?v=7" defer></script>
+  <script src="stagioni.js?v=4" defer></script>
+  <script src="cottage.js?v=9" defer></script>
 </body>
 </html>

@@ -157,17 +157,102 @@ main { padding-bottom: 0; }
 .paesaggio .st-scena svg:nth-child(1) { left: 25%; bottom: 25%; }
 .paesaggio .st-scena svg:nth-child(2) { left: 50%; bottom: 25%; width: 42px; height: 42px; margin-left: -21px; }
 .paesaggio .st-scena svg:nth-child(3) { left: 75%; bottom: 17%; width: 42px; height: 42px; margin-left: -21px; }
+.paesaggio .st-scena svg:nth-child(n+4) { width: 32px; height: 32px; margin-left: -16px; }
+.paesaggio .st-scena svg:nth-child(4) { left: 16%; bottom: 34%; }
+.paesaggio .st-scena svg:nth-child(5) { left: 32%; bottom: 44%; }
+.paesaggio .st-scena svg:nth-child(6) { left: 58%; bottom: 28%; }
+.st-ramo { position: absolute; pointer-events: none; transform-origin: 100% 0; filter: drop-shadow(0 6px 10px #0f170e66); }
+.st-ramo svg { display: block; width: 100%; height: 100%; }
+.hero .st-ramo { top: 84px; right: -6px; width: 300px; height: 300px; z-index: 1; }
+.libro-aperto .st-ramo { top: -30px; left: -26px; width: 170px; height: 170px; z-index: 2; }
+.libro-aperto .st-ramo svg { transform: scaleX(-1); }
+.st-fregio { display: flex; align-items: center; gap: 10px; margin: 16px 0 22px; pointer-events: none; }
+#contatti .st-fregio { justify-content: center; }
+.st-fregio svg { width: 26px; height: 26px; filter: drop-shadow(0 1px 1.5px #22331f80); }
+.st-fregio::before, .st-fregio::after { content: ''; width: 54px; height: 1px; background: var(--gold); }
+@media (prefers-reduced-motion: no-preference) { .hero .st-ramo { animation: dondola 7s ease-in-out infinite alternate; } }
+@keyframes dondola { from { transform: rotate(-1.2deg); } to { transform: rotate(1.8deg); } }
 .targhette { position: relative; }
 .st-filo { inset: -2px 0 auto; height: 0; }
-.st-filo span { position: absolute; top: -4px; left: calc(var(--i) * 92px - 18px); width: 18px; height: 18px; }
+.st-filo span { position: absolute; top: -4px; left: calc(var(--i) * 92px - 21px); width: 24px; height: 24px; }
 @media (max-width: 760px) {
   .st-scena { height: 170px; }
   .paesaggio .st-scena svg:nth-child(1) { width: 40px; height: 40px; margin-left: -20px; }
   .paesaggio .st-scena svg:nth-child(n+2) { width: 32px; height: 32px; margin-left: -16px; }
-  .st-filo span { width: 16px; height: 16px; left: calc(var(--i) * (100% + 8px) / 6 - 12px); }
+  .paesaggio .st-scena svg:nth-child(n+4) { width: 24px; height: 24px; margin-left: -12px; }
+  .hero .st-ramo { width: 170px; height: 170px; }
+  .libro-aperto .st-ramo { left: auto; right: -14px; top: -26px; width: 112px; height: 112px; }
+  .libro-aperto .st-ramo svg { transform: none; }
+  .st-filo span { width: 20px; height: 20px; left: calc(var(--i) * (100% + 8px) / 6 - 14px); }
   .st-filo span:nth-child(n+8) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .targhette button, .pagina.attiva, .tappe li { animation: none !important; }
+}
+
+/* Menu */
+.nav-altro { position: relative; }
+.nav-altro button { display: flex; align-items: center; gap: 2px; padding: 12px 7px; border: 0; background: none; color: #fff; font: 400 14px 'Poppins', sans-serif; cursor: pointer; }
+.nav-altro button .material-symbols-outlined { font-size: 20px; transition: transform .2s; }
+.nav-altro.aperto button .material-symbols-outlined { transform: rotate(180deg); }
+.nav-altro-lista { display: none; position: absolute; top: calc(100% + 10px); right: 0; width: 230px; padding: 10px; background: var(--verde-dark); border: 1px solid #ffffff24; border-radius: 6px; box-shadow: 0 20px 34px #0f170e66; }
+.nav-altro.aperto .nav-altro-lista { display: grid; }
+.nav-altro-lista a { padding: 12px 14px; }
+#spazi { overflow-x: clip; }
+@media (min-width: 861px) { .nav-links a, .nav-altro button { white-space: nowrap; } }
+@media (max-width: 1100px) and (min-width: 861px) {
+  .nav-altro button { font-size: 12px; }
+  .nav-links { gap: 0; }
+  .nav-links > a, .nav-altro button { padding: 12px 5px; }
+  .nav-links .nav-cta { padding: 12px; }
+}
+@media (max-width: 860px) {
+  .nav-links { max-height: calc(100svh - 82px); overflow-y: auto; padding: 12px 24px 24px; }
+  .nav-links.show { gap: 0; }
+  .nav-altro, .nav-altro-lista, .nav-altro.aperto .nav-altro-lista { display: contents; }
+  .nav-altro button { display: none; }
+  .nav-links a { padding: 12px 4px; text-align: left; border-bottom: 1px solid #ffffff1f; }
+  .nav-links .nav-cta { order: 9; margin-top: 18px; padding: 14px; border: 0; }
+  /* stesso ordine della pagina */
+  .nav-links [href="#recensioni"], .nav-links [href="#guida"], .nav-links [href="#servizi"] { order: 1; }
+  .nav-links [href="#giornata"] { order: 2; }
+  .nav-links [href="#posizione"] { order: 3; }
+  .nav-links [href="#faq"], .nav-links [href="#contatti"] { order: 4; }
+}
+
+/* Come muoversi */
+.getaround summary { list-style: none; pointer-events: none; }
+.getaround summary::-webkit-details-marker { display: none; }
+
+/* Sezioni lunghe, versione breve da telefono */
+@media (max-width: 760px) {
+  .season-switch { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
+  .season-switch::-webkit-scrollbar { display: none; }
+  .season-switch button { flex: none; padding: 10px 16px; }
+  .map-card { position: relative; top: 0; padding: 0 0 14px; overflow: hidden; }
+  .map-card h3 { display: none; }
+  .map-embed.interactive { aspect-ratio: auto; height: 260px; min-height: 0; margin: 0 0 12px; border-radius: 0; }
+  .map-reset { position: absolute; top: 210px; left: 10px; z-index: 2; margin: 0; background: #fffdf6; }
+  .map-card p { margin: 0 16px; }
+  .map-card .btn { width: auto; min-height: 44px; margin: 0 16px; padding: 10px 0; border: 0; background: none; justify-content: flex-start; text-decoration: underline; text-underline-offset: 4px; }
+  .getaround > h3 { margin-bottom: 8px; }
+  .getaround-grid { gap: 0; }
+  .getaround article { border-bottom: 1px solid #ffffff2b; }
+  .getaround summary { display: flex; align-items: center; gap: 14px; min-height: 58px; pointer-events: auto; cursor: pointer; }
+  .getaround summary::after { content: '+'; margin-left: auto; font: 400 26px/1 'Fraunces', Georgia, serif; color: var(--oro-chiaro); }
+  .getaround details[open] summary::after { content: '\2212'; }
+  .getaround summary h4 { margin: 0; }
+  .getaround details p { padding: 0 0 20px 42px; }
+
+  /* Guida: solo il taccuino, senza il telefono che gira */
+  .guide-copy > p + p { display: none; }
+  .phone-stage { display: block; min-height: 0; margin-top: 26px; perspective: none; }
+  .phone-back, .phone-front::before, .phone-front .guide-notebook h3, .phone-front .notebook-footer { display: none; }
+  .guide-section .phone-turn, .guide-section.is-motion-ready .phone-turn { width: 100%; aspect-ratio: auto; transform: none !important; }
+  .phone-front { position: static; transform: none; border: 0; border-radius: 6px; box-shadow: 0 10px 26px #172a201f; }
+  .phone-front .guide-notebook { height: auto; padding: 18px 20px 8px; }
+  .phone-front .notebook-heading { font-size: 12px; letter-spacing: 0; }
+  .phone-front .guide-topics strong { font-size: 16px; }
+  .phone-front .guide-topics small { font-size: 14px; }
 }
