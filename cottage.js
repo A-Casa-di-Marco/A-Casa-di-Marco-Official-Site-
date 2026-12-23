@@ -136,7 +136,7 @@
   aggiorna.push(giornata);
 
   /* ---------- CARTOLINA ---------- */
-  const dialogo = $('cartolina'), tela = $('cartolinaTela'), foto = new Image();
+  const dialogo = $('cartolina'), tela = $('cartolinaTela'), foto = new Image(), logo = new Image();
   const apriCartolina = document.createElement('button');
   apriCartolina.type = 'button'; apriCartolina.className = 'crea-cartolina'; apriCartolina.hidden = true;
   $('preventivo').after(apriCartolina);
@@ -187,25 +187,23 @@
       c.fillStyle = '#5f6a5b'; c.font = "400 26px Poppins"; c.fillText(tt('Totale con tassa di soggiorno', 'Total including city tax'), 70, 1204);
     }
     c.fillStyle = '#22331f'; c.font = "400 34px Fraunces"; c.fillText('A Casa di Marco', 70, 1290);
-    // Francobollo con le montagne e la casa
-    const x = 770, y = 890, w = 230, h = 280;
+    // Francobollo con le montagne e il logo della casa
+    const x = 730, y = 890, w = 270, h = 280;
     c.fillStyle = '#fff'; c.fillRect(x, y, w, h); c.fillStyle = '#f6f4ec';
     for (let i = 0; i <= 10; i++) [[x + i * w / 10, y], [x + i * w / 10, y + h]].forEach((p) => { c.beginPath(); c.arc(p[0], p[1], 7, 0, 7); c.fill(); });
     for (let i = 0; i <= 12; i++) [[x, y + i * h / 12], [x + w, y + i * h / 12]].forEach((p) => { c.beginPath(); c.arc(p[0], p[1], 7, 0, 7); c.fill(); });
     c.save(); c.beginPath(); c.rect(x + 20, y + 20, w - 40, h - 40); c.clip(); c.translate(x + 20, y + 20);
     const forma = (colore, ...p) => { c.fillStyle = colore; c.beginPath(); p.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.fill(); };
-    forma('#cdd9c9', [0, 0], [190, 0], [190, 240], [0, 240]);
-    c.fillStyle = '#caa75d'; c.beginPath(); c.arc(140, 56, 24, 0, 7); c.fill();
-    forma('#5f7f62', [0, 140], [60, 62], [104, 118], [140, 84], [190, 142], [190, 240], [0, 240]);
-    if (decori && decori.neve) forma('#fffdf6', [60, 62], [82, 89], [70, 85], [60, 96], [50, 86], [35, 94]);
-    forma('#3a5a40', [0, 172], [190, 156], [190, 240], [0, 240]);
-    forma('#a35c3c', [52, 166], [95, 132], [138, 166]);
-    forma('#f6f4ec', [62, 166], [128, 166], [128, 206], [62, 206]);
-    forma('#4a3528', [87, 180], [103, 180], [103, 206], [87, 206]);
+    forma('#cdd9c9', [0, 0], [230, 0], [230, 240], [0, 240]);
+    c.fillStyle = '#caa75d'; c.beginPath(); c.arc(186, 36, 19, 0, 7); c.fill();
+    forma('#5f7f62', [0, 82], [62, 24], [112, 66], [156, 42], [230, 86], [230, 240], [0, 240]);
+    if (decori && decori.neve) forma('#fffdf6', [62, 24], [84, 43], [72, 40], [62, 49], [52, 41], [40, 45]);
+    forma('#f6f4ec', [0, 88], [115, 78], [230, 90], [230, 240], [0, 240]);
+    if (logo.naturalWidth) c.drawImage(logo, 10, 98, 210, 210 * logo.naturalHeight / logo.naturalWidth);
     c.restore();
     c.strokeStyle = '#22331f88'; c.lineWidth = 4;
-    [62, 46].forEach((raggio) => { c.beginPath(); c.arc(x + 12, y + h - 8, raggio, 0, 7); c.stroke(); });
-    c.fillStyle = '#22331fbb'; c.textAlign = 'center'; c.font = "500 24px Caveat"; c.fillText('Salerno', x + 12, y + h);
+    [62, 46].forEach((raggio) => { c.beginPath(); c.arc(x - 14, y + h + 8, raggio, 0, 7); c.stroke(); });
+    c.fillStyle = '#22331fbb'; c.textAlign = 'center'; c.font = "500 24px Caveat"; c.fillText('Salerno', x - 14, y + h + 16);
     tela.setAttribute('aria-label', tt(`Cartolina: dal ${data(d.arrivo)} al ${data(d.partenza)}${conPrezzo ? ', ' + d.prezzo : ''}`, `Postcard: from ${data(d.arrivo)} to ${data(d.partenza)}${conPrezzo ? ', ' + d.prezzo : ''}`));
   }
   /* La cartolina si apre subito e si completa man mano: foto, caratteri o decorazioni in ritardo
@@ -214,6 +212,11 @@
     if (foto.naturalWidth) { ok(); return; }
     foto.onload = foto.onerror = ok;
     foto.src = 'assets/giardino-20.webp';
+  });
+  const caricaLogo = () => new Promise((ok) => {
+    if (logo.naturalWidth) { ok(); return; }
+    logo.onload = logo.onerror = ok;
+    logo.src = 'assets/logo.webp';
   });
   let apertura = 0;
   apriCartolina.addEventListener('click', async () => {
@@ -227,6 +230,7 @@
     invia.disabled = true;
     const pezzi = [
       caricaFoto(),
+      caricaLogo(),
       ...['500 40px Caveat', '400 40px Fraunces', '400 40px Poppins'].map((f) => document.fonts.load(f)),
       // la decorazione segue la data del viaggio
       Promise.resolve().then(() => window.decoriCartolina(fromYMD(viaggio.arrivo))).then((d) => { if (questa === apertura) decori = d; })

@@ -99,3 +99,10 @@ a { color: var(--verde); text-underline-offset: 4px; }
   .azioni a { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Logo */
+.testata .nome { display: inline-flex; align-items: center; gap: 12px; }
+.testata .segno { width: 48px; height: 37px; flex: none; }
+.logo-piede { display: block; width: min(250px, 62vw); height: auto; margin: 0 auto 22px; }
+@media (max-width: 760px) { .testata .segno { width: 34px; height: 26px; } .testata .nome { gap: 7px; } }
+@media (max-width: 420px) { .testata .segno { width: 30px; height: 23px; } .testata .nome { font-size: 17px; gap: 6px; } .testata nav { gap: 0; } .testata nav a { padding: 0 5px; } .testata nav .date { padding: 0 8px; } [lang=en] .testata nav .date { width: 82px; padding: 0 3px; font-size: 13px; justify-content: center; white-space: normal; text-align: center; line-height: 1.2; } }

@@ -275,3 +275,8 @@ main { padding-bottom: 0; }
 .vai-guida { grid-column: 2; margin-top: 34px; }
 .vai-guida a { display: inline-flex; align-items: center; min-height: 44px; color: var(--oro-chiaro); font: 400 21px/1.35 'Fraunces', Georgia, serif; text-underline-offset: 6px; text-decoration: underline; }
 .footer .link-guida { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Logo: segno semplificato in testata, disegno completo nel piede */
+.brand-segno { width: 54px; height: 41px; flex: none; }
+.logo-piede { display: block; width: min(250px, 62vw); height: auto; margin: 6px auto 22px; }
+@media (max-width: 760px) { .brand-segno { width: 40px; height: 31px; } }
