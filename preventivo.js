@@ -96,18 +96,70 @@ if (typeof document !== 'undefined') (() => {
     return el;
   }
 
+  /* Soggiorno minimo: cambia secondo il giorno di arrivo, quindi si legge sempre da prezzi.json.
+     Compare sotto lo stato del calendario e sotto i campi Arrivo e Partenza. */
+  const nuovoAvviso = (dopo) => {
+    const el = document.createElement('p');
+    el.className = 'avviso-minimo';
+    if (dopo) dopo.after(el);
+    return el;
+  };
+  const avvisoCalendario = nuovoAvviso(calendarStatus);
+  const avvisoDate = nuovoAvviso(checkinInput.closest('.form-row'));
+  avvisoDate.setAttribute('role', 'status');
+  const giornoMese = (d) => d.toLocaleDateString(LANG === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'long' });
+
+  function minimoDelMese() {
+    const mese = toYMD(visibleMonth).slice(0, 7);
+    const minimi = Object.keys(prezzi.giorni)
+      .filter((g) => g.startsWith(mese) && g >= toYMD(today) && !occupiedDates.has(g))
+      .map((g) => prezzi.giorni[g].min);
+    if (!minimi.length) return '';
+    const da = Math.min(...minimi), a = Math.max(...minimi);
+    const nome = (LANG === 'en' ? monthNamesEn : monthNames)[visibleMonth.getMonth()];
+    return da === a
+      ? tt(`${nome}: soggiorno minimo ${testoNotti(da)}.`, `${nome}: minimum stay ${testoNotti(da)}.`)
+      : tt(`${nome}: soggiorno minimo da ${da} a ${a} notti, secondo il giorno di arrivo.`, `${nome}: minimum stay from ${da} to ${a} nights, depending on your check-in day.`);
+  }
+
+  function avvisa() {
+    const arrivo = checkinInput.value, partenza = checkoutInput.value;
+    const valido = prezzi && prezzi.giorni && (new Date() - new Date(prezzi.aggiornato)) / 86400000 <= PREZZI_VALIDI_GIORNI;
+    const giorno = valido && arrivo && prezzi.giorni[arrivo];
+    let testo = '', corto = false;
+    if (giorno) {
+      const prima = fromYMD(arrivo);
+      prima.setDate(prima.getDate() + giorno.min);
+      const notti = partenza ? Math.round((Date.parse(partenza) - Date.parse(arrivo)) / 86400000) : 0;
+      const quando = giornoMese(fromYMD(arrivo)), minimo = testoNotti(giorno.min);
+      testo = tt(`Arrivo ${quando}: soggiorno minimo ${minimo}.`, `Check-in ${quando}: minimum stay ${minimo}.`);
+      if (hasBusyDateBetween(arrivo, toYMD(prima))) {
+        corto = true;
+        testo += tt(' I giorni liberi non bastano: scegli un altro arrivo.', ' There are not enough free days: choose another check-in date.');
+      } else if (notti > 0 && notti < giorno.min) {
+        corto = true;
+        testo += tt(` Ne hai scelte ${notti}: sposta la partenza al ${giornoMese(prima)} o più avanti.`, ` You chose ${notti}: move your check-out to ${giornoMese(prima)} or later.`)
+          .replace('Ne hai scelte 1:', 'Ne hai scelta 1:');
+      } else if (!partenza) {
+        testo += tt(` Puoi partire dal ${giornoMese(prima)} in poi.`, ` You can check out from ${giornoMese(prima)}.`);
+      }
+    }
+    avvisoDate.textContent = testo;
+    avvisoCalendario.textContent = testo || (valido && !arrivo ? minimoDelMese() : '');
+    [avvisoDate, avvisoCalendario].forEach((el) => el.classList.toggle('corto', corto));
+  }
+
   function mostra() {
+    avvisa();
     const p = attuale();
-    box.hidden = !p;
+    box.hidden = !p || p.stato === 'minimo'; // il soggiorno minimo è spiegato vicino alle date
     document.dispatchEvent(new Event('preventivo'));
-    if (!p) { box.replaceChildren(); return; }
+    if (box.hidden) { box.replaceChildren(); return; }
 
     if (p.stato !== 'ok') {
       box.replaceChildren(
         nota(garanzia(), 'preventivo-garanzia'),
-        nota(p.stato === 'minimo'
-          ? tt(`Per queste date il soggiorno minimo è di ${testoNotti(p.minimo)}. Scrivici comunque: vediamo se è possibile.`, `The minimum stay for these dates is ${testoNotti(p.minimo)}. Message us anyway and we will see what we can do.`)
-          : tt('Per queste date il prezzo non è ancora online: invia la richiesta e te lo comunichiamo su WhatsApp.', 'The price for these dates is not online yet: send your request and we will reply with it on WhatsApp.'), 'preventivo-nota')
+        nota(tt('Per queste date il prezzo non è ancora online: invia la richiesta e te lo comunichiamo su WhatsApp.', 'The price for these dates is not online yet: send your request and we will reply with it on WhatsApp.'), 'preventivo-nota')
       );
       return;
     }
@@ -145,6 +197,7 @@ if (typeof document !== 'undefined') (() => {
   form.addEventListener('input', mostra);
   form.addEventListener('change', mostra);
   calendarGrid.addEventListener('click', mostra);
+  [prevMonthBtn, nextMonthBtn, document.getElementById('todayBtn')].forEach((b) => b && b.addEventListener('click', avvisa));
   if (langSwitch) langSwitch.addEventListener('click', mostra);
 
   fetch('data/prezzi.json', { cache: 'no-cache' })

@@ -98,6 +98,7 @@ main { padding-bottom: 0; }
 
 /* Cartolina */
 .crea-cartolina { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; margin-top: 14px; border: 2px dashed var(--gold); border-radius: 4px; background: #fffdf6; color: var(--verde-dark); font: 500 15px 'Poppins', sans-serif; cursor: pointer; }
+.crea-cartolina[hidden], .cartolina label[hidden] { display: none; }
 .cartolina { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 18px; border: 0; border-radius: 8px; background: var(--cream); overflow: auto; }
 .cartolina::backdrop { background: #22331fd9; }
 .cartolina-testa { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }

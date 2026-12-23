@@ -166,10 +166,14 @@
     const notti = Math.round((Date.parse(d.partenza) - Date.parse(d.arrivo)) / 864e5);
     const ospiti = Number(adultsSelect.value) + document.querySelectorAll('.child-age-select').length;
     c.fillStyle = '#f6f4ec'; c.fillRect(0, 0, L, A);
-    const altezza = 690, scala = Math.max((L - 80) / foto.naturalWidth, altezza / foto.naturalHeight);
+    const altezza = 690;
+    c.fillStyle = '#5f7f62'; c.fillRect(40, 40, L - 80, altezza); // si vede solo se la foto non è arrivata
+    if (foto.naturalWidth) {
+    const scala = Math.max((L - 80) / foto.naturalWidth, altezza / foto.naturalHeight);
     c.save(); c.beginPath(); c.rect(40, 40, L - 80, altezza); c.clip();
     c.drawImage(foto, 40 + (L - 80 - foto.naturalWidth * scala) / 2, 40 + (altezza - foto.naturalHeight * scala) / 2, foto.naturalWidth * scala, foto.naturalHeight * scala);
     c.restore();
+    }
     if (decori) { decori.foto(c); decori.fondo(c); }
     c.textAlign = 'left'; c.fillStyle = '#a35c3c'; c.font = "500 104px Caveat";
     c.fillText(tt('Ci vediamo a Salerno!', 'See you in Salerno!'), 70, 855);
@@ -204,14 +208,31 @@
     c.fillStyle = '#22331fbb'; c.textAlign = 'center'; c.font = "500 24px Caveat"; c.fillText('Salerno', x + 12, y + h);
     tela.setAttribute('aria-label', tt(`Cartolina: dal ${data(d.arrivo)} al ${data(d.partenza)}${conPrezzo ? ', ' + d.prezzo : ''}`, `Postcard: from ${data(d.arrivo)} to ${data(d.partenza)}${conPrezzo ? ', ' + d.prezzo : ''}`));
   }
+  /* La cartolina si apre subito e si completa man mano: foto, caratteri o decorazioni in ritardo
+     (o mancanti) non devono mai impedirne l'apertura. */
+  const caricaFoto = () => new Promise((ok) => {
+    if (foto.naturalWidth) { ok(); return; }
+    foto.onload = foto.onerror = ok;
+    foto.src = 'assets/giardino-20.webp';
+  });
+  let apertura = 0;
   apriCartolina.addEventListener('click', async () => {
-    if (!foto.src) foto.src = 'assets/giardino-20.webp';
-    await Promise.all([foto.decode(), ...['500 40px Caveat', '400 40px Fraunces', '400 40px Poppins'].map((f) => document.fonts.load(f))].map((p) => p.catch(() => {})));
     const viaggio = window.datiPreventivo();
     if (!viaggio) return;
-    decori = await window.decoriCartolina(fromYMD(viaggio.arrivo)); // la decorazione segue la data del viaggio
+    const questa = ++apertura, invia = $('cartolinaInvia');
+    const ridisegna = () => { if (questa === apertura) disegna(); };
+    decori = null;
     disegna();
-    dialogo.showModal();
+    if (!dialogo.open) dialogo.showModal();
+    invia.disabled = true;
+    const pezzi = [
+      caricaFoto(),
+      ...['500 40px Caveat', '400 40px Fraunces', '400 40px Poppins'].map((f) => document.fonts.load(f)),
+      // la decorazione segue la data del viaggio
+      Promise.resolve().then(() => window.decoriCartolina(fromYMD(viaggio.arrivo))).then((d) => { if (questa === apertura) decori = d; })
+    ].map((p) => p.then(ridisegna).catch(() => {}));
+    await Promise.race([Promise.all(pezzi), new Promise((ok) => setTimeout(ok, 5000))]);
+    if (questa === apertura) invia.disabled = false;
   });
   $('cartolinaPrezzo').addEventListener('change', disegna);
   $('cartolinaChiudi').addEventListener('click', () => dialogo.close());
@@ -219,8 +240,9 @@
   $('cartolinaInvia').addEventListener('click', () => tela.toBlob(async (blob) => {
     const file = new File([blob], 'cartolina-salerno.png', { type: 'image/png' });
     if (puoCondividere()) {
-      try { await navigator.share({ files: [file] }); } catch (e) { /* condivisione annullata */ }
-      return;
+      try { await navigator.share({ files: [file] }); return; } catch (e) {
+        if (e.name === 'AbortError') return; // annullata da chi la stava mandando
+      } // condivisione rifiutata dal dispositivo: si scarica
     }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = file.name; a.click();

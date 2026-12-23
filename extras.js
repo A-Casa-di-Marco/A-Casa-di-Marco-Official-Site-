@@ -1,9 +1,9 @@
 /* Nuove funzioni: mappa interattiva, stagioni, lead form, barra CTA mobile, animazioni allo scroll. */
 (() => {
   /* ---------- CONFIGURAZIONE ---------- */
-  // Posizione APPROSSIMATA della casa (zona Brignano). Il cerchio sulla mappa ha raggio ~450 m,
-  // così l'indirizzo esatto non viene rivelato. Correggi lat/lng se il punto non cade nella zona giusta.
-  const HOME = { lat: 40.7000, lng: 14.7850, radius: 450 };
+  // Zona della casa (via Brignano Inferiore), arrotondata dalla posizione pubblica su Airbnb. Il cerchio ha raggio ~300 m,
+  // così l'indirizzo esatto non viene rivelato.
+  const HOME = { lat: 40.692, lng: 14.788, radius: 300 };
   // URL che riceve le email della newsletter (Google Apps Script, Formspree, ecc.). Vedi NUOVE-FUNZIONI.md.
   // Se vuoto, il form apre una email precompilata verso l'indirizzo qui sotto.
   const LEAD_ENDPOINT = '';

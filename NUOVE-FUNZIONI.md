@@ -5,7 +5,7 @@ Aggiunti: mappa interattiva (Leaflet, in `assets/vendor/leaflet`), selettore sta
 File nuovi: `extras.css`, `extras.js`. Modificato: `index.html` (indirizzo esatto rimosso dai link Google Maps).
 
 ## Da fare / verificare
-1. **Posizione sulla mappa**: in `extras.js`, costante `HOME` (lat/lng). E' un punto APPROSSIMATO in zona Brignano: controllalo e correggilo.
+1. **Posizione sulla mappa**: in `extras.js`, costante `HOME` (lat/lng). Zona di via Brignano Inferiore, arrotondata dalla posizione pubblica dell'annuncio Airbnb.
    Il cerchio ha raggio 450 m per non rivelare l'indirizzo esatto.
 2. **Form mini-guida**: in `extras.js` imposta `LEAD_ENDPOINT`. Finché è vuoto, il form apre una email precompilata a te.
    Opzioni: Google Apps Script (come per il calendario, salva email in un Foglio Google), Formspree, Web3Forms.

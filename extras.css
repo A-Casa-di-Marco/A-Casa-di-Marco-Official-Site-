@@ -110,6 +110,10 @@
 }
 
 /* Preventivo nel modulo di richiesta */
+.avviso-minimo { margin: 0 0 18px; padding: 10px 14px; border-left: 3px solid var(--gold); background: #caa75d1f; color: var(--verde-dark); font-size: 14px; line-height: 1.55; }
+.avviso-minimo:empty { display: none; }
+.avviso-minimo.corto { border-left-color: #a35c3c; background: #a35c3c1a; font-weight: 500; }
+.request-card .avviso-minimo { margin: 12px 0 4px; }
 .preventivo { margin-top: 20px; padding: 18px 20px; background: var(--cream); border: 1px solid var(--line); border-radius: 4px; color: var(--verde-dark); font-size: 14px; }
 .preventivo[hidden] { display: none; }
 .preventivo p { margin: 0; }
