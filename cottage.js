@@ -1,7 +1,7 @@
 /* Direzione "cottage": cancello, tramonto, giro di casa, libro degli ospiti, giornata, cartolina. */
 (() => {
   Object.assign(T_EN, {
-    'c.sub': 'A cottage in the green, 10&nbsp;minutes from the centre of Salerno.', 'c.navAltro': 'More', 'c.navGuida': 'Salerno guide', 'c.navFaq': 'FAQ', 'c.navCont': 'Contact', 'c.navGio': 'Plan your day',
+    'c.sub': 'A cottage in the green, 10&nbsp;minutes from the centre of Salerno.', 'c.vaiGuida': 'Things to do in Salerno: places and day plans', 'c.cosaVedere': 'Things to do in Salerno', 'c.navAltro': 'More', 'c.navGuida': 'Salerno guide', 'c.navFaq': 'FAQ', 'c.navCont': 'Contact', 'c.navGio': 'Plan your day',
     'c.paeAria': 'Where the house is', 'c.p1': 'Mountains', 'c.p1p': 'seen from the garden', 'c.p2': 'Home', 'c.p2p': 'in the green',
     'c.p3': 'Centre', 'c.p3p': '10 min by car', 'c.p4p': '15 min by car',
     'c.giroH': 'Take a look around', 'c.targhe': 'Choose a room', 'c.foto': 'See the photos',
@@ -239,6 +239,19 @@
   const sistemaMuoversi = () => muoversi.forEach((d) => { d.open = !telefono.matches; d.firstElementChild.tabIndex = telefono.matches ? 0 : -1; });
   telefono.addEventListener('change', sistemaMuoversi);
   sistemaMuoversi();
+
+  aggiorna.push(() => document.querySelectorAll('.link-guida').forEach((a) => { a.href = tt('cosa-vedere-a-salerno.html', 'things-to-do-in-salerno.html'); }));
+
+  /* Arrivo da un'altra pagina con un link a una sezione (es. ./#disponibilita): lo scorrimento animato
+     si interrompe durante il caricamento, quindi andiamo subito al punto giusto. */
+  const meta = location.hash.length > 1 && $(location.hash.slice(1));
+  if (meta && (performance.getEntriesByType('navigation')[0] || {}).type === 'navigate') {
+    let fermo = false;
+    ['wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, () => { fermo = true; }, { once: true, passive: true }));
+    const vai = () => { if (!fermo) meta.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    setTimeout(vai, 0);
+    if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(vai, 60));
+  }
 
   const tutto = () => aggiorna.forEach((f) => f());
   $('langSwitch').addEventListener('click', tutto);

@@ -1,0 +1,101 @@
+/* Pagine "Cosa vedere a Salerno" (italiano e inglese). Stessi colori e caratteri del sito. */
+:root { --verde: #3a5a40; --scuro: #22331f; --crema: #f6f4ec; --sabbia: #f3ecdc; --oro: #caa75d; --oro-chiaro: #e6cf9b; --terra: #a35c3c; --testo: #4d5a49; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--crema); color: var(--testo); font: 400 17px/1.7 'Poppins', system-ui, sans-serif; }
+h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; color: var(--scuro); text-wrap: balance; }
+a { color: var(--verde); text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+.dentro { width: min(1080px, calc(100% - 44px)); margin: 0 auto; }
+.salta { position: absolute; left: -999px; }
+.salta:focus { left: 12px; top: 12px; z-index: 9; padding: 10px 16px; background: #fff; }
+
+.testata { background: var(--scuro); }
+.testata .dentro { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 76px; }
+.testata a { color: #fff; text-decoration: none; }
+.testata .nome { font: 400 23px 'Fraunces', Georgia, serif; }
+.testata nav { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.testata nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; }
+.testata nav .date { background: var(--crema); color: var(--scuro); border-radius: 2px; }
+
+.apertura { position: relative; background: #cdd9c9; overflow: hidden; }
+.apertura .dentro { position: relative; z-index: 1; padding: 84px 0 230px; }
+.apertura h1 { max-width: 12ch; font-size: clamp(46px, 7.4vw, 92px); line-height: 1.02; letter-spacing: -2px; }
+.apertura p { max-width: 44ch; margin-top: 20px; font-size: 19px; color: var(--scuro); }
+.apertura svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 270px; }
+
+.strada { background: var(--scuro); padding-top: 6px; }
+.strada ol { display: flex; list-style: none; padding: 12px 0 30px 4px; overflow-x: auto; scrollbar-width: none; }
+.strada ol::-webkit-scrollbar { display: none; }
+.strada li { position: relative; flex: 1 0 128px; padding-top: 26px; border-top: 2px dashed #e6cf9b80; }
+.strada li::before { content: ''; position: absolute; top: -9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--oro); }
+.strada li:first-child::before { background: var(--terra); box-shadow: 0 0 0 4px var(--crema); }
+.strada a { display: block; padding-right: 14px; color: #fff; text-decoration: none; }
+.strada a:hover span { text-decoration: underline; }
+.strada strong { display: block; font: 400 22px/1.2 'Fraunces', Georgia, serif; color: var(--oro-chiaro); }
+.strada span { font-size: 15px; }
+
+.tappa { display: grid; grid-template-columns: 250px 1fr; gap: 40px; padding: 84px 0; border-bottom: 1px solid #d9d9c6; scroll-margin-top: 10px; }
+.quanto { align-self: start; position: sticky; top: 28px; }
+.quanto strong { display: block; font: 400 74px/1 'Fraunces', Georgia, serif; letter-spacing: -2px; color: var(--terra); }
+.quanto span { display: block; max-width: 20ch; margin-top: 6px; font-size: 15px; line-height: 1.5; }
+.tappa h2, .largo h2 { font-size: clamp(33px, 4vw, 50px); line-height: 1.1; letter-spacing: -.8px; }
+.tappa h2 + p { margin-top: 14px; }
+.luoghi { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; margin-top: 34px; }
+.luoghi h3 { font-size: 24px; line-height: 1.25; }
+.luoghi p { margin-top: 6px; font-size: 16px; }
+.luoghi .min { color: var(--terra); font-size: 15px; }
+.consiglio { margin-top: 34px; padding: 4px 0 4px 20px; border-left: 3px solid var(--oro); font: 500 25px/1.35 'Caveat', cursive; color: var(--verde); }
+
+.largo { padding: 90px 0; }
+.sabbia { background: var(--sabbia); }
+.giorni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 38px; }
+.giorni > li { list-style: none; }
+.giorni h3 { padding-bottom: 12px; border-bottom: 2px solid var(--oro); font-size: 27px; }
+.giorni ul { padding: 0; list-style: none; }
+.giorni ul li { padding: 12px 0; border-bottom: 1px solid #ddd2b8; font-size: 16px; line-height: 1.55; }
+.giorni b { display: block; font: 500 23px/1.2 'Caveat', cursive; color: var(--terra); }
+.sapori { columns: 2; column-gap: 50px; margin-top: 30px; padding: 0; list-style: none; }
+.sapori li { break-inside: avoid; padding: 0 0 18px; }
+.sapori strong { color: var(--scuro); font: 400 21px 'Fraunces', Georgia, serif; }
+.domande { max-width: 780px; margin-top: 26px; }
+.domande details { border-bottom: 1px solid #ddd2b8; }
+.domande summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; padding: 12px 0; list-style: none; cursor: pointer; font: 400 21px/1.3 'Fraunces', Georgia, serif; color: var(--scuro); }
+.domande summary::-webkit-details-marker { display: none; }
+.domande summary::after { content: '+'; font-size: 27px; color: var(--terra); }
+.domande [open] summary::after { content: '\2212'; }
+.domande p { padding-bottom: 20px; }
+
+.casa { background: var(--scuro); color: #dbe3d6; }
+.casa .dentro { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 54px; padding: 80px 0; }
+.casa img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.casa h2 { font-size: clamp(33px, 4vw, 48px); line-height: 1.1; color: #fff; }
+.casa p { margin-top: 14px; }
+.azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.azioni a { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 1px solid #ffffff66; border-radius: 2px; color: #fff; text-decoration: none; font-size: 16px; }
+.azioni a:first-child { background: var(--crema); border-color: var(--crema); color: var(--scuro); }
+.piede { padding: 26px 22px; background: var(--scuro); border-top: 1px solid #ffffff22; color: #cdd7c8; font-size: 14px; text-align: center; }
+
+@media (max-width: 800px) {
+  .testata .dentro { min-height: 68px; }
+  .testata .dentro { gap: 6px; }
+  .testata .nome { font-size: 18px; white-space: nowrap; }
+  .testata nav { font-size: 14px; gap: 2px; }
+  .testata nav a { padding: 0 9px; white-space: nowrap; }
+  .apertura .dentro { padding: 54px 0 176px; }
+  .apertura h1 { letter-spacing: -1px; }
+  .apertura p { font-size: 17px; }
+  .apertura svg { height: 190px; }
+  .strada .dentro { width: auto; margin: 0 0 0 22px; }
+  .tappa { grid-template-columns: 1fr; gap: 18px; padding: 56px 0; }
+  .quanto { position: static; display: flex; align-items: baseline; gap: 14px; }
+  .quanto strong { flex: none; font-size: 50px; letter-spacing: -1px; }
+  .quanto span { max-width: none; margin: 0; }
+  .luoghi, .giorni, .casa .dentro { grid-template-columns: 1fr; }
+  .luoghi { gap: 24px; margin-top: 26px; }
+  .sapori { columns: 1; }
+  .largo { padding: 60px 0; }
+  .casa .dentro { gap: 30px; padding: 56px 0; }
+  .azioni a { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

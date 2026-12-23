@@ -256,3 +256,8 @@ main { padding-bottom: 0; }
   .phone-front .guide-topics strong { font-size: 16px; }
   .phone-front .guide-topics small { font-size: 14px; }
 }
+
+/* Collegamento alla pagina "Cosa vedere a Salerno" */
+.vai-guida { grid-column: 2; margin-top: 34px; }
+.vai-guida a { display: inline-flex; align-items: center; min-height: 44px; color: var(--oro-chiaro); font: 400 21px/1.35 'Fraunces', Georgia, serif; text-underline-offset: 6px; text-decoration: underline; }
+.footer .link-guida { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
