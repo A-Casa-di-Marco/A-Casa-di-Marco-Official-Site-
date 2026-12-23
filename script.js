@@ -921,7 +921,7 @@ const T_EN = {
   'pos.p': 'From the city to the coast, from Greek temples to the villages of the Coast, with driving distances from the house.',
   'pos.mapH3': 'Brignano area, Salerno',
   'pos.mapAria': 'Map of the A Casa di Marco area',
-  'pos.mapNote': 'The exact address is confirmed to guests before arrival.',
+  'pos.mapNote': 'You’ll find us at Via di Brignano Inferiore 69, 84135 Salerno (SA).',
   'pos.mapBtn': 'Open area on Google Maps',
   'pos.i1h': 'Historic centre and seafront',
   'pos.i1p': 'The heart of Salerno: Via dei Mercanti, the cathedral and the seafront among cafés, restaurants and walks.',

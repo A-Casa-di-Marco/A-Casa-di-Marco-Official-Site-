@@ -74,7 +74,7 @@
     'x.q8': 'How much is the tourist tax?',
     'x.a8': 'The Municipality of Salerno charges €3.00 per person per night; children under 12 don’t pay. The tax is not included in the price of the stay.',
     'x.q9': 'Where exactly is the house?',
-    'x.a9': 'We are in Salerno, in the hilly Brignano area. The exact address and directions are sent before your arrival.',
+    'x.a9': 'We are in Salerno, at Via di Brignano Inferiore 69 (the hilly Brignano area). Directions and check-in details are sent before your arrival.',
     'x.q10': 'Will I get help during my stay?',
     'x.a10': 'Yes, before and during your stay we are on WhatsApp. You also receive the digital guide with our local tips.',
     'x.offer': 'Book direct: 15% off the Airbnb price',
