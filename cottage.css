@@ -144,6 +144,30 @@ main { padding-bottom: 0; }
   .tappe h3 { margin: 0 0 4px; font-size: 24px; }
   .giornata .btn { width: 100%; }
 }
+/* Decorazioni stagionali (stagioni.js) */
+.st-cade, .st-scena, .st-filo { position: absolute; pointer-events: none; }
+.st-cade svg, .st-scena svg, .st-filo svg { display: block; width: 100%; height: 100%; }
+.st-cade { inset: 0; overflow: hidden; z-index: 1; }
+.st-cade span { position: absolute; width: var(--m); height: var(--m); opacity: 0; animation: cade var(--d) linear var(--r) infinite; }
+@keyframes cade { 0% { transform: translate(0, -30px); opacity: 0; } 10% { opacity: .75; } 80% { opacity: .6; } 100% { transform: translate(var(--s), 92vh) rotate(200deg); opacity: 0; } }
+.st-lucciole span { animation-name: lucciola; animation-timing-function: ease-in-out; }
+@keyframes lucciola { 0%, 100% { opacity: 0; transform: none; } 50% { opacity: .9; transform: translate(var(--s), -24px); } }
+.st-scena { z-index: 1; top: 0; left: 0; right: 0; height: 250px; }
+.paesaggio .st-scena svg { position: absolute; width: 54px; height: 54px; margin-left: -27px; }
+.paesaggio .st-scena svg:nth-child(1) { left: 25%; bottom: 25%; }
+.paesaggio .st-scena svg:nth-child(2) { left: 50%; bottom: 25%; width: 42px; height: 42px; margin-left: -21px; }
+.paesaggio .st-scena svg:nth-child(3) { left: 75%; bottom: 17%; width: 42px; height: 42px; margin-left: -21px; }
+.targhette { position: relative; }
+.st-filo { inset: -2px 0 auto; height: 0; }
+.st-filo span { position: absolute; top: -4px; left: calc(var(--i) * 92px - 18px); width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .st-scena { height: 170px; }
+  .paesaggio .st-scena svg:nth-child(1) { width: 40px; height: 40px; margin-left: -20px; }
+  .paesaggio .st-scena svg:nth-child(n+2) { width: 32px; height: 32px; margin-left: -16px; }
+  .st-filo span { width: 16px; height: 16px; left: calc(var(--i) * (100% + 8px) / 6 - 12px); }
+  .st-filo span:nth-child(n+8) { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .targhette button, .pagina.attiva, .tappe li { animation: none !important; }
 }

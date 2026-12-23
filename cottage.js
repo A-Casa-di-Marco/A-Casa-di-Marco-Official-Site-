@@ -54,7 +54,7 @@
   });
 
   /* ---------- GIRO DI CASA ---------- */
-  const stanze = $('stanze'), carte = [...stanze.children], targhe = [...$('targhette').children];
+  const stanze = $('stanze'), carte = [...stanze.children], targhe = [...$('targhette').querySelectorAll('button')];
   let bloccoTarga = 0;
   const segna = (chiave) => targhe.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.stanza === chiave)));
   targhe.forEach((t, i) => t.addEventListener('click', () => {
@@ -156,6 +156,7 @@
     });
     return out;
   }
+  let decori = null;
   function disegna() {
     const d = window.datiPreventivo();
     if (!d) return;
@@ -169,6 +170,7 @@
     c.save(); c.beginPath(); c.rect(40, 40, L - 80, altezza); c.clip();
     c.drawImage(foto, 40 + (L - 80 - foto.naturalWidth * scala) / 2, 40 + (altezza - foto.naturalHeight * scala) / 2, foto.naturalWidth * scala, foto.naturalHeight * scala);
     c.restore();
+    if (decori) { decori.foto(c); decori.fondo(c); }
     c.textAlign = 'left'; c.fillStyle = '#a35c3c'; c.font = "500 104px Caveat";
     c.fillText(tt('Ci vediamo a Salerno!', 'See you in Salerno!'), 70, 855);
     c.fillStyle = '#22331f'; c.font = "400 46px Fraunces";
@@ -178,7 +180,7 @@
     c.fillText(`${notti} ${notti === 1 ? tt('notte', 'night') : tt('notti', 'nights')}, ${ospiti} ${ospiti === 1 ? tt('ospite', 'guest') : tt('ospiti', 'guests')}`, 70, 1068);
     if (conPrezzo) {
       c.fillStyle = '#3a5a40'; c.font = "400 66px Fraunces"; c.fillText(d.prezzo, 70, 1160);
-      c.fillStyle = '#5f6a5b'; c.font = "400 26px Poppins"; c.fillText(tt('Totale con tassa di soggiorno, da confermare', 'Total including city tax, to be confirmed'), 70, 1204);
+      c.fillStyle = '#5f6a5b'; c.font = "400 26px Poppins"; c.fillText(tt('Totale con tassa di soggiorno', 'Total including city tax'), 70, 1204);
     }
     c.fillStyle = '#22331f'; c.font = "400 34px Fraunces"; c.fillText('A Casa di Marco', 70, 1290);
     // Francobollo con le montagne e la casa
@@ -191,6 +193,7 @@
     forma('#cdd9c9', [0, 0], [190, 0], [190, 240], [0, 240]);
     c.fillStyle = '#caa75d'; c.beginPath(); c.arc(140, 56, 24, 0, 7); c.fill();
     forma('#5f7f62', [0, 140], [60, 62], [104, 118], [140, 84], [190, 142], [190, 240], [0, 240]);
+    if (decori && decori.neve) forma('#fffdf6', [60, 62], [82, 89], [70, 85], [60, 96], [50, 86], [35, 94]);
     forma('#3a5a40', [0, 172], [190, 156], [190, 240], [0, 240]);
     forma('#a35c3c', [52, 166], [95, 132], [138, 166]);
     forma('#f6f4ec', [62, 166], [128, 166], [128, 206], [62, 206]);
@@ -204,6 +207,9 @@
   apriCartolina.addEventListener('click', async () => {
     if (!foto.src) foto.src = 'assets/giardino-20.webp';
     await Promise.all([foto.decode(), ...['500 40px Caveat', '400 40px Fraunces', '400 40px Poppins'].map((f) => document.fonts.load(f))].map((p) => p.catch(() => {})));
+    const viaggio = window.datiPreventivo();
+    if (!viaggio) return;
+    decori = await window.decoriCartolina(fromYMD(viaggio.arrivo)); // la decorazione segue la data del viaggio
     disegna();
     dialogo.showModal();
   });
