@@ -29,15 +29,6 @@
     'guide.dialogTitle': 'A taste of the guide', 'guide.close': 'Close guide preview'
   });
   applyLang();
-  const reviewsGrid = document.getElementById('reviewsGrid');
-  const reviewsToggle = document.getElementById('reviewsToggle');
-  reviewsGrid.classList.add('is-collapsed');
-  reviewsToggle.hidden = false;
-  reviewsToggle.addEventListener('click', () => {
-    const collapsed = reviewsGrid.classList.toggle('is-collapsed');
-    reviewsToggle.setAttribute('aria-expanded', String(!collapsed));
-  });
-  document.querySelectorAll('.space-icon').forEach(icon => icon.setAttribute('aria-hidden', 'true'));
   const hero = document.getElementById('heroVideo');
   const toggle = document.getElementById('videoToggle');
   const dialog = document.getElementById('tourDialog');
@@ -101,7 +92,9 @@
     if (wantsPlayback && inView && !document.hidden && !dialog.open) playHero();
     else hero.pause();
   }
-  hero.addEventListener('playing', () => { hero.classList.add('ready'); syncButton(); });
+  hero.addEventListener('playing', syncButton);
+  // Su telefono il video resta nascosto dietro la foto del giardino finché mostra il cortile.
+  hero.addEventListener('timeupdate', () => { if (!hero.paused) hero.classList.toggle('ready', !mobile.matches || hero.currentTime >= COURTYARD_END); });
   hero.addEventListener('pause', syncButton);
   hero.addEventListener('error', () => { hero.classList.remove('ready'); wantsPlayback = false; syncButton(); });
   toggle.addEventListener('click', () => { wantsPlayback = hero.paused; reconcile(); });

@@ -11,7 +11,6 @@
 
   /* ---------- TRADUZIONI ---------- */
   Object.assign(T_EN, {
-    'x.trust': '4.88 on Airbnb · 9.0 on Booking · Superhost',
     'x.leadTitle': 'Subscribe to our newsletter',
     'x.leadSub': 'Exclusive discounts, news about the house and local events, straight to your inbox.',
     'x.leadLabel': 'Your email', 'x.leadPh': 'name@email.com', 'x.leadBtn': 'Subscribe',

@@ -1,0 +1,149 @@
+/* Direzione "cottage": cancello, paesaggio, giro di casa, libro degli ospiti, giornata, cartolina.
+   Caricato per ultimo. Usa solo i colori già definiti in style.css. */
+:root { --legno: #4a3528; --oro-chiaro: #e6cf9b; }
+.section-kicker { display: none; }
+main { padding-bottom: 0; }
+.contact-section { margin-bottom: 0; }
+
+.cot { padding: 100px 0; }
+.cot-in { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+.cot h2 { font: 400 clamp(38px, 4.6vw, 62px)/1.08 'Fraunces', Georgia, serif; letter-spacing: -1px; color: var(--verde-dark); text-wrap: balance; }
+.cot-intro { margin-top: 14px; font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 46ch; }
+.cot :focus-visible, .cartolina :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Ingresso dal cancello: anta in primo piano, giardino sfocato dietro */
+.cancello { position: fixed; inset: 0; z-index: 3000; overflow: hidden; background: var(--verde-dark); }
+.cancello[hidden] { display: none; }
+.cancello img { opacity: 0; transition: opacity .5s; }
+.cancello.pronto img { opacity: 1; }
+.cancello .giardino { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(.85); transform: scale(1.14); }
+.cancello .anta { position: absolute; top: 0; height: 100%; width: auto; max-width: none; left: calc(50% - 33vh); transform-origin: 0 45%; box-shadow: -30px 0 90px 10px #0f170ecc; }
+@media (min-aspect-ratio: 4/5) { .cancello .anta { left: auto; right: 0; } }
+.cancello.pronto .anta { animation: avvicina 1.6s ease-out both; }
+@keyframes avvicina { from { transform: scale(1); } to { transform: scale(1.04); } }
+.entrato .cancello .anta { animation: supera 1.7s cubic-bezier(.62, 0, .2, 1) both; }
+@keyframes supera { from { transform: scale(1.04); } to { transform: translateX(115vw) scale(1.9); filter: blur(7px); } }
+.entrato .cancello .giardino { filter: none; transform: none; transition: filter 1.5s ease-out .2s, transform 2.4s cubic-bezier(.2, .6, .2, 1); }
+.entrato .cancello { animation: svanisci .8s ease-in-out 1.8s both; }
+@keyframes svanisci { to { opacity: 0; } }
+.ingresso { overflow: hidden; }
+
+/* Hero */
+.hero-text { max-width: 36ch; line-height: 1.6; }
+
+/* Dalle montagne al centro */
+.paesaggio { position: relative; background: #cdd9c9; overflow: hidden; }
+/* Il sole che tramonta dietro le montagne */
+.tramonto { position: absolute; z-index: 1; top: 34px; right: max(24px, calc((100vw - 1120px) / 2)); display: flex; align-items: center; gap: 14px; margin: 0; font: 500 27px/1.1 'Caveat', cursive; color: var(--verde-dark); }
+.tramonto::after { content: ''; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--gold); }
+.paesaggio svg { display: block; width: 100%; height: 250px; }
+.paesaggio .m1 { fill: #9db39a; } .paesaggio .m2 { fill: #5f7f62; } .paesaggio .m3 { fill: var(--verde-dark); } .paesaggio .mare { fill: #8fa9a0; }
+.paesaggio ol { list-style: none; margin: -1px 0 0; padding: 0 0 26px; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; background: var(--verde-dark); color: #fff; }
+.paesaggio li { position: relative; padding: 0 4px; }
+.paesaggio li .material-symbols-outlined { display: grid; place-items: center; width: 54px; height: 54px; margin: -34px auto 10px; border-radius: 50%; background: var(--cream); color: var(--verde-dark); font-size: 27px; }
+.paesaggio .qui .material-symbols-outlined { background: var(--gold); width: 68px; height: 68px; margin-top: -48px; font-size: 34px; }
+.paesaggio strong { display: block; font: 400 20px 'Fraunces', Georgia, serif; }
+.paesaggio li > span:last-child { font-size: 14px; color: #d5dfd0; }
+
+/* Giro di casa */
+.giro { background: var(--verde-dark); color: #fff; padding-bottom: 84px; }
+.giro h2 { color: #fff; }
+.targhette { display: flex; gap: 18px; margin: 34px 0 30px; border-top: 2px solid var(--gold); }
+.targhette button { position: relative; flex: 0 0 74px; height: 62px; margin-top: 22px; border: 0; border-radius: 4px; background: var(--legno); color: var(--oro-chiaro); cursor: pointer; transform-origin: 50% -22px; transition: background .2s, color .2s; }
+.targhette button::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 32px; height: 22px; transform: translateX(-50%); background: linear-gradient(to top right, transparent 47%, var(--gold) 47% 53%, transparent 53%) left / 50% 100% no-repeat, linear-gradient(to top left, transparent 47%, var(--gold) 47% 53%, transparent 53%) right / 50% 100% no-repeat; }
+.targhette .material-symbols-outlined { font-size: 28px; }
+.targhette button:hover { background: #5d4433; }
+.targhette button[aria-pressed="true"] { background: var(--oro-chiaro); color: var(--legno); animation: dondola .9s ease-out; }
+@keyframes dondola { 20% { transform: rotate(9deg); } 45% { transform: rotate(-6deg); } 70% { transform: rotate(3deg); } }
+.stanze { --bordo: max(24px, calc((100vw - 1120px) / 2)); display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--bordo); padding: 0 var(--bordo) 14px; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.stanza { position: relative; flex: 0 0 min(82vw, 390px); height: min(540px, 74vh); min-height: 440px; padding: 0; border: 0; border-radius: 6px; overflow: hidden; scroll-snap-align: start; cursor: pointer; text-align: left; background: var(--legno); color: var(--verde-dark); font: inherit; }
+.stanza img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.stanza .a-sinistra { object-position: 14% center; }
+.stanza:hover img { transform: scale(1.04); }
+.stanza-testo { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 5px; padding: 17px 18px 16px; border-radius: 4px; background: var(--cream); font-size: 15px; line-height: 1.5; }
+.stanza-nome { font: 400 27px/1.1 'Fraunces', Georgia, serif; }
+.stanza-testo em { justify-self: start; margin-top: 4px; font-style: normal; font-weight: 500; border-bottom: 2px solid var(--gold); }
+
+/* Libro degli ospiti */
+.libro { background: var(--sand); }
+.libro-aperto { position: relative; display: grid; grid-template-columns: 1fr 1.35fr; margin-top: 38px; border: 10px solid var(--legno); border-radius: 8px; background: #fffdf6; perspective: 1600px; }
+.libro-sx { display: grid; align-content: center; gap: 30px; padding: 44px; border-right: 1px solid #d9d2bd; background: linear-gradient(to left, #e9e2ce, transparent 34px); }
+.libro-voto strong { display: block; font: 400 68px/1 'Fraunces', Georgia, serif; color: var(--verde); }
+.libro-voto span { font-size: 15px; color: var(--muted); }
+.libro-dx { display: grid; overflow: hidden; background: repeating-linear-gradient(transparent 0 35px, #dfe5da 35px 36px) 0 40px, linear-gradient(to right, #e9e2ce, transparent 34px); }
+.pagina { grid-area: 1 / 1; visibility: hidden; padding: 40px 44px 30px; transform-origin: left; font-family: 'Caveat', cursive; color: var(--verde-dark); }
+.pagina.attiva { visibility: visible; animation: sfoglia .55s ease-out; }
+.libro-dx.fermo .pagina.attiva { animation: none; }
+@keyframes sfoglia { from { transform: rotateY(-70deg); opacity: .2; } }
+.pagina blockquote { margin: 0; font-size: 29px; line-height: 36px; }
+.pagina .firma { margin: 36px 0 0; font-size: 26px; line-height: 36px; color: var(--terracotta); }
+.libro-nav { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 24px 0; font-size: 15px; }
+.libro-nav button { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--verde); color: #fff; cursor: pointer; }
+.libro .review-links { justify-content: center; }
+
+/* Che giornata vuoi? */
+.giornata { background: var(--cream); }
+.voglie { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 14px; }
+.voglie button { min-height: 48px; padding: 10px 22px; border: 0; border-radius: 99px; background: var(--verde-soft); color: var(--verde-dark); font: 500 16px 'Poppins', sans-serif; cursor: pointer; }
+.voglie button[aria-pressed="true"] { background: var(--verde); color: #fff; }
+.tappe { list-style: none; margin: 0 0 30px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+.tappe li { padding-top: 24px; animation: arriva .45s both; }
+.tappe .quando { font: 500 27px/1 'Caveat', cursive; color: var(--terracotta); }
+.tappe h3 { margin: 8px 0; font: 400 29px/1.15 'Fraunces', Georgia, serif; color: var(--verde-dark); }
+.tappe p { font-size: 16px; line-height: 1.6; color: var(--muted); }
+@keyframes arriva { from { opacity: 0; transform: translateY(12px); } }
+
+.notizie { padding: 60px 0; background: var(--sand); }
+.notizie .lead-form { max-width: 560px; margin: 0 auto; border: 0; padding: 0; }
+
+/* Cartolina */
+.crea-cartolina { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; margin-top: 14px; border: 2px dashed var(--gold); border-radius: 4px; background: #fffdf6; color: var(--verde-dark); font: 500 15px 'Poppins', sans-serif; cursor: pointer; }
+.cartolina { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 18px; border: 0; border-radius: 8px; background: var(--cream); overflow: auto; }
+.cartolina::backdrop { background: #22331fd9; }
+.cartolina-testa { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.cartolina-testa h2 { font: 400 27px 'Fraunces', Georgia, serif; color: var(--verde-dark); }
+.cartolina-testa button { width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
+.cartolina canvas { display: block; width: auto; max-width: 100%; max-height: 58dvh; margin: 0 auto; box-shadow: 0 6px 24px #22331f40; }
+.cartolina label { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 15px; }
+.cartolina label input { width: 20px; height: 20px; accent-color: var(--verde); }
+.cartolina .btn { width: 100%; }
+
+@media (max-width: 760px) {
+  .cot { padding: 64px 0; }
+  .giro { padding-bottom: 50px; }
+  .hero-text { margin: 14px 0 20px; }
+  .hero-footer > span { visibility: hidden; }
+  .tramonto { top: 20px; right: 20px; font-size: 22px; max-width: 190px; text-align: right; }
+  .tramonto::after { width: 40px; height: 40px; }
+  .stanza { height: 440px; min-height: 0; }
+  #servizi .features-grid { row-gap: 0; align-items: stretch; }
+  #servizi .feature-card { min-height: 0; align-self: stretch; align-content: center; display: grid; grid-template-columns: 34px 1fr; align-items: center; padding: 13px 0; }
+  #servizi .feature-card h3 { margin: 0; font-size: 18px; }
+  #servizi .feature-card > span { font-size: 24px; line-height: 1; }
+  #servizi .feature-card p { grid-column: 2; font-size: 14px; }
+  #servizi .feature-card:not(:nth-child(9)):not(:nth-child(12)) p { display: none; }
+  .paesaggio svg { height: 170px; }
+  .paesaggio strong { font-size: 17px; }
+  .paesaggio li > span:last-child { display: block; font-size: 13px; line-height: 1.35; }
+  .targhette { gap: 8px; }
+  .targhette button { flex: 1 1 0; height: 50px; }
+  .targhette .material-symbols-outlined { font-size: 24px; }
+  .libro-aperto { grid-template-columns: 1fr; border-width: 7px; }
+  .libro-sx { grid-template-columns: 1fr 1fr; gap: 14px; padding: 22px 20px; border: 0; border-bottom: 1px solid #d9d2bd; background: none; }
+  .libro-voto strong { font-size: 46px; }
+  .libro-voto span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; }
+  .pagina { padding: 32px 20px 24px; }
+  .libro-dx { background-position: 0 28px, 0 0; }
+  .libro-dx { background-image: repeating-linear-gradient(transparent 0 31px, #dfe5da 31px 32px), linear-gradient(to right, #e9e2ce, transparent 26px); }
+  .pagina blockquote { font-size: 24px; line-height: 32px; }
+  .pagina .firma { margin-top: 32px; font-size: 24px; line-height: 32px; }
+  .tappe { grid-template-columns: 1fr; gap: 0; }
+  .tappe li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 20px 0; }
+  .tappe li + li { border-top: 2px dashed #caa75d77; }
+  .tappe .quando { font-size: 25px; line-height: 30px; }
+  .tappe h3 { margin: 0 0 4px; font-size: 24px; }
+  .giornata .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .targhette button, .pagina.attiva, .tappe li { animation: none !important; }
+}

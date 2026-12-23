@@ -99,6 +99,7 @@ if (typeof document !== 'undefined') (() => {
   function mostra() {
     const p = attuale();
     box.hidden = !p;
+    document.dispatchEvent(new Event('preventivo'));
     if (!p) { box.replaceChildren(); return; }
 
     if (p.stato !== 'ok') {
@@ -121,6 +122,12 @@ if (typeof document !== 'undefined') (() => {
       nota(tt(`Prezzo diretto con ${incluso(p)}. Riferimento: tariffa Airbnb${p.colazione ? ', colazione come su Booking' : ''}. Preventivo da confermare su WhatsApp.`, `Direct price with ${incluso(p)}. Reference: Airbnb rate${p.colazione ? ', breakfast as on Booking' : ''}. Quote to be confirmed on WhatsApp.`), 'preventivo-nota')
     );
   }
+
+  // Usata da cottage.js per la cartolina.
+  window.datiPreventivo = () => {
+    const p = attuale();
+    return p && p.stato !== 'minimo' ? { ...p, arrivo: checkinInput.value, partenza: checkoutInput.value, prezzo: p.stato === 'ok' ? euro(p.totale) : '' } : null;
+  };
 
   // Usata da script.js quando compone il messaggio.
   window.righePreventivo = () => {

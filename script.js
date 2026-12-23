@@ -681,7 +681,7 @@ const spaceData = {
     kicker: 'Giardino',
     title: 'Giardino privato',
     desc: 'Il giardino è l’ingresso della casa: cancello con insegna, prato, sedie lounge sotto l’ombrellone e un tavolo per i pasti all’aperto, con vista sulle montagne.',
-    photos: ['assets/giardino-6.webp', 'assets/giardino-1.webp', 'assets/giardino-10.webp', 'assets/giardino-12.webp', 'assets/giardino-13.webp', 'assets/giardino-5.webp'],
+    photos: ['assets/giardino-17.webp', 'assets/giardino-18.webp', 'assets/giardino-19.webp', 'assets/giardino-20.webp'],
     items: [
       ['chair', 'Sedie lounge e ombrellone per rilassarsi sul prato.'],
       ['table_restaurant', 'Tavolo esterno per colazioni e cene all’aperto.'],
@@ -777,7 +777,7 @@ function prevSpacePhoto() {
   showSpacePhoto();
 }
 
-document.querySelectorAll('.space-card').forEach((card) => {
+document.querySelectorAll('.stanza').forEach((card) => {
   card.addEventListener('click', () => openSpaceModal(card.dataset.space));
 });
 
@@ -997,9 +997,9 @@ const T_EN = {
   'rec.s1p': '17 reviews · Guest favourite · Superhost',
   'rec.s2': '9.0/10',
   'rec.s2p': '15 reviews · Wonderful',
-  'rec.attrT': '\u2013 Tobias, Switzerland · Booking',
-  'rec.attrM': '\u2013 Maria, France · Booking',
-  'rec.attrV': '\u2013 Vincenzo, Italy · Booking',
+  'rec.attrT': 'Tobias, Switzerland · Booking',
+  'rec.attrM': 'Maria, France · Booking',
+  'rec.attrV': 'Vincenzo, Italy · Booking',
   'rec.seeB': 'See on Booking',
   'rec.seeA': 'See on Airbnb',
   'cont.kicker': 'Contact',

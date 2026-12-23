@@ -9,19 +9,33 @@
   <meta property="og:title" content="A Casa di Marco · Garden Cottage Escape a Salerno" />
   <meta property="og:description" content="Casa vacanze a Salerno con giardino privato, parcheggio gratuito e ambienti accoglienti per famiglie, coppie e gruppi." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/giardino-1.webp" />
+  <meta property="og:image" content="https://a-casa-di-marco.github.io/A-Casa-di-Marco-Official-Site-/assets/giardino-17.webp" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=anteprima-1" />
   <link rel="stylesheet" href="cinematic.css?v=phone-reveal-2" />
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="extras.css?v=7" />
+  <link rel="stylesheet" href="cottage.css?v=6" />
 </head>
 
 <body>
+  <div class="cancello" id="cancello" aria-hidden="true" hidden>
+    <picture><source media="(max-width: 700px)" srcset="assets/giardino-17-mobile.webp"><img class="giardino" src="assets/giardino-17.webp" alt="" loading="lazy"></picture>
+    <img class="anta" src="assets/cancello.webp" alt="" loading="lazy">
+  </div>
+  <script>
+    // L'ingresso dal cancello appare solo alla prima visita; ?cancello lo mostra di nuovo.
+    try {
+      if ((!localStorage.getItem('cancello') && !location.hash || /[?&]cancello/.test(location.search)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.getElementById('cancello').hidden = false;
+        document.documentElement.classList.add('ingresso');
+      }
+    } catch (e) {}
+  </script>
   <a class="skip-link" href="#casa">Salta al contenuto</a>
   <header class="site-header" id="home">
     <nav class="nav">
@@ -35,7 +49,7 @@
       <div class="nav-links" id="navLinks">
         <a href="#casa" data-i18n="nav.casa">La casa</a>
         <a href="#spazi" data-i18n="nav.spaces">Gli spazi</a>
-        <a href="#foto" data-i18n="nav.foto">Foto</a>
+        <a href="#giornata" data-i18n="c.navGio">Che giornata vuoi?</a>
         <a href="#posizione" data-i18n="nav.dove">Dove siamo</a>
         <a href="#disponibilita" class="nav-cta" data-i18n="nav.reserve">Il tuo soggiorno ↗</a>
       </div>
@@ -49,19 +63,17 @@
 
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
-        <picture><source media="(max-width: 700px)" srcset="assets/video/poster-mobile-giardino.jpg"><img src="assets/video/poster-desktop.jpg" alt="" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 700px)" srcset="assets/giardino-17-mobile.webp"><img src="assets/video/poster-desktop.jpg" alt="" fetchpriority="high"></picture>
         <video id="heroVideo" muted loop playsinline preload="none" tabindex="-1"></video>
       </div>
       <div class="hero-content">
-        <p class="eyebrow" data-i18n="cinema.eyebrow">Giardino privato · Tra città e Costiera</p>
         <h1 data-i18n="cinema.title">A Casa <span class="hero-name">di <em>Marco</em></span></h1>
-        <p class="hero-text" data-i18n="cinema.subtitle"><em>Il tuo angolo di quiete a Salerno.</em></p>
+        <p class="hero-text"><span data-i18n="c.sub">Un cottage nel verde, a 10&nbsp;minuti dal centro di Salerno.</span></p>
         <div class="hero-actions">
           <a class="btn primary" href="#disponibilita"><span data-i18n="cinema.reserve">Scegli le tue date</span><span aria-hidden="true">↗</span></a>
           <button class="tour-trigger" type="button"><span class="play-circle" aria-hidden="true">▷</span><span data-i18n="cinema.tour">Entra, sei a casa</span></button>
         </div>
         <p class="hero-offer"><span class="material-symbols-outlined" aria-hidden="true">sell</span><span data-i18n="x.offer">Prenota diretto: −15% sul prezzo Airbnb</span></p>
-        <p class="hero-trust"><span class="material-symbols-outlined" aria-hidden="true">star</span><span data-i18n="x.trust">4,88 su Airbnb · 9,0 su Booking · Superhost</span></p>
       </div>
       <div class="hero-footer"><span data-i18n="cinema.location">SALERNO, CAMPANIA · ITALIA</span><button id="videoToggle" type="button" aria-label="Riproduci video" aria-pressed="false"><span aria-hidden="true">▷</span> <span data-video-label>Riproduci</span></button></div>
       <a class="scroll-hint" href="#casa" aria-label="Scorri per continuare" data-i18n-aria="hero.scrollAria">
@@ -71,12 +83,21 @@
   </header>
 
   <main>
-    <div class="stay-strip" aria-label="La casa in breve">
-      <div><span class="material-symbols-outlined" aria-hidden="true">cottage</span><span data-i18n="cinema.entire">Una casa tutta tua</span></div>
-      <div><span class="material-symbols-outlined" aria-hidden="true">groups</span><span data-i18n="cinema.guests">Fino a 5 ospiti</span></div>
-      <div><span class="material-symbols-outlined" aria-hidden="true">park</span><span data-i18n="cinema.garden">Giardino privato</span></div>
-      <div><span class="material-symbols-outlined" aria-hidden="true">local_parking</span><span data-i18n="cinema.parking">Parcheggio gratuito</span></div>
-    </div>
+    <section class="paesaggio" aria-label="Dove si trova la casa" data-i18n-aria="c.paeAria">
+      <p class="tramonto" id="tramonto"></p>
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <path class="m1" d="M0 120 90 62 170 105 300 18 410 98 500 66 620 150 760 178 900 200 1200 214V300H0z"/>
+        <path class="m2" d="M0 178 120 128 230 172 350 108 470 168 600 186 760 214 930 226 1200 236V300H0z"/>
+        <path class="m3" d="M0 226 160 204 330 222 520 210 740 238 960 250 1200 254V300H0z"/>
+        <path class="mare" d="M800 262Q900 250 1000 259T1200 256V300H780z"/>
+      </svg>
+      <ol>
+        <li><span class="material-symbols-outlined" aria-hidden="true">landscape</span><strong data-i18n="c.p1">Montagne</strong><span data-i18n="c.p1p">viste dal giardino</span></li>
+        <li class="qui"><span class="material-symbols-outlined" aria-hidden="true">cottage</span><strong data-i18n="c.p2">Casa</strong><span data-i18n="c.p2p">nel verde</span></li>
+        <li><span class="material-symbols-outlined" aria-hidden="true">location_city</span><strong data-i18n="c.p3">Centro</strong><span data-i18n="c.p3p">10 min in auto</span></li>
+        <li><span class="material-symbols-outlined" aria-hidden="true">sailing</span><strong>Vietri</strong><span data-i18n="c.p4p">15 min in auto</span></li>
+      </ol>
+    </section>
     <section class="section calm-section refuge-section" id="casa">
       <div class="calm-layout refuge-layout">
         <div class="calm-copy">
@@ -93,189 +114,12 @@
             <span data-i18n="home.ch5"><span class="material-symbols-outlined">child_care</span> 1 culla su richiesta</span>
           </div>
 
-          <div class="calm-points" aria-label="Punti forti per il relax" data-i18n-aria="home.pointsAria">
-            <article>
-              <span><span class="material-symbols-outlined">bedtime</span></span>
-              <strong data-i18n="home.pt1s">Si dorme meglio</strong>
-              <p data-i18n="home.pt1p">Zona più silenziosa, perfetta per riposare dopo una giornata lunga.</p>
-            </article>
-            <article>
-              <span><span class="material-symbols-outlined">park</span></span>
-              <strong data-i18n="home.pt2s">Giardino privato</strong>
-              <p data-i18n="home.pt2p">Uno spazio esterno riservato per staccare davvero.</p>
-            </article>
-            <article>
-              <span><span class="material-symbols-outlined">lock</span></span>
-              <strong data-i18n="home.pt3s">Privacy</strong>
-              <p data-i18n="home.pt3p">Ingresso indipendente, calma e spazi tutti per voi.</p>
-            </article>
-          </div>
         </div>
 
         <figure class="calm-photo">
-          <img loading="lazy" decoding="async" src="assets/giardino-12.webp" alt="Il giardino privato di A Casa di Marco" onerror="this.src='assets/placeholder.svg'">
+          <img loading="lazy" decoding="async" src="assets/giardino-19.webp" alt="Il giardino privato di A Casa di Marco" onerror="this.src='assets/placeholder.svg'">
           <figcaption data-i18n="cinema.caption">Un piccolo angolo verde. Solo per te.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="section reviews-section" id="recensioni">
-      <div class="section-heading centered">
-        <span class="section-kicker" data-i18n="rec.kicker">Recensioni</span>
-        <h2 data-i18n="rec.h2">Cosa apprezzano gli ospiti</h2>
-        <p data-i18n="rec.p">Le recensioni originali pubblicate dagli ospiti su Booking e Airbnb.</p>
-      </div>
-
-      <div class="review-summary-grid">
-        <article class="review-score-card airbnb">
-          <span class="platform">Airbnb</span>
-          <strong data-i18n="rec.s1">4,88/5</strong>
-          <p data-i18n="rec.s1p">17 recensioni · Amato dagli ospiti · Superhost</p>
-        </article>
-        <article class="review-score-card booking">
-          <span class="platform">Booking</span>
-          <strong data-i18n="rec.s2">9,0/10</strong>
-          <p data-i18n="rec.s2p">15 recensioni · Wonderful</p>
-        </article>
-      </div>
-
-      <div class="reviews-grid" id="reviewsGrid">
-        <article class="review-card">
-          <p>“Ci siamo sentiti come a casa, la host è stata gentilissima”</p>
-          <span data-i18n="rec.attrV">– Vincenzo, Italia · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“Un luogo dove ci si sente bene, lontano dai rumori della città. Tranquillità circondata da natura e fiori. Un luogo perfetto per visitare la costa. L'host è molto gentile, reattiva e discreta. Lo consigliamo al 100%.”</p>
-          <span>– Prisca · Airbnb</span>
-        </article>
-        <article class="review-card">
-          <p>“Very nice house with two bedrooms and lovely garden. There are all facilities that you need. We are feeling like at home.”</p>
-          <span>– Tijana, Serbia · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“Very nice hosts, cozy and quiet appartment outside the hustle and bustle of the city”</p>
-          <span data-i18n="rec.attrT">– Tobias, Svizzera · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“Wonderful and comfortable apartment with super helpful hosts who provide extra attention &amp; quality services”</p>
-          <span>– Rowena, Australia · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“On peut garer la voiture dans la cour, ce qui est très pratique. Endroit calme, sur les hauteurs de la ville de Salerne, avec vue sur la montagne.”</p>
-          <span data-i18n="rec.attrM">– Maria, Francia · Booking</span>
-        </article>
-        <article class="review-card">
-          <p>“Abbiamo trascorso un piacevole soggiorno a casa di Marco. L'alloggio era perfetto, pulito e accogliente. Siamo stati accolti molto bene da Asja, che è stata anche sempre reattiva quando avevo una domanda. Piccolo extra: una guida da scaricare con un sacco di buoni indirizzi e idee. Raccomando questo alloggio. Grazie Asja per aver reso il nostro soggiorno così piacevole.”</p>
-          <span>– Laura · Airbnb</span>
-        </article>
-        <article class="review-card">
-          <p>“A Casa di Marco è un posto molto affascinante, lontano dalla trafficata Costiera Amalfitana. Tranquillo, silenzioso, con un bellissimo giardino in cui ci riposavamo ogni sera, caldo, piacevole con il suono dei grilli. La casa è molto ben attrezzata con tutto il necessario. Asja ci ha accolto calorosamente e ci ha fatto dei regali già all'ingresso. Nelle vicinanze ci sono molti negozi e ristoranti. Lo consigliamo a tutti e ne conserveremo un ricordo affettuoso.”</p>
-          <span>– Michal · Airbnb</span>
-        </article>
-        <article class="review-card">
-          <p>“Stefania e Asja sono due host fantastiche. Sempre disponibili. È la seconda volta che soggiorniamo in questa abitazione e sicuramente ci ritorneremo. Casa accogliente e riservata. Stefania è stata anche bravissima ed efficientissima a risolvere un guasto in casa, dimostrandosi anche molto professionale e attenta ai suoi ospiti. Come detto, ritorneremo. Grazie”</p>
-          <span>– Gregory · Airbnb</span>
-        </article>
-      </div>
-
-      <button class="reviews-toggle" id="reviewsToggle" type="button" aria-expanded="false" aria-controls="reviewsGrid" hidden>
-        <span class="reviews-show" data-i18n="rec.showAll">Leggi tutte le recensioni</span>
-        <span class="reviews-hide" data-i18n="rec.showLess">Mostra meno</span>
-        <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
-      </button>
-      <div class="review-links">
-        <a class="btn secondary" href="https://www.booking.com/Share-uQFGj4" target="_blank" rel="noopener" data-i18n="rec.seeB">Vedi su Booking</a>
-        <a class="btn secondary" href="https://www.airbnb.it/rooms/1181843855745217150" target="_blank" rel="noopener" data-i18n="rec.seeA">Vedi su Airbnb</a>
-      </div>
-    </section>
-
-    <section class="section sleep-section" id="spazi">
-      <div class="wrap">
-      <div class="section-heading centered">
-        <span class="section-kicker" data-i18n="spazi.kicker">02 / Spazi da vivere</span>
-        <h2 data-i18n="spazi.h2">Fai spazio ai bei momenti.</h2>
-        <p data-i18n="spazi.p">Camere, bagno, cucina, veranda e giardino: clicca su ogni spazio per vedere foto e dettagli.</p>
-      </div>
-
-      <div class="spaces-grid">
-        <button class="space-card" type="button" data-space="camera1" aria-label="Apri dettagli Camera matrimoniale" data-i18n-aria="spazi.a1">
-          <img loading="lazy" decoding="async" src="assets/camera-matrimoniale-1.webp" alt="Camera matrimoniale" onerror="this.src='assets/placeholder.svg'">
-          <div class="space-card-content">
-            <span class="space-icon"><span class="material-symbols-outlined">king_bed</span></span>
-            <h3 data-i18n="spazi.t1">Camera matrimoniale</h3>
-            <p data-i18n="spazi.d1"><strong>1 letto matrimoniale</strong> · fino a 2 persone.</p>
-            <div class="space-tags">
-              <span data-i18n="spazi.g1">2 posti letto</span>
-              <span data-i18n="spazi.g2">Culla su richiesta</span>
-            </div>
-          </div>
-        </button>
-
-        <button class="space-card" type="button" data-space="camera2" aria-label="Apri dettagli Seconda camera" data-i18n-aria="spazi.a2">
-          <img loading="lazy" decoding="async" src="assets/camera-2-1.webp" alt="Seconda camera: due lettini singoli e letto a castello" onerror="this.src='assets/placeholder.svg'">
-          <div class="space-card-content">
-            <span class="space-icon"><span class="material-symbols-outlined">single_bed</span></span>
-            <h3 data-i18n="spazi.t2">Seconda camera</h3>
-            <p data-i18n="spazi.d2"><strong>2 lettini singoli</strong> e un letto a castello.</p>
-            <div class="space-tags">
-              <span data-i18n="spazi.g3">3 posti letto</span>
-              <span data-i18n="spazi.g4">Ideale per famiglie</span>
-            </div>
-          </div>
-        </button>
-
-        <button class="space-card" type="button" data-space="bagno" aria-label="Apri dettagli Bagno" data-i18n-aria="spazi.a3">
-          <img loading="lazy" decoding="async" src="assets/bagno-1.webp" alt="Bagno" onerror="this.src='assets/placeholder.svg'">
-          <div class="space-card-content">
-            <span class="space-icon"><span class="material-symbols-outlined">shower</span></span>
-            <h3 data-i18n="spazi.t3">Bagno</h3>
-            <p data-i18n="spazi.d3">Bagno pratico con servizi essenziali e lavatrice nell’alloggio.</p>
-            <div class="space-tags">
-              <span data-i18n="spazi.g5">Doccia</span>
-              <span data-i18n="spazi.g6">Lavatrice</span>
-            </div>
-          </div>
-        </button>
-
-        <button class="space-card" type="button" data-space="cucina" aria-label="Apri dettagli Cucina" data-i18n-aria="spazi.a4">
-          <img loading="lazy" decoding="async" src="assets/cucina-2.webp" alt="Cucina" onerror="this.src='assets/placeholder.svg'">
-          <div class="space-card-content">
-            <span class="space-icon"><span class="material-symbols-outlined">cooking</span></span>
-            <h3 data-i18n="spazi.t4">Cucina</h3>
-            <p data-i18n="spazi.d4">Cucina attrezzata per colazioni, pasti semplici e soggiorni più lunghi.</p>
-            <div class="space-tags">
-              <span data-i18n="spazi.g7">Attrezzata</span>
-              <span data-i18n="spazi.g8">Caffè</span>
-            </div>
-          </div>
-        </button>
-
-        <button class="space-card" type="button" data-space="veranda" aria-label="Apri dettagli Veranda" data-i18n-aria="spazi.a5">
-          <img loading="lazy" decoding="async" src="assets/veranda-4.webp" alt="Veranda con tavolo da pranzo" onerror="this.src='assets/placeholder.svg'">
-          <div class="space-card-content">
-            <span class="space-icon"><span class="material-symbols-outlined">deck</span></span>
-            <h3 data-i18n="spazi.t5">Veranda</h3>
-            <p data-i18n="spazi.d5"><strong>Sala da pranzo coperta</strong> affacciata sul giardino.</p>
-            <div class="space-tags">
-              <span data-i18n="spazi.g9">Sala da pranzo</span>
-              <span data-i18n="spazi.g10">Vista giardino</span>
-            </div>
-          </div>
-        </button>
-
-        <button class="space-card" type="button" data-space="giardino" aria-label="Apri dettagli Giardino" data-i18n-aria="spazi.a6">
-          <img loading="lazy" decoding="async" src="assets/giardino-6.webp" alt="Giardino con zona relax" onerror="this.src='assets/placeholder.svg'">
-          <div class="space-card-content">
-            <span class="space-icon"><span class="material-symbols-outlined">park</span></span>
-            <h3 data-i18n="spazi.t6">Giardino</h3>
-            <p data-i18n="spazi.d6"><strong>Prato e zona relax</strong> con vista sulle montagne.</p>
-            <div class="space-tags">
-              <span data-i18n="spazi.g11">Zona relax</span>
-              <span data-i18n="spazi.g12">Pranzi all’aperto</span>
-            </div>
-          </div>
-        </button>
-      </div>
       </div>
     </section>
 
@@ -297,6 +141,78 @@
       </div>
     </div>
 
+    <section class="cot giro" id="spazi">
+      <div class="cot-in">
+        <h2 data-i18n="c.giroH">Fai il giro di casa</h2>
+        <div class="targhette" id="targhette" role="group" aria-label="Scegli una stanza" data-i18n-aria="c.targhe">
+          <button type="button" data-stanza="giardino" aria-label="Giardino" data-i18n-aria="spazi.t6" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">park</span></button>
+          <button type="button" data-stanza="veranda" aria-label="Veranda" data-i18n-aria="spazi.t5" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">deck</span></button>
+          <button type="button" data-stanza="cucina" aria-label="Cucina" data-i18n-aria="spazi.t4" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">cooking</span></button>
+          <button type="button" data-stanza="camera1" aria-label="Camera matrimoniale" data-i18n-aria="spazi.t1" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">king_bed</span></button>
+          <button type="button" data-stanza="camera2" aria-label="Seconda camera" data-i18n-aria="spazi.t2" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">bedroom_child</span></button>
+          <button type="button" data-stanza="bagno" aria-label="Bagno" data-i18n-aria="spazi.t3" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">shower</span></button>
+        </div>
+      </div>
+      <div class="stanze" id="stanze">
+        <button class="stanza" type="button" data-space="giardino">
+          <img loading="lazy" decoding="async" class="a-sinistra" src="assets/giardino-20.webp" alt="">
+          <span class="stanza-testo"><strong class="stanza-nome" data-i18n="spazi.t6">Giardino</strong><span data-i18n="spazi.d6"><strong>Prato e zona relax</strong> con vista sulle montagne.</span><em data-i18n="c.foto">Guarda le foto</em></span>
+        </button>
+        <button class="stanza" type="button" data-space="veranda">
+          <img loading="lazy" decoding="async" src="assets/veranda-3.webp" alt="">
+          <span class="stanza-testo"><strong class="stanza-nome" data-i18n="spazi.t5">Veranda</strong><span data-i18n="spazi.d5"><strong>Sala da pranzo coperta</strong> affacciata sul giardino.</span><em data-i18n="c.foto">Guarda le foto</em></span>
+        </button>
+        <button class="stanza" type="button" data-space="cucina">
+          <img loading="lazy" decoding="async" src="assets/cucina-6.webp" alt="">
+          <span class="stanza-testo"><strong class="stanza-nome" data-i18n="spazi.t4">Cucina</strong><span data-i18n="spazi.d4">Cucina attrezzata per colazioni, pasti semplici e soggiorni più lunghi.</span><em data-i18n="c.foto">Guarda le foto</em></span>
+        </button>
+        <button class="stanza" type="button" data-space="camera1">
+          <img loading="lazy" decoding="async" src="assets/camera-matrimoniale-7.webp" alt="">
+          <span class="stanza-testo"><strong class="stanza-nome" data-i18n="spazi.t1">Camera matrimoniale</strong><span data-i18n="spazi.d1"><strong>1 letto matrimoniale</strong> · fino a 2 persone.</span><em data-i18n="c.foto">Guarda le foto</em></span>
+        </button>
+        <button class="stanza" type="button" data-space="camera2">
+          <img loading="lazy" decoding="async" src="assets/camera-2-1.webp" alt="">
+          <span class="stanza-testo"><strong class="stanza-nome" data-i18n="spazi.t2">Seconda camera</strong><span data-i18n="spazi.d2"><strong>2 lettini singoli</strong> e un letto a castello.</span><em data-i18n="c.foto">Guarda le foto</em></span>
+        </button>
+        <button class="stanza" type="button" data-space="bagno">
+          <img loading="lazy" decoding="async" src="assets/bagno-2.webp" alt="">
+          <span class="stanza-testo"><strong class="stanza-nome" data-i18n="spazi.t3">Bagno</strong><span data-i18n="spazi.d3">Bagno pratico con servizi essenziali e lavatrice nell’alloggio.</span><em data-i18n="c.foto">Guarda le foto</em></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="cot libro" id="recensioni">
+      <div class="cot-in">
+        <h2 data-i18n="c.libroH">Il libro degli ospiti</h2>
+        <div class="libro-aperto" id="libro">
+          <div class="libro-sx">
+            <p class="libro-voto"><strong data-i18n="c.voto1">4,88</strong><span data-i18n="c.voto1p">su 5 per 17 ospiti di Airbnb</span></p>
+            <p class="libro-voto"><strong data-i18n="c.voto2">9,0</strong><span data-i18n="c.voto2p">su 10 per 15 ospiti di Booking</span></p>
+          </div>
+          <div class="libro-dx" id="libroPagine" aria-live="polite">
+            <article class="pagina"><blockquote>“Ci siamo sentiti come a casa, la host è stata gentilissima”</blockquote><p class="firma" data-i18n="rec.attrV">Vincenzo, Italia · Booking</p></article>
+            <article class="pagina"><blockquote>“Un luogo dove ci si sente bene, lontano dai rumori della città. Tranquillità circondata da natura e fiori. Un luogo perfetto per visitare la costa. L'host è molto gentile, reattiva e discreta. Lo consigliamo al 100%.”</blockquote><p class="firma">Prisca · Airbnb</p></article>
+            <article class="pagina"><blockquote>“Very nice house with two bedrooms and lovely garden. There are all facilities that you need. We are feeling like at home.”</blockquote><p class="firma">Tijana, Serbia · Booking</p></article>
+            <article class="pagina"><blockquote>“Very nice hosts, cozy and quiet appartment outside the hustle and bustle of the city”</blockquote><p class="firma" data-i18n="rec.attrT">Tobias, Svizzera · Booking</p></article>
+            <article class="pagina"><blockquote>“Wonderful and comfortable apartment with super helpful hosts who provide extra attention &amp; quality services”</blockquote><p class="firma">Rowena, Australia · Booking</p></article>
+            <article class="pagina"><blockquote>“On peut garer la voiture dans la cour, ce qui est très pratique. Endroit calme, sur les hauteurs de la ville de Salerne, avec vue sur la montagne.”</blockquote><p class="firma" data-i18n="rec.attrM">Maria, Francia · Booking</p></article>
+            <article class="pagina"><blockquote>“Abbiamo trascorso un piacevole soggiorno a casa di Marco. L'alloggio era perfetto, pulito e accogliente. Siamo stati accolti molto bene da Asja, che è stata anche sempre reattiva quando avevo una domanda. Piccolo extra: una guida da scaricare con un sacco di buoni indirizzi e idee. Raccomando questo alloggio. Grazie Asja per aver reso il nostro soggiorno così piacevole.”</blockquote><p class="firma">Laura · Airbnb</p></article>
+            <article class="pagina"><blockquote>“A Casa di Marco è un posto molto affascinante, lontano dalla trafficata Costiera Amalfitana. Tranquillo, silenzioso, con un bellissimo giardino in cui ci riposavamo ogni sera, caldo, piacevole con il suono dei grilli. La casa è molto ben attrezzata con tutto il necessario. Asja ci ha accolto calorosamente e ci ha fatto dei regali già all'ingresso. Nelle vicinanze ci sono molti negozi e ristoranti. Lo consigliamo a tutti e ne conserveremo un ricordo affettuoso.”</blockquote><p class="firma">Michal · Airbnb</p></article>
+            <article class="pagina"><blockquote>“Stefania e Asja sono due host fantastiche. Sempre disponibili. È la seconda volta che soggiorniamo in questa abitazione e sicuramente ci ritorneremo. Casa accogliente e riservata. Stefania è stata anche bravissima ed efficientissima a risolvere un guasto in casa, dimostrandosi anche molto professionale e attenta ai suoi ospiti. Come detto, ritorneremo. Grazie”</blockquote><p class="firma">Gregory · Airbnb</p></article>
+          </div>
+        </div>
+        <div class="libro-nav">
+          <button type="button" id="libroPrev" aria-label="Recensione precedente" data-i18n-aria="c.prec"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button>
+          <span id="libroConta"></span>
+          <button type="button" id="libroNext" aria-label="Recensione successiva" data-i18n-aria="c.succ"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+        </div>
+        <div class="review-links">
+        <a class="btn secondary" href="https://www.booking.com/Share-uQFGj4" target="_blank" rel="noopener" data-i18n="rec.seeB">Vedi su Booking</a>
+        <a class="btn secondary" href="https://www.airbnb.it/rooms/1181843855745217150" target="_blank" rel="noopener" data-i18n="rec.seeA">Vedi su Airbnb</a>
+      </div>
+      </div>
+    </section>
+
     <section class="section guide-section" id="guida">
       <div class="wrap">
       <div class="guide-layout">
@@ -311,18 +227,6 @@
             <span data-i18n="guide.note">Qui solo un’anteprima: la guida completa viene inviata agli ospiti.</span>
           </div>
 
-          <form class="lead-form" id="leadForm" novalidate>
-            <p class="lead-title" data-i18n="x.leadTitle">Iscriviti alla newsletter</p>
-            <p class="lead-sub" data-i18n="x.leadSub">Sconti riservati, novità sulla casa ed eventi in zona, direttamente nella tua email.</p>
-            <div class="lead-row">
-              <label class="sr-only" for="leadEmail" data-i18n="x.leadLabel">La tua email</label>
-              <input id="leadEmail" name="email" type="email" autocomplete="email" placeholder="nome@email.it" data-i18n-ph="x.leadPh" required>
-              <button class="btn primary" type="submit" data-i18n="x.leadBtn">Iscrivimi</button>
-            </div>
-            <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <label class="lead-consent"><input type="checkbox" id="leadConsent" required><span data-i18n="x.leadConsent">Accetto di ricevere la newsletter di A Casa di Marco con sconti, novità sulla casa ed eventi. Posso annullare l'iscrizione quando voglio.</span></label>
-            <p class="lead-status" id="leadStatus" role="status" aria-live="polite"></p>
-          </form>
         </div>
 
         <div class="phone-stage" role="group" aria-label="Anteprima della guida digitale" data-i18n-aria="guide.phoneLabel">
@@ -380,27 +284,13 @@
       </div>
     </section>
 
-    <section class="section for-section" id="ideale">
-      <div class="section-heading centered">
-        <span class="section-kicker" data-i18n="x.forKicker">Per chi è</span>
-        <h2 data-i18n="x.forH2">Una casa, tanti modi di viverla.</h2>
-      </div>
-      <div class="for-grid">
-        <article class="for-card">
-          <span class="material-symbols-outlined" aria-hidden="true">family_restroom</span>
-          <h3 data-i18n="x.for1h">In famiglia</h3>
-          <p data-i18n="x.for1p">Due camere, un letto a castello, culla su richiesta e un giardino privato dove i bambini possono giocare mentre voi vi riposate.</p>
-        </article>
-        <article class="for-card">
-          <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
-          <h3 data-i18n="x.for2h">In coppia</h3>
-          <p data-i18n="x.for2p">Camera matrimoniale, ingresso indipendente e serate in giardino: la calma dopo una giornata tra costa e centro.</p>
-        </article>
-        <article class="for-card">
-          <span class="material-symbols-outlined" aria-hidden="true">luggage</span>
-          <h3 data-i18n="x.for3h">Per soggiorni lunghi</h3>
-          <p data-i18n="x.for3p">Cucina attrezzata, lavatrice nell’alloggio, Wi-Fi incluso e parcheggio: tutto quello che serve per sentirsi a casa anche per più settimane.</p>
-        </article>
+    <section class="cot giornata" id="giornata">
+      <div class="cot-in">
+        <h2 data-i18n="c.gioH">Che giornata vuoi?</h2>
+        <p class="cot-intro" data-i18n="c.gioP">Scegli una voglia: ecco mattina, pomeriggio e sera partendo da casa.</p>
+        <div class="voglie" id="voglie"></div>
+        <ol class="tappe" id="tappe" aria-live="polite"></ol>
+        <a class="btn primary" id="giornataInvia" target="_blank" rel="noopener" data-i18n="c.gioInvia">Mandala a chi viene con te</a>
       </div>
     </section>
 
@@ -576,39 +466,6 @@
       </div>
     </section>
 
-    <section class="section photo-section" id="foto">
-      <div class="section-heading centered">
-        <span class="section-kicker" data-i18n="foto.kicker">Galleria</span>
-        <h2 data-i18n="foto.h2">Uno sguardo alla casa</h2>
-      </div>
-
-      <div class="gallery-carousel">
-        <div class="gallery-track" id="galleryTrack">
-          <button type="button" class="gallery-trigger slide active"><img loading="lazy" decoding="async" src="assets/giardino-6.webp" alt="Giardino e veranda"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/veranda-4.webp" alt="Veranda e tavolo da pranzo"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/cucina-2.webp" alt="Cucina attrezzata"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/camera-matrimoniale-1.webp" alt="Camera matrimoniale"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/camera-2-1.webp" alt="Seconda camera: lettini singoli e letto a castello"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/bagno-1.webp" alt="Bagno"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/giardino-1.webp" alt="Giardino e vista sulle montagne"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/camera-matrimoniale-4.webp" alt="Camera matrimoniale: vista sul letto"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/camera-matrimoniale-10.webp" alt="Camera matrimoniale: armadio e TV"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/camera-2-4.webp" alt="Seconda camera: posti letto"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/bagno-4.webp" alt="Bagno: lavabo e servizi"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/cucina-3.webp" alt="Angolo del caffè"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/cucina-4.webp" alt="Dettagli della cucina"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/veranda-6.webp" alt="Veranda affacciata sul giardino"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/veranda-9.webp" alt="Veranda: zona relax"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/veranda-10.webp" alt="Un benvenuto a Casa di Marco"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/giardino-10.webp" alt="Zona relax in giardino"></button>
-          <button type="button" class="gallery-trigger slide"><img loading="lazy" decoding="async" src="assets/giardino-12.webp" alt="Giardino e panorama"></button>
-        </div>
-        <button type="button" class="carousel-btn prev" id="galleryPrev" aria-label="Foto precedente" data-i18n-aria="aria.prevPhoto"><span class="material-symbols-outlined">chevron_left</span></button>
-        <button type="button" class="carousel-btn next" id="galleryNext" aria-label="Foto successiva" data-i18n-aria="aria.nextPhoto"><span class="material-symbols-outlined">chevron_right</span></button>
-        <span class="carousel-counter" id="galleryCounter">1 / 18</span>
-      </div>
-    </section>
-
     <section class="section availability-section" id="disponibilita">
       <div class="availability-layout">
         <div class="availability-head">
@@ -749,6 +606,21 @@
       <p class="faq-more"><span data-i18n="x.faqMore">Un’altra domanda?</span> <a href="https://wa.me/393923064010?text=Ciao%2C%20ho%20una%20domanda%20su%20A%20Casa%20di%20Marco." target="_blank" rel="noopener" data-i18n="x.faqAsk">Scrivici su WhatsApp</a></p>
     </section>
 
+    <section class="cot notizie"><div class="cot-in">
+          <form class="lead-form" id="leadForm" novalidate>
+            <p class="lead-title" data-i18n="x.leadTitle">Iscriviti alla newsletter</p>
+            <p class="lead-sub" data-i18n="x.leadSub">Sconti riservati, novità sulla casa ed eventi in zona, direttamente nella tua email.</p>
+            <div class="lead-row">
+              <label class="sr-only" for="leadEmail" data-i18n="x.leadLabel">La tua email</label>
+              <input id="leadEmail" name="email" type="email" autocomplete="email" placeholder="nome@email.it" data-i18n-ph="x.leadPh" required>
+              <button class="btn primary" type="submit" data-i18n="x.leadBtn">Iscrivimi</button>
+            </div>
+            <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="lead-consent"><input type="checkbox" id="leadConsent" required><span data-i18n="x.leadConsent">Accetto di ricevere la newsletter di A Casa di Marco con sconti, novità sulla casa ed eventi. Posso annullare l'iscrizione quando voglio.</span></label>
+            <p class="lead-status" id="leadStatus" role="status" aria-live="polite"></p>
+          </form>
+    </div></section>
+
     <section class="section contact-section" id="contatti">
       <div class="section-heading centered">
         <span class="section-kicker" data-i18n="cont.kicker">Contatti</span>
@@ -762,6 +634,12 @@
       </div>
     </section>
   </main>
+  <dialog class="cartolina" id="cartolina" aria-labelledby="cartolinaTitolo">
+    <div class="cartolina-testa"><h2 id="cartolinaTitolo" data-i18n="c.carH">La tua cartolina</h2><button type="button" id="cartolinaChiudi" aria-label="Chiudi" data-i18n-aria="c.chiudi"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+    <canvas id="cartolinaTela" width="1080" height="1350" role="img"></canvas>
+    <label id="cartolinaPrezzoRiga"><input type="checkbox" id="cartolinaPrezzo" checked> <span data-i18n="c.carPrezzo">Mostra il prezzo</span></label>
+    <button type="button" class="btn primary" id="cartolinaInvia"></button>
+  </dialog>
 
   <footer class="footer">
     <p><strong>A Casa di Marco</strong> · Garden Cottage Escape · Salerno</p>
@@ -788,10 +666,11 @@
     <video id="fullTour" controls playsinline preload="none" aria-label="Tour degli ambienti della casa"></video>
     <p data-i18n="cinema.tourNote">Il tour completo, al tuo ritmo.</p>
   </dialog>
-  <script src="script.js?v=partenza-1"></script>
-  <script src="preventivo.js?v=1"></script>
+  <script src="script.js?v=cottage-2"></script>
+  <script src="preventivo.js?v=2"></script>
   <script src="guide-demo.js?v=anteprima-1"></script>
-  <script src="cinematic.js?v=design-1"></script>
-  <script src="extras.js?v=5" defer></script>
+  <script src="cinematic.js?v=cottage-2"></script>
+  <script src="extras.js?v=6" defer></script>
+  <script src="cottage.js?v=6" defer></script>
 </body>
 </html>
