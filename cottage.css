@@ -226,6 +226,24 @@ main { padding-bottom: 0; }
 .getaround summary { list-style: none; pointer-events: none; }
 .getaround summary::-webkit-details-marker { display: none; }
 
+/* Guida: il telefono, con la copertina illustrata sul retro e il taccuino davanti */
+.phone-back, .phone-front { border: 8px solid var(--verde-dark); border-radius: 40px; box-shadow: 0 22px 44px #22331f38; }
+.phone-front::before { background: var(--verde-dark); }
+.phone-back { justify-content: flex-start; gap: 10px; padding: 74px 24px 0; color: var(--verde-dark); background: #cdd9c9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 600'%3E%3Cpath d='M0 0h300v600H0z' fill='%23cdd9c9'/%3E%3Ccircle cx='222' cy='330' r='27' fill='%23caa75d'/%3E%3Cpath d='M0 420 58 348 96 388 158 306 214 380 252 350 300 402V600H0z' fill='%239db39a'/%3E%3Cpath d='M0 466 70 412 128 456 196 402 300 462V600H0z' fill='%235f7f62'/%3E%3Cpath d='M0 516Q80 484 160 502T300 494V600H0z' fill='%233a5a40'/%3E%3Cpath d='M0 560Q120 532 300 552V600H0z' fill='%2322331f'/%3E%3Cpath d='M62 508 76 462 90 508zM84 512 96 474 108 512zM216 508 229 466 242 508z' fill='%2322331f'/%3E%3Cg transform='translate(124 456) scale(1)'%3E%3Cpath d='M34 4h9v14h-9z' fill='%234a3528'/%3E%3Cpath d='M-6 26 26 0 58 26z' fill='%23a35c3c'/%3E%3Cpath d='M0 26h52v26H0z' fill='%23f6f4ec'/%3E%3Cpath d='M21 34h11v18H21z' fill='%234a3528'/%3E%3Cpath d='M6 32h9v9H6zM38 32h9v9h-9z' fill='%23caa75d'/%3E%3C/g%3E%3C/svg%3E") bottom / cover no-repeat; }
+.phone-back::after, .phone-back-mark, .phone-back-rule { display: none; }
+.phone-back-name { max-width: none; font-size: 34px; letter-spacing: -.5px; }
+.phone-back-note { max-width: 190px; font: 500 25px/1.15 'Caveat', cursive; color: #8a4a2e; }
+.phone-front .guide-notebook { padding: 34px 20px 14px; background: #fffdf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 210'%3E%3Cpath d='M0 0h300v210H0z' fill='%23cdd9c9'/%3E%3Ccircle cx='252' cy='70' r='15' fill='%23caa75d'/%3E%3Cpath d='M0 178 40 156 84 172 150 138 196 164 246 128 300 160V210H0z' fill='%239db39a'/%3E%3Cpath d='M0 194 70 172 140 190 220 164 300 186V210H0z' fill='%235f7f62'/%3E%3Cpath d='M0 204Q90 188 180 197T300 194V210H0z' fill='%233a5a40'/%3E%3Cg transform='translate(222 170) scale(0.52)'%3E%3Cpath d='M34 4h9v14h-9z' fill='%234a3528'/%3E%3Cpath d='M-6 26 26 0 58 26z' fill='%23a35c3c'/%3E%3Cpath d='M0 26h52v26H0z' fill='%23f6f4ec'/%3E%3Cpath d='M21 34h11v18H21z' fill='%234a3528'/%3E%3Cpath d='M6 32h9v9H6zM38 32h9v9h-9z' fill='%23caa75d'/%3E%3C/g%3E%3C/svg%3E") top / 100% auto no-repeat; }
+.phone-front .notebook-heading { font: 500 20px/1.2 'Caveat', cursive; letter-spacing: 0; text-transform: none; color: #8a4a2e; }
+.phone-front .notebook-heading .material-symbols-outlined { display: none; }
+.phone-front .guide-notebook h3 { height: 142px; margin: 4px 0 0; font-size: 33px; letter-spacing: -.8px; color: var(--verde-dark); }
+.phone-front .guide-topics > button { grid-template-columns: 26px minmax(0, 1fr) 14px; gap: 12px; min-height: 72px; }
+.phone-front .guide-topics > button:first-child { border-top: 0; }
+.phone-front .guide-topics .material-symbols-outlined { font-size: 25px; color: #a35c3c; }
+.phone-front .guide-topics strong { font: 500 17px/1.25 'Fraunces', Georgia, serif; }
+.phone-front .guide-topics small { font-size: 13px; }
+.phone-front .notebook-footer { padding-top: 10px; font-size: 12px; text-align: center; }
+
 /* Sezioni lunghe, versione breve da telefono */
 @media (max-width: 760px) {
   .season-switch { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
@@ -246,16 +264,11 @@ main { padding-bottom: 0; }
   .getaround summary h4 { margin: 0; }
   .getaround details p { padding: 0 0 20px 42px; }
 
-  /* Guida: solo il taccuino, senza il telefono che gira */
   .guide-copy > p + p { display: none; }
-  .phone-stage { display: block; min-height: 0; margin-top: 26px; perspective: none; }
-  .phone-back, .phone-front::before, .phone-front .guide-notebook h3, .phone-front .notebook-footer { display: none; }
-  .guide-section .phone-turn, .guide-section.is-motion-ready .phone-turn { width: 100%; aspect-ratio: auto; transform: none !important; }
-  .phone-front { position: static; transform: none; border: 0; border-radius: 6px; box-shadow: 0 10px 26px #172a201f; }
-  .phone-front .guide-notebook { height: auto; padding: 18px 20px 8px; }
-  .phone-front .notebook-heading { font-size: 12px; letter-spacing: 0; }
-  .phone-front .guide-topics strong { font-size: 16px; }
-  .phone-front .guide-topics small { font-size: 14px; }
+  .phone-stage { min-height: 0; padding: 14px 0 30px; }
+  .phone-turn { width: min(290px, calc(100vw - 64px)); }
+  .phone-front .guide-notebook h3 { height: 130px; font-size: 30px; }
+  .phone-front .guide-topics > button { min-height: 66px; padding: 7px 0; }
 }
 
 /* Collegamento alla pagina "Cosa vedere a Salerno" */

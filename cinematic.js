@@ -48,8 +48,8 @@
       return;
     }
     guideSection.classList.add('is-motion-ready');
-    const start = innerHeight * .86;
-    const end = innerHeight * .18;
+    const start = innerHeight * (innerWidth <= 760 ? .5 : .86); // da telefono gira più tardi, così si vede la copertina
+    const end = innerHeight * (innerWidth <= 760 ? .12 : .18);
     const position = phoneStage.getBoundingClientRect().top;
     const progress = Math.max(0,Math.min(1,(start-position)/(start-end)));
     const eased = progress * progress * (3-2*progress);

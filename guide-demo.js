@@ -27,7 +27,7 @@
   function render(focus) {
     const item = categories.find(c => c[0] === active);
     root.innerHTML = `
-      <span class="guide-label">A Casa di Marco · ANTEPRIMA</span>
+      <span class="guide-label">${t('Anteprima', 'Preview')}</span>
       <p class="guide-demo-notice">${t('Solo un piccolo assaggio della nostra guida: pochi consigli scelti, il resto è per gli ospiti.', 'Just a small taste of our guide: a few selected tips, the rest is for our guests.')}</p>
       ${item ? `
         <button class="guide-demo-back" type="button"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>${t('Torna al menu', 'Back to menu')}</button>
