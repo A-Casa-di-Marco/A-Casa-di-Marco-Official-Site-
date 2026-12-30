@@ -107,18 +107,25 @@
   <link rel="stylesheet" href="cinematic.css?v=hero-suffix-1" />
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="extras.css?v=8" />
-  <link rel="stylesheet" href="cottage.css?v=20" />
+  <link rel="stylesheet" href="cottage.css?v=21" />
 </head>
 
 <body>
   <div class="cancello" id="cancello" aria-hidden="true" hidden>
     <picture><source media="(max-width: 700px)" srcset="assets/giardino-17-mobile.webp"><img class="giardino" src="assets/giardino-17.webp" alt="" loading="lazy"></picture>
-    <img class="anta" src="assets/cancello.webp" alt="" loading="lazy">
+    <div class="scena">
+      <div class="muro sx"></div>
+      <div class="muro dx"></div>
+      <div class="anta">
+        <img src="assets/cancello-anta.webp" alt="" width="900" height="2019" loading="lazy">
+        <img class="insegna" src="assets/insegna.webp" alt="" width="560" height="480" loading="lazy">
+      </div>
+    </div>
   </div>
   <script>
-    // L'ingresso dal cancello appare solo alla prima visita; ?cancello lo mostra di nuovo.
+    // L'ingresso dal cancello appare una volta al giorno; ?cancello lo mostra di nuovo.
     try {
-      if ((!localStorage.getItem('cancello') && !location.hash || /[?&]cancello/.test(location.search)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if ((localStorage.getItem('cancello') !== new Date().toDateString() && !location.hash || /[?&]cancello/.test(location.search)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.getElementById('cancello').hidden = false;
         document.documentElement.classList.add('ingresso');
       }
@@ -777,6 +784,6 @@
   <script src="cinematic.js?v=cottage-4"></script>
   <script src="extras.js?v=8" defer></script>
   <script src="stagioni.js?v=4" defer></script>
-  <script src="cottage.js?v=15" defer></script>
+  <script src="cottage.js?v=16" defer></script>
 </body>
 </html>

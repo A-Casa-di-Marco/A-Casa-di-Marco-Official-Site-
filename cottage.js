@@ -16,7 +16,7 @@
   const aggiorna = []; // funzioni da rieseguire al cambio lingua
 
   /* ---------- CANCELLO ----------
-     La telecamera supera l'anta e mette a fuoco il giardino. Parte da sola; tocco, scorrimento o tasto la anticipano. */
+     L'anta gira sui cardini verso il giardino e la telecamera entra. Una volta al giorno. Parte da sola; tocco, scorrimento o tasto la anticipano. */
   const cancello = $('cancello'), radice = document.documentElement;
   if (!cancello.hidden) {
     const segnali = ['pointerdown', 'wheel', 'touchmove', 'keydown'];
@@ -24,17 +24,17 @@
     const entra = () => {
       if (partito) return;
       partito = true;
-      try { localStorage.setItem('cancello', '1'); } catch (e) {}
+      try { localStorage.setItem('cancello', new Date().toDateString()); } catch (e) {}
       segnali.forEach((t) => removeEventListener(t, entra));
       radice.classList.add('entrato');
-      setTimeout(() => { cancello.remove(); radice.classList.remove('ingresso', 'entrato'); }, 2600);
+      setTimeout(() => { cancello.remove(); radice.classList.remove('ingresso', 'entrato'); }, 3900);
     };
     segnali.forEach((t) => addEventListener(t, entra, { passive: true }));
     const attesa = setTimeout(entra, 3000); // connessione lenta: non far aspettare
     Promise.all([...cancello.querySelectorAll('img')].map((i) => i.decode())).then(() => {
       cancello.classList.add('pronto');
       clearTimeout(attesa);
-      setTimeout(entra, 1500);
+      setTimeout(entra, 1100);
     }, entra);
   }
 

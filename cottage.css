@@ -11,20 +11,33 @@ main { padding-bottom: 0; }
 .cot-intro { margin-top: 14px; font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 46ch; }
 .cot :focus-visible, .cartolina :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-/* Ingresso dal cancello: anta in primo piano, giardino sfocato dietro */
-.cancello { position: fixed; inset: 0; z-index: 3000; overflow: hidden; background: var(--verde-dark); }
+/* Ingresso dal cancello: la porta vista di fronte si apre verso il giardino, poi si entra.
+   --porta è la larghezza dell'anta (alta 2,243 volte tanto): copre sempre tutta l'altezza dello schermo. */
+.cancello { --porta: max(min(100vw, 78vh), 44.8vh); position: fixed; inset: 0; z-index: 3000; overflow: hidden; background: var(--verde-dark); perspective: 150vh; }
 .cancello[hidden] { display: none; }
-.cancello img { opacity: 0; transition: opacity .5s; }
-.cancello.pronto img { opacity: 1; }
-.cancello .giardino { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(.85); transform: scale(1.14); }
-.cancello .anta { position: absolute; top: 0; height: 100%; width: auto; max-width: none; left: calc(50% - 33vh); transform-origin: 0 45%; box-shadow: -30px 0 90px 10px #0f170ecc; }
-@media (min-aspect-ratio: 4/5) { .cancello .anta { left: auto; right: 0; } }
-.cancello.pronto .anta { animation: avvicina 1.6s ease-out both; }
-@keyframes avvicina { from { transform: scale(1); } to { transform: scale(1.04); } }
-.entrato .cancello .anta { animation: supera 1.7s cubic-bezier(.62, 0, .2, 1) both; }
-@keyframes supera { from { transform: scale(1.04); } to { transform: translateX(115vw) scale(1.9); filter: blur(7px); } }
-.entrato .cancello .giardino { filter: none; transform: none; transition: filter 1.5s ease-out .2s, transform 2.4s cubic-bezier(.2, .6, .2, 1); }
-.entrato .cancello { animation: svanisci .8s ease-in-out 1.8s both; }
+.cancello .giardino { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cancello .giardino, .cancello .scena { opacity: 0; }
+.cancello.pronto .giardino, .cancello.pronto .scena { opacity: 1; }
+.cancello .scena { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cancello.pronto .scena { transition: opacity .35s; }
+.cancello .muro { position: absolute; top: 0; height: calc(var(--porta) * 2.243); width: max(0px, calc((100vw - var(--porta)) / 2 + 1px)); background: linear-gradient(#0b141080, #0b141080), url("assets/cancello-anta.webp"); background-size: auto, var(--porta) auto; box-shadow: 0 0 26px #0009; }
+.cancello .muro.sx { left: 0; background-position: 0 0, 100% 0; }
+.cancello .muro.dx { right: 0; }
+.cancello .anta { position: absolute; top: 0; left: calc(50% - var(--porta) / 2); width: var(--porta); transform-origin: 100% 50%; transform-style: preserve-3d; }
+.cancello .anta img { display: block; width: 100%; height: auto; }
+.cancello .anta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #060d09, #060d0999); opacity: 0; }
+.cancello .anta .insegna { position: absolute; left: 25.8%; top: 13.8%; width: 47.34%; transform-origin: 54.1% 5.4%; }
+.entrato .cancello .scena { animation: entra 2.3s cubic-bezier(.6, 0, .55, 1) 1.1s both; }
+@keyframes entra { to { transform: translateZ(144vh); } }
+.entrato .cancello .anta { animation: apri 2.1s cubic-bezier(.5, 0, .25, 1) both; }
+@keyframes apri { to { transform: rotateY(-102deg); } }
+.entrato .cancello .anta::after { animation: ombra 2.1s cubic-bezier(.5, 0, .25, 1) both; }
+@keyframes ombra { to { opacity: .55; } }
+.entrato .cancello .insegna { animation: dondola 2.1s ease-in-out both; }
+@keyframes dondola { 25% { transform: rotate(2.6deg); } 55% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } }
+.entrato .cancello .giardino { animation: avanza 3.8s cubic-bezier(.45, 0, .3, 1) both; }
+@keyframes avanza { to { transform: scale(1.12); } }
+.entrato .cancello { animation: svanisci .6s ease-in-out 3.3s both; }
 @keyframes svanisci { to { opacity: 0; } }
 .ingresso { overflow: hidden; }
 
