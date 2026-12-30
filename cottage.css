@@ -19,7 +19,7 @@ main { padding-bottom: 0; }
 .cancello .giardino, .cancello .scena { opacity: 0; }
 .cancello.pronto .giardino, .cancello.pronto .scena { opacity: 1; }
 .cancello .scena { position: absolute; inset: 0; transform-style: preserve-3d; }
-.cancello.pronto .scena { transition: opacity .35s; }
+.cancello.pronto .scena { transition: opacity .35s; } .cancello.pronto .giardino { transition: opacity 0s .5s; }
 .cancello .muro { position: absolute; top: 0; height: calc(var(--porta) * 2.243); width: max(0px, calc((100vw - var(--porta)) / 2 + 1px)); background: linear-gradient(#0b141080, #0b141080), url("assets/cancello-anta.webp"); background-size: auto, var(--porta) auto; box-shadow: 0 0 26px #0009; }
 .cancello .muro.sx { left: 0; background-position: 0 0, 100% 0; }
 .cancello .muro.dx { right: 0; }

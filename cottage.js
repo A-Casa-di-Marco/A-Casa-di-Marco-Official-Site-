@@ -24,14 +24,16 @@
     const entra = () => {
       if (partito) return;
       partito = true;
+      // foto non ancora arrivate: niente schermo vuoto, si passa subito al sito (e si riprova alla prossima visita)
+      if (!cancello.classList.contains('pronto')) { segnali.forEach((t) => removeEventListener(t, entra)); cancello.remove(); radice.classList.remove('ingresso'); return; }
       try { localStorage.setItem('cancello', new Date().toDateString()); } catch (e) {}
       segnali.forEach((t) => removeEventListener(t, entra));
       radice.classList.add('entrato');
       setTimeout(() => { cancello.remove(); radice.classList.remove('ingresso', 'entrato'); }, 3900);
     };
     segnali.forEach((t) => addEventListener(t, entra, { passive: true }));
-    const attesa = setTimeout(entra, 3000); // connessione lenta: non far aspettare
-    Promise.all([...cancello.querySelectorAll('img')].map((i) => i.decode())).then(() => {
+    const attesa = setTimeout(entra, 2500); // connessione lenta: non far aspettare
+    Promise.all([...cancello.querySelectorAll('img')].map((i) => { i.loading = 'eager'; return i.decode(); })).then(() => {
       cancello.classList.add('pronto');
       clearTimeout(attesa);
       setTimeout(entra, 1100);
