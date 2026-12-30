@@ -31,22 +31,26 @@
       if (!cancello.classList.contains('pronto')) { segnali.forEach((t) => removeEventListener(t, entra)); cancello.remove(); radice.classList.remove('ingresso'); return; }
       try { localStorage.setItem('cancello', new Date().toDateString()); } catch (e) {}
       segnali.forEach((t) => removeEventListener(t, entra));
-      radice.classList.add('entrato');
-      if (chiave && chiave.presa) cancello.classList.add('con-biglietto'); // si chiude dal biglietto
-      else setTimeout(fine, 3900);
+      // il cancello si apre quando la foto del giardino è arrivata (al massimo due secondi)
+      return Promise.race([giardino, new Promise((ok) => setTimeout(ok, 2000))]).then(() => {
+        radice.classList.add('entrato');
+        if (chiave && chiave.presa) cancello.classList.add('con-biglietto'); // si chiude dal biglietto
+        else setTimeout(fine, 3900);
+      });
     };
     segnali.forEach((t) => addEventListener(t, entra, { passive: true }));
+    const foto = (i) => { i.loading = 'eager'; return i.decode(); };
+    // prima la porta, poi il giardino che c'è dietro
+    const porta = Promise.all([...cancello.querySelectorAll('.anta img')].map(foto));
+    const giardino = porta.then(() => { radice.classList.add('porta-pronta'); return foto(cancello.querySelector('.giardino')); }).catch(() => {});
     const attesa = setTimeout(() => entra(), 2500); // connessione lenta: non far aspettare
-    Promise.all([...cancello.querySelectorAll('img')].map((i) => { i.loading = 'eager'; return i.decode(); })).then(() => {
+    // bastano porta e insegna per cominciare; la chiave compare insieme a loro
+    porta.then(() => !partito && chiave && chiave.prepara(cancello, () => entra(), fine)).then(() => {
+      if (partito) return;
       cancello.classList.add('pronto');
       clearTimeout(attesa);
       if (!chiave) { setTimeout(entra, 1100); return; }
-      chiave.disponibile.then((si) => {
-        if (partito) return;
-        if (!si) { setTimeout(entra, 400); return; }
-        chiave.prepara(cancello, () => entra(), fine);
-        setTimeout(() => { if (!chiave.presa) entra(); }, chiave.attesa);
-      });
+      setTimeout(() => { if (!chiave.presa) entra(); }, chiave.attesa);
     }, () => entra());
   }
 

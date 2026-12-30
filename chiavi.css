@@ -1,8 +1,8 @@
 /* "Le 100 chiavi di casa": chiave sul cancello, lucine in giardino, biglietto numerato */
 /* Con WebGL il cancello, la serratura e la chiave li disegna chiave3d.js; qui restano il tasto invisibile e le scritte. */
 .cancello .tela3d { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.cancello.in-3d .muro, .cancello.in-3d .anta > img { opacity: 0; transition: opacity .4s; } /* la chiave compare in dissolvenza */
-.cancello.in-3d .chiave img { visibility: hidden; }
+.cancello.in-3d .muro, .cancello.in-3d .anta > img, .cancello.in-3d .legno { opacity: 0; transition: opacity .4s; } /* la chiave compare in dissolvenza */
+.cancello:not(.senza-3d) .chiave img { visibility: hidden; }
 .cancello.in-3d .anta::after { content: none; }
 .cancello.in-3d .chiave { animation: none; }
 html:not(.entrato) .cancello .tela3d { outline: 2px solid #26352f; }

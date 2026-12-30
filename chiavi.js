@@ -13,6 +13,7 @@
   const contatore = locale && query.get('contatore') || CALENDAR_FEED_URL;
   const finta = locale && query.has('chiave') && !query.has('contatore');
   const leggi = () => { try { return localStorage.getItem('chiave'); } catch (e) { return null; } };
+  const esaurite = () => { try { return Number(localStorage.getItem('chiaviFinite')) >= TOTALE; } catch (e) { return false; } };
   const chiedi = (parametri, limite) => new Promise((ok, no) => {
     const nome = 'chiave_' + Math.random().toString(36).slice(2), s = document.createElement('script');
     const chiudi = () => { clearTimeout(scade); s.remove(); window[nome] = () => {}; };
@@ -36,10 +37,8 @@
 
   window.chiaveDiCasa = {
     attesa: ATTESA,
-    offerta: finta || (locale ? query.has('contatore') : ATTIVO) && !leggi(),
+    offerta: finta || (locale ? query.has('contatore') : ATTIVO) && !leggi() && !esaurite(),
     presa: false,
-    // la chiave compare solo se il contatore conferma che ce ne sono ancora
-    disponibile: null,
     prepara(cancello, apri, fine) {
       cancello.removeAttribute('aria-hidden');
       cancello.classList.add('con-chiave');
@@ -49,8 +48,8 @@
       const chiave = anta.querySelector('.chiave'), invito = anta.querySelector('.chiave-invito');
       invito.textContent = tt('C’è una chiave per te. Toccala!', 'There’s a key for you. Tap it!');
       chiave.setAttribute('aria-label', tt('Prendi la chiave e apri il cancello', 'Take the key and open the gate'));
-      // la scena 3D prende il posto delle immagini; senza WebGL resta la chiave disegnata
-      anta.querySelector('.serratura').decode().then(() => { this.scena = window.chiave3d && chiave3d(cancello); }).catch(() => {});
+      // la chiave si vede subito; se intanto il contatore dice che sono finite, lo si spiega e si entra
+      disponibili.then((si) => { if (!si && !this.presa && !document.documentElement.classList.contains('entrato')) { avvisa(cancello, finite()); apri(); } });
       // vale un tocco ovunque sul cancello, così nessuno perde la chiave per un dito fuori posto
       cancello.addEventListener('click', async () => {
         if (this.presa || document.documentElement.classList.contains('entrato')) return;
@@ -58,19 +57,24 @@
         cancello.classList.add('gira');
         const [numero] = await Promise.all([assegna().catch(() => undefined), this.scena ? this.scena.prendi() : new Promise((ok) => setTimeout(ok, 500))]);
         if (!numero) {
-          avvisa(cancello, numero === null ? tt(`Le ${TOTALE} chiavi sono appena finite. Entra lo stesso, sei il benvenuto!`, `All ${TOTALE} keys have just gone. Come on in anyway, you’re welcome!`) : tt('Non riesco a darti la chiave adesso. Riprova domani!', 'I can’t give you the key right now. Try again tomorrow!'));
+          if (numero === null) segnaFinite();
+          avvisa(cancello, numero === null ? finite() : tt('Non riesco a darti la chiave adesso. Riprova domani!', 'I can’t give you the key right now. Try again tomorrow!'));
           this.presa = false; apri(); return;
         }
         if (!finta) { try { localStorage.setItem('chiave', numero); } catch (e) {} }
+        await apri();
         festa(cancello);
-        apri();
         biglietto(cancello, numero, fine);
       });
+      // la scena 3D prende il posto delle immagini; senza WebGL resta la chiave disegnata
+      return anta.querySelector('.serratura').decode().then(() => { this.scena = window.chiave3d && chiave3d(cancello); }).catch(() => {}).then(() => { if (!this.scena) cancello.classList.add('senza-3d'); });
     }
   };
 
-  const io = window.chiaveDiCasa;
-  if (io.offerta) io.disponibile = finta ? Promise.resolve(true) : chiedi({ chiave: 'stato' }, 4000).then((d) => d.rimaste > 0, () => false);
+  const finite = () => tt(`Le ${TOTALE} chiavi sono appena finite. Entra lo stesso, sei il benvenuto!`, `All ${TOTALE} keys have just gone. Come on in anyway, you’re welcome!`);
+  // chi ha già saputo che sono finite non rivede l'invito, a meno che il totale non aumenti
+  const segnaFinite = () => { try { localStorage.setItem('chiaviFinite', TOTALE); } catch (e) {} };
+  const disponibili = finta || !window.chiaveDiCasa.offerta ? Promise.resolve(true) : chiedi({ chiave: 'stato' }, 8000).then((d) => { if (d.rimaste > 0) return true; segnaFinite(); return false; }, () => true);
 
   function avvisa(cancello, testo) {
     const p = document.createElement('p');

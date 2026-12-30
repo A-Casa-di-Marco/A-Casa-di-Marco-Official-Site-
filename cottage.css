@@ -15,6 +15,8 @@ main { padding-bottom: 0; }
    --porta è la larghezza dell'anta (alta 2,243 volte tanto): copre sempre tutta l'altezza dello schermo. */
 .cancello { --porta: max(min(100vw, 78vh), 44.8vh); position: fixed; inset: 0; z-index: 3000; overflow: hidden; background: var(--verde-dark); perspective: 150vh; }
 .cancello[hidden] { display: none; }
+/* finché la porta non è arrivata, le altre foto grandi non le rubano banda */
+.ingresso:not(.porta-pronta) .dopo-porta { display: none; }
 .cancello .giardino { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cancello .giardino, .cancello .scena { opacity: 0; }
 .cancello.pronto .giardino, .cancello.pronto .scena { opacity: 1; }

@@ -101,37 +101,43 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script>
+    // L'ingresso dal cancello appare una volta al giorno; ?cancello lo mostra di nuovo.
+    // Se c'è, le sue foto partono per prime e i caratteri non bloccano la pagina (che è ancora coperta).
+    (() => {
+      let c = false;
+      try { c = (localStorage.getItem('cancello') !== new Date().toDateString() && !location.hash || /[?&](cancello|chiave)/.test(location.search)) && !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      const link = (o) => document.head.append(Object.assign(document.createElement('link'), o));
+      const caratteri = ['https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@500&display=swap', 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200'];
+      if (c) {
+        document.documentElement.classList.add('ingresso');
+        [matchMedia('(max-width: 700px)').matches ? 'cancello-anta-mobile.webp' : 'cancello-anta.webp', 'insegna.webp', 'serratura.svg'].forEach((f) => link({ rel: 'preload', as: 'image', href: 'assets/' + f, fetchPriority: 'high' }));
+        caratteri.forEach((href) => link({ rel: 'stylesheet', href }));
+      } else caratteri.forEach((href) => document.write('<link rel="stylesheet" href="' + href + '">'));
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"></noscript>
   <link rel="stylesheet" href="style.css?v=anteprima-1" />
   <link rel="stylesheet" href="cinematic.css?v=hero-suffix-1" />
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="extras.css?v=8" />
-  <link rel="stylesheet" href="cottage.css?v=22" />
-  <link rel="stylesheet" href="chiavi.css?v=5" />
+  <link rel="stylesheet" href="cottage.css?v=23" />
+  <link rel="stylesheet" href="chiavi.css?v=6" />
 </head>
 
 <body>
   <div class="cancello" id="cancello" aria-hidden="true" hidden>
-    <picture><source media="(max-width: 700px)" srcset="assets/giardino-17-mobile.webp"><img class="giardino" src="assets/giardino-17.webp" alt="" loading="lazy"></picture>
+    <picture><source media="(max-width: 700px)" srcset="assets/giardino-17-mobile.webp"><img class="giardino dopo-porta" src="assets/giardino-17.webp" alt="" loading="lazy"></picture>
     <div class="scena">
       <div class="muro sx"></div>
       <div class="muro dx"></div>
       <div class="anta">
-        <img src="assets/cancello-anta.webp" alt="" width="900" height="2019" loading="lazy">
+        <picture><source media="(max-width: 700px)" srcset="assets/cancello-anta-mobile.webp"><img class="legno" src="assets/cancello-anta.webp" alt="" width="900" height="2019" loading="lazy"></picture>
         <img class="insegna" src="assets/insegna.webp" alt="" width="560" height="480" loading="lazy">
       </div>
     </div>
   </div>
-  <script>
-    // L'ingresso dal cancello appare una volta al giorno; ?cancello lo mostra di nuovo.
-    try {
-      if ((localStorage.getItem('cancello') !== new Date().toDateString() && !location.hash || /[?&](cancello|chiave)/.test(location.search)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.getElementById('cancello').hidden = false;
-        document.documentElement.classList.add('ingresso');
-      }
-    } catch (e) {}
-  </script>
+  <script>document.getElementById('cancello').hidden = !document.documentElement.classList.contains('ingresso');</script>
   <a class="skip-link" href="#casa">Salta al contenuto</a>
   <header class="site-header" id="home">
     <nav class="nav">
@@ -169,7 +175,7 @@
 
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
-        <picture><source media="(max-width: 700px)" srcset="assets/giardino-17-mobile.webp"><img src="assets/video/poster-desktop.jpg" alt="" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 700px)" srcset="assets/giardino-17-mobile.webp"><img class="dopo-porta" src="assets/video/poster-desktop.jpg" alt="" loading="lazy" fetchpriority="high"></picture>
         <video id="heroVideo" muted loop playsinline preload="none" tabindex="-1"></video>
       </div>
       <div class="hero-content">
@@ -223,7 +229,7 @@
         </div>
 
         <figure class="calm-photo">
-          <img loading="lazy" decoding="async" src="assets/giardino-19.webp" alt="Il giardino privato di A Casa di Marco" onerror="this.src='assets/placeholder.svg'">
+          <img class="dopo-porta" loading="lazy" decoding="async" src="assets/giardino-19.webp" alt="Il giardino privato di A Casa di Marco" onerror="this.src='assets/placeholder.svg'">
           <figcaption data-i18n="cinema.caption">Un piccolo angolo verde. Solo per te.</figcaption>
         </figure>
       </div>
@@ -785,8 +791,8 @@
   <script src="cinematic.js?v=cottage-4"></script>
   <script src="extras.js?v=8" defer></script>
   <script src="stagioni.js?v=4" defer></script>
-  <script src="chiave3d.js?v=6" defer></script>
-<script src="chiavi.js?v=8" defer></script>
-  <script src="cottage.js?v=19" defer></script>
+  <script src="chiave3d.js?v=7" defer></script>
+<script src="chiavi.js?v=9" defer></script>
+  <script src="cottage.js?v=20" defer></script>
 </body>
 </html>

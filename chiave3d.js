@@ -6,7 +6,7 @@ window.chiave3d = (cancello) => {
   if (!gl) return null;
   tela.className = 'tela3d'; tela.setAttribute('aria-hidden', 'true');
   const scena = cancello.querySelector('.scena'), anta = cancello.querySelector('.anta');
-  const fotoAnta = anta.querySelector('img:not(.insegna):not(.serratura)'), fotoInsegna = anta.querySelector('.insegna'), fotoSerratura = anta.querySelector('.serratura');
+  const fotoAnta = anta.querySelector('.legno'), fotoInsegna = anta.querySelector('.insegna'), fotoSerratura = anta.querySelector('.serratura');
 
   /* ---------- programma ---------- */
   const programma = gl.createProgram();
