@@ -1,0 +1,64 @@
+/* "Le 100 chiavi di casa": chiave sul cancello, lucine in giardino, biglietto numerato */
+/* Serratura e chiave sono oggetti 3D dentro l'anta: la porta nasconde davvero la parte di chiave che è entrata.
+   Il centro della serratura è a 3,1% della larghezza e a metà altezza dell'anta. */
+.cancello.con-chiave .muro.sx { left: auto; right: calc(50% + var(--porta) / 2 - 1px); width: max(calc((100vw - var(--porta)) / 2), 60vw); }
+.cancello .anta .serratura { position: absolute; left: .1%; top: calc(50% - var(--porta) * .06); width: 6%; }
+.cancello .anta .chiave3d { position: absolute; left: calc(3.1% - var(--porta) * .037); top: calc(50% - var(--porta) * .1522); width: calc(var(--porta) * .074); height: calc(var(--porta) * .1691); transform-origin: 50% 90%; transform-style: preserve-3d; visibility: hidden; pointer-events: none; }
+.chiave3d img { position: absolute; inset: 0; filter: brightness(.72); transform: translateZ(calc(var(--porta) * .0005 * var(--k))); }
+.chiave3d img:first-child, .chiave3d img:last-child { filter: none; }
+/* il bordo della casetta, che si vede quando la chiave è di punta */
+.chiave3d i { position: absolute; top: var(--y); left: calc(50% - var(--l) / 2); width: var(--l); height: calc(var(--porta) * .0085); margin-top: calc(var(--porta) * -.00425); border-radius: 99px; background: linear-gradient(90deg, #8d6a2b, #f0d998 30%, #caa75d 60%, #7a5a22); box-shadow: 0 0 0 1px #5d4418; transform: rotateX(90deg); opacity: 0; }
+.gira .chiave3d i { animation: compari .35s 2.75s forwards; }
+.gira .chiave3d { visibility: visible !important; animation: infila 2.6s both; }
+.gira .chiave .sola { visibility: hidden; }
+.cancello .chiave-ombra { position: absolute; left: 3.1%; top: calc(50% + var(--porta) * .008); width: calc(var(--porta) * .15); height: calc(var(--porta) * .034); border-radius: 50%; background: radial-gradient(closest-side, #000b, #0000); transform-origin: 0 50%; opacity: 0; }
+.gira .chiave-ombra { animation: ombreggia 2.6s both; }
+@keyframes ombreggia { 0%, 24% { opacity: 0; transform: translateX(30%) rotate(12deg); } 44% { opacity: .8; transform: translateX(12%) rotate(12deg); } 66%, 100% { opacity: .9; transform: translateX(0) rotate(12deg) scaleX(.62); } }
+.cancello .chiave { position: absolute; left: 42.5%; top: 30.2%; width: 15%; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 2%; animation: pendola 2.6s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+.cancello .chiave::before { content: ''; position: absolute; inset: 4% -45%; background: radial-gradient(closest-side, #ffe9b080, #ffe9b000); animation: alone 2.6s ease-in-out infinite; }
+.cancello .chiave img { position: relative; filter: drop-shadow(5px 8px 5px #0009); transition: none; }
+.cancello .chiave:focus-visible { outline: 3px solid #f0d998; outline-offset: 6px; border-radius: 8px; }
+@keyframes pendola { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes alone { 50% { opacity: .35; } }
+.cancello .chiave-invito { position: absolute; left: 8%; right: 8%; top: 52%; margin: 0; text-align: center; font: 500 clamp(27px, calc(var(--porta) * .062), 40px)/1.1 'Caveat', cursive; color: #fff6dc; text-shadow: 0 2px 6px #000, 0 0 18px #000; }
+.cancello.gira .chiave-invito { opacity: 0; transition: opacity .3s; }
+.cancello.gira .chiave::before { animation: none; opacity: 0; }
+/* si stacca e vola davanti alla serratura, si infila, gira di un quarto */
+@keyframes infila {
+  0% { transform: translate3d(calc(var(--porta) * .469), calc(var(--porta) * -.1355), 0) rotateZ(0) rotateX(0) scale(2.03); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  44% { transform: translate3d(0, 0, calc(var(--porta) * .05)) rotateZ(90deg) rotateX(-90deg) scale(1); animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  66% { transform: translate3d(0, 0, calc(var(--porta) * -.044)) rotateZ(90deg) rotateX(-90deg) scale(1); }
+  72% { transform: translate3d(0, 0, calc(var(--porta) * -.044)) rotateZ(90deg) rotateX(-90deg) scale(1); animation-timing-function: cubic-bezier(.6, 0, .3, 1.3); }
+  94%, 100% { transform: translate3d(0, 0, calc(var(--porta) * -.044)) rotateZ(158deg) rotateX(-90deg) scale(1); }
+}
+/* l'inquadratura si avvicina alla serratura, un po' di lato, e poi torna */
+.gira .scena { animation: guarda 3.6s both; }
+.entrato .cancello.con-biglietto .scena { animation: guarda 3.6s both, entra 2.3s cubic-bezier(.6, 0, .55, 1) 1.35s forwards; }
+@keyframes guarda {
+  0%, 100% { transform: translateZ(0) rotateX(0) rotateY(0) translate(0, 0); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  30%, 72% { transform: translateZ(107vh) rotateX(-14deg) rotateY(40deg) translate(calc(var(--porta) * .45), calc(50vh - var(--porta) * 1.1215)); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+}
+.entrato .cancello.con-chiave .chiave-invito { opacity: 0; }
+
+/* La festa in giardino */
+.festa, .festa .sera, .festa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.festa { overflow: hidden; pointer-events: none; opacity: 0; animation: compari .1s .2s forwards; }
+.festa .sera { background: linear-gradient(#101c33d9, #16241ec7); opacity: 0; animation: compari 2.2s 1.2s ease-in-out forwards; }
+.festa path { fill: none; stroke: #1a1510; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.festa .luce { position: absolute; width: 12px; height: 16px; margin: 1px 0 0 -6px; border-radius: 45% 45% 50% 50%; background: #fff3c9; box-shadow: 0 0 10px 4px #ffd98a, 0 0 46px 20px #ffb84d73; opacity: 0; animation: accendi .7s forwards; }
+.festa .petalo { position: absolute; top: -4vh; width: var(--misura); height: calc(var(--misura) * .72); border-radius: 80% 10% 80% 10%; background: #c2469a; opacity: .92; animation: petalo linear infinite; }
+.festa .petalo:nth-of-type(3n) { background: #e6cf9b; } .festa .petalo:nth-of-type(4n) { background: #e58bbd; }
+@keyframes compari { to { opacity: 1; } }
+@keyframes accendi { 0% { opacity: 0; } 30% { opacity: 1; } 45% { opacity: .3; } 100% { opacity: 1; } }
+@keyframes petalo { to { transform: translate(var(--deriva), 110vh) rotate(620deg); } }
+
+/* Il biglietto */
+.cancello .biglietto { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 18px; padding: 16px; overflow: auto; animation: arriva .9s cubic-bezier(.2, .9, .3, 1.15) both; }
+.biglietto canvas { flex: none; height: min(74dvh, calc((100vw - 32px) * 1.25), 660px); width: auto; filter: drop-shadow(0 18px 36px #000a); }
+.biglietto-azioni { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.biglietto button { min-height: 50px; padding: 0 24px; border: 1px solid var(--cream); border-radius: 2px; background: #22331fb3; color: #fff; font: 500 15px 'Poppins', sans-serif; cursor: pointer; }
+.biglietto .entra { background: var(--cream); color: var(--verde-dark); }
+.biglietto button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@keyframes arriva { from { opacity: 0; transform: translateY(60px) rotate(-5deg) scale(.8); } }
+.entrato .cancello.con-biglietto { animation: none; }
+.entrato .cancello.con-biglietto.saluta { animation: svanisci .6s ease-in-out both; }
