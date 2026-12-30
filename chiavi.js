@@ -1,44 +1,82 @@
 /* "Le 100 chiavi di casa": sorpresa di lancio per i primi visitatori.
    Una chiave pende dal cancello; chi la tocca riceve un biglietto numerato. Le impostazioni sono qui sotto. */
 (() => {
-  const ATTIVO = false;          // true il giorno del lancio, quando il contatore è collegato
-  const TOTALE = 100;            // quante chiavi in tutto
+  const ATTIVO = true;           // false: sorpresa spenta, resta il cancello normale
+  let TOTALE = 100;              // quante chiavi in tutto: vale il numero scritto nel servizio Google (CHIAVI_TOTALI)
   const OMAGGIO = true;          // false: il biglietto resta solo un ricordo
   const SCADENZA = '2027-03-31'; // ultimo giorno per prenotare con l'omaggio
   const ATTESA = 9000;           // se nessuno tocca la chiave, il cancello si apre da solo
 
   const locale = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  const prova = locale && new URLSearchParams(location.search).get('chiave');
+  const query = new URLSearchParams(location.search);
+  // solo in locale: ?chiave=17 dà un numero finto, ?chiave&contatore=http://... prova un contatore
+  const contatore = locale && query.get('contatore') || CALENDAR_FEED_URL;
+  const finta = locale && query.has('chiave') && !query.has('contatore');
   const leggi = () => { try { return localStorage.getItem('chiave'); } catch (e) { return null; } };
-  // Numero della chiave, o null se sono finite. In prova è finto; al lancio lo darà il contatore.
-  const assegna = async () => prova !== null && prova !== false ? Number(prova) || 17 : null;
+  const chiedi = (parametri, limite) => new Promise((ok, no) => {
+    const nome = 'chiave_' + Math.random().toString(36).slice(2), s = document.createElement('script');
+    const chiudi = () => { clearTimeout(scade); s.remove(); window[nome] = () => {}; };
+    const scade = setTimeout(() => { chiudi(); no(new Error('tempo')); }, limite);
+    window[nome] = (d) => { chiudi(); if (d && d.totale > 0) { TOTALE = d.totale; ok(d); } else no(new Error('risposta')); };
+    s.onerror = () => { chiudi(); no(new Error('rete')); };
+    s.src = contatore + '?' + new URLSearchParams({ ...parametri, callback: nome });
+    document.head.append(s);
+  });
+  // Numero della chiave, o null se sono finite. L'identificativo è casuale: serve solo a non dare due chiavi allo stesso dispositivo.
+  const assegna = async () => {
+    if (finta) return Number(query.get('chiave')) || 17;
+    let id = null;
+    try { id = localStorage.getItem('chiaveId'); } catch (e) {}
+    if (!id) {
+      id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+      try { localStorage.setItem('chiaveId', id); } catch (e) {}
+    }
+    return (await chiedi({ chiave: 'prendi', id }, 10000)).numero;
+  };
 
   window.chiaveDiCasa = {
     attesa: ATTESA,
-    offerta: prova !== false && prova !== null || ATTIVO && !leggi(),
+    offerta: finta || (locale ? query.has('contatore') : ATTIVO) && !leggi(),
     presa: false,
+    // la chiave compare solo se il contatore conferma che ce ne sono ancora
+    disponibile: null,
     prepara(cancello, apri, fine) {
       cancello.removeAttribute('aria-hidden');
       cancello.classList.add('con-chiave');
       const anta = cancello.querySelector('.anta');
-      anta.insertAdjacentHTML('beforeend', '<img class="serratura" src="assets/serratura.svg" alt=""><button type="button" class="chiave"><img src="assets/chiave-gancio.svg" alt=""><img class="sola" src="assets/chiave-sola.svg" alt=""></button><span class="chiave-ombra" aria-hidden="true"></span><span class="chiave3d" aria-hidden="true">' + [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].map((k) => `<img src="assets/chiave-sola.svg" alt="" style="--k:${k}">`).join('') + '<i style="--y:24%;--l:60%"></i><i style="--y:40%;--l:49%"></i></span><p class="chiave-invito"></p>');
+      prepara();
+      anta.insertAdjacentHTML('beforeend', '<img class="serratura" src="assets/serratura.svg" alt=""><button type="button" class="chiave"><img src="assets/chiave-biglietto.svg?v=3" alt=""></button><p class="chiave-invito"></p>');
       const chiave = anta.querySelector('.chiave'), invito = anta.querySelector('.chiave-invito');
       invito.textContent = tt('C’è una chiave per te. Toccala!', 'There’s a key for you. Tap it!');
       chiave.setAttribute('aria-label', tt('Prendi la chiave e apri il cancello', 'Take the key and open the gate'));
+      // la scena 3D prende il posto delle immagini; senza WebGL resta la chiave disegnata
+      anta.querySelector('.serratura').decode().then(() => { this.scena = window.chiave3d && chiave3d(cancello); }).catch(() => {});
       // vale un tocco ovunque sul cancello, così nessuno perde la chiave per un dito fuori posto
       cancello.addEventListener('click', async () => {
         if (this.presa || document.documentElement.classList.contains('entrato')) return;
         this.presa = true;
         cancello.classList.add('gira');
-        const [numero] = await Promise.all([assegna().catch(() => null), new Promise((ok) => setTimeout(ok, 2650))]);
-        if (!numero) { this.presa = false; apri(); return; }
-        if (!locale) { try { localStorage.setItem('chiave', numero); } catch (e) {} }
+        const [numero] = await Promise.all([assegna().catch(() => undefined), this.scena ? this.scena.prendi() : new Promise((ok) => setTimeout(ok, 500))]);
+        if (!numero) {
+          avvisa(cancello, numero === null ? tt(`Le ${TOTALE} chiavi sono appena finite. Entra lo stesso, sei il benvenuto!`, `All ${TOTALE} keys have just gone. Come on in anyway, you’re welcome!`) : tt('Non riesco a darti la chiave adesso. Riprova domani!', 'I can’t give you the key right now. Try again tomorrow!'));
+          this.presa = false; apri(); return;
+        }
+        if (!finta) { try { localStorage.setItem('chiave', numero); } catch (e) {} }
         festa(cancello);
         apri();
         biglietto(cancello, numero, fine);
       });
     }
   };
+
+  const io = window.chiaveDiCasa;
+  if (io.offerta) io.disponibile = finta ? Promise.resolve(true) : chiedi({ chiave: 'stato' }, 4000).then((d) => d.rimaste > 0, () => false);
+
+  function avvisa(cancello, testo) {
+    const p = document.createElement('p');
+    p.className = 'chiave-avviso'; p.setAttribute('role', 'status'); p.textContent = testo;
+    cancello.append(p);
+  }
 
   function festa(cancello) {
     const f = document.createElement('div');
@@ -50,10 +88,14 @@
     f.innerHTML = `<div class="sera"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none">${fili.map((y) => `<path d="${tratto(y)}"/>`).join('')}</svg>`
       + fili.map((y, k) => Array.from({ length: quante }, (_, i) => { const x = (i + .5 + k * .3) / (quante + .3); return `<i class="luce" style="left:${(x * 100).toFixed(1)}%;top:${y(x).toFixed(2)}%;animation-delay:${(1.5 + (i + k * 3) * .11).toFixed(2)}s"></i>`; }).join('')).join('')
       + Array.from({ length: 26 }, (_, i) => `<i class="petalo" style="left:${(i * 37 + 11) % 100}%;animation-duration:${6 + i * 7 % 5}s;animation-delay:${(2 + i * 13 % 40 / 10).toFixed(1)}s;--deriva:${(i * 29 % 24) - 12}vw;--misura:${9 + i * 5 % 8}px"></i>`).join('');
-    cancello.querySelector('.scena').before(f);
+    (cancello.querySelector('.tela3d') || cancello.querySelector('.scena')).before(f);
   }
 
   const carica = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+
+  // immagini e caratteri del biglietto: chiesti in anticipo, così non fanno singhiozzare il cancello
+  let pronti = null;
+  const prepara = () => pronti = pronti || Promise.all([carica('assets/chiave-biglietto.svg?v=3'), carica('assets/logo.webp'), ...['500 60px Caveat', '400 60px Fraunces', '400 40px Poppins'].map((c) => document.fonts.load(c).catch(() => {}))]);
 
   async function biglietto(cancello, numero, fine) {
     const b = document.createElement('div');
@@ -63,7 +105,7 @@
     const condivide = (() => { try { return navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }); } catch (e) { return false; } })();
     salva.textContent = condivide ? tt('Salva o condividi', 'Save or share') : tt('Salva la chiave', 'Save the key');
     entra.textContent = tt('Entra in casa', 'Come on in');
-    const pezzi = Promise.all([carica('assets/chiave-biglietto.svg'), carica('assets/logo.webp'), ...['500 60px Caveat', '400 60px Fraunces', '400 40px Poppins'].map((c) => document.fonts.load(c).catch(() => {}))]);
+    const pezzi = prepara();
     const [[chiave, logo]] = await Promise.all([Promise.race([pezzi, new Promise((ok) => setTimeout(ok, 5000, []))]), new Promise((ok) => setTimeout(ok, 3400))]);
     disegna(tela, numero, chiave, logo);
     const resto = [...document.body.children].filter((e) => e !== cancello && !e.inert);
@@ -111,16 +153,16 @@
     scrivi(tt(`Le ${TOTALE} chiavi di casa`, `The ${TOTALE} house keys`), 238, '500 78px Caveat', '#a35c3c');
     scrivi(tt('La tua chiave è la', 'Yours is key'), 330, '400 44px Fraunces', '#22331f');
     scrivi(`n. ${numero}`, 540, '400 220px Fraunces', '#3a5a40');
-    if (chiave) { c.save(); c.translate(L / 2 + 20, 665); c.rotate(-Math.PI / 2); c.drawImage(chiave, -122, -280, 245, 560); c.restore(); }
+    if (chiave) { c.save(); c.translate(L / 2 + 20, 677); c.rotate(-Math.PI / 2); c.drawImage(chiave, -122, -280, 245, 560); c.restore(); }
     let y = righe(tt(`Sei tra le prime ${TOTALE} persone a entrare.`, `You’re one of the first ${TOTALE} people inside.`), 850, '400 44px Fraunces', '#22331f', 56);
     if (OMAGGIO) {
       const giorno = new Date(SCADENZA + 'T12:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
-      y = righe(tt(`Prenota entro il ${giorno} e mandaci questo codice: all’arrivo trovi un piccolo omaggio.`, `Book by ${giorno} and send us this code: a small gift will be waiting when you arrive.`), y + 14, '400 33px Poppins', '#5f6a5b', 48);
+      y = righe(tt(`Prenota entro il ${giorno} e mandaci questo codice: all’arrivo troverai un regalo solo per te.`, `Book by ${giorno} and send us this code: a gift just for you will be waiting when you arrive.`), y + 14, '400 33px Poppins', '#5f6a5b', 48);
       c.fillStyle = '#22331f'; c.fillRect(L / 2 - 200, y - 16, 400, 84);
       scrivi(`${tt('CHIAVE', 'KEY')}-${numero}`, y + 42, '400 44px Fraunces', '#e6cf9b');
       y += 84;
     }
     if (logo) { const h = Math.min(200, A - 66 - y), w = h * logo.naturalWidth / logo.naturalHeight; c.drawImage(logo, (L - w) / 2, A - 62 - h, w, h); }
-    tela.setAttribute('aria-label', tt(`Chiave numero ${numero} di ${TOTALE}.`, `Key number ${numero} of ${TOTALE}.`) + (OMAGGIO ? ' ' + tt(`Codice CHIAVE-${numero}: un piccolo omaggio all’arrivo se prenoti entro il ${SCADENZA.split('-').reverse().join('/')}.`, `Code KEY-${numero}: a small gift on arrival if you book by ${SCADENZA.split('-').reverse().join('/')}.`) : ''));
+    tela.setAttribute('aria-label', tt(`Chiave numero ${numero} di ${TOTALE}.`, `Key number ${numero} of ${TOTALE}.`) + (OMAGGIO ? ' ' + tt(`Codice CHIAVE-${numero}: un regalo solo per te all’arrivo se prenoti entro il ${SCADENZA.split('-').reverse().join('/')}.`, `Code KEY-${numero}: a gift just for you on arrival if you book by ${SCADENZA.split('-').reverse().join('/')}.`) : ''));
   }
 })();

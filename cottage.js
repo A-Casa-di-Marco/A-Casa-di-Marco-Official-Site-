@@ -41,8 +41,12 @@
       cancello.classList.add('pronto');
       clearTimeout(attesa);
       if (!chiave) { setTimeout(entra, 1100); return; }
-      chiave.prepara(cancello, () => entra(), fine);
-      setTimeout(() => { if (!chiave.presa) entra(); }, chiave.attesa);
+      chiave.disponibile.then((si) => {
+        if (partito) return;
+        if (!si) { setTimeout(entra, 400); return; }
+        chiave.prepara(cancello, () => entra(), fine);
+        setTimeout(() => { if (!chiave.presa) entra(); }, chiave.attesa);
+      });
     }, () => entra());
   }
 

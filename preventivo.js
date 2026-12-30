@@ -169,7 +169,7 @@ if (typeof document !== 'undefined') (() => {
       riga(tt(`Prezzo diretto, ${testoNotti(p.notti)}`, `Direct price, ${testoNotti(p.notti)}`), euro(p.soggiorno)),
       riga(tt(`Tassa di soggiorno, ${testoPersone(p.paganti)}`, `City tax, ${testoPersone(p.paganti)}`), euro(p.tassa)),
       riga(tt('Totale', 'Total'), euro(p.totale), 'preventivo-totale'),
-      nota(tt(`Risparmi ${euro(p.risparmio)}: ${percento()} in meno prenotando diretto.`, `You save ${euro(p.risparmio)}: ${percento()} less by booking direct.`), 'preventivo-garanzia'),
+      nota(tt(`Risparmi ${euro(p.risparmio)}: ${percento()} in meno con la prenotazione diretta.`, `You save ${euro(p.risparmio)}: ${percento()} less by booking direct.`), 'preventivo-garanzia'),
       nota(tt(`Su Booking o Airbnb trovi un prezzo più basso? Mandaci lo screenshot: togliamo il ${percento()} da quello.`, `Found a lower price on Booking or Airbnb? Send us a screenshot and we will take ${percento()} off that one.`), 'preventivo-nota'),
       nota(tt(`Prezzo diretto con ${incluso(p)}. Riferimento: tariffa Airbnb${p.colazione ? ', colazione come su Booking' : ''}. Preventivo da confermare su WhatsApp.`, `Direct price with ${incluso(p)}. Reference: Airbnb rate${p.colazione ? ', breakfast as on Booking' : ''}. Quote to be confirmed on WhatsApp.`), 'preventivo-nota')
     );
@@ -190,7 +190,7 @@ if (typeof document !== 'undefined') (() => {
       tt(`- Soggiorno, ${incluso(p)}: `, `- Stay, ${incluso(p)}: `) + euro(p.soggiorno),
       tt(`- Tassa di soggiorno (${testoPersone(p.paganti)}): `, `- City tax (${testoPersone(p.paganti)}): `) + euro(p.tassa),
       tt('- Totale: ', '- Total: ') + euro(p.totale),
-      tt(`- Risparmio prenotando diretto (${percento()}): `, `- Saving by booking direct (${percento()}): `) + euro(p.risparmio)
+      tt(`- Risparmio con prenotazione diretta (${percento()}): `, `- Saving by booking direct (${percento()}): `) + euro(p.risparmio)
     ];
   };
 
