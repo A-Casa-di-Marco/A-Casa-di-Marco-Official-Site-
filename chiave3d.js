@@ -253,7 +253,7 @@ window.chiave3d = (cancello) => {
   const giro = (t) => {
     if (!tela.isConnected) return;
     if (aperta !== null && ora - aperta > 3.4) { tela.remove(); return; }
-    if (!io.ferma) avanza(prima ? Math.min((t - prima) / 1000, .05) : 1 / 60);
+    if (!io.ferma) avanza(prima ? Math.min((t - prima) / 1000, .25) : 1 / 60);
     prima = t;
     requestAnimationFrame(giro);
   };

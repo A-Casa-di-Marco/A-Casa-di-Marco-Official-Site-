@@ -9,11 +9,11 @@
 
   const locale = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const query = new URLSearchParams(location.search);
-  // solo in locale: ?chiave=17 dà un numero finto, ?chiave&contatore=http://... prova un contatore
+  // solo in locale: ?chiave=17 dà un numero finto (con &presa risulta già presa), ?chiave&contatore=http://... prova un contatore
   const contatore = locale && query.get('contatore') || CALENDAR_FEED_URL;
   const finta = locale && query.has('chiave') && !query.has('contatore');
-  const leggi = () => { try { return localStorage.getItem('chiave'); } catch (e) { return null; } };
-  const esaurite = () => { try { return Number(localStorage.getItem('chiaviFinite')) >= TOTALE; } catch (e) { return false; } };
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; // chi riduce le animazioni ha la chiave ferma e una dissolvenza
+  const leggi = () => { if (finta) return query.has('presa') ? query.get('chiave') || '17' : null; try { return localStorage.getItem('chiave'); } catch (e) { return null; } };
   const chiedi = (parametri, limite) => new Promise((ok, no) => {
     const nome = 'chiave_' + Math.random().toString(36).slice(2), s = document.createElement('script');
     const chiudi = () => { clearTimeout(scade); s.remove(); window[nome] = () => {}; };
@@ -37,7 +37,7 @@
 
   window.chiaveDiCasa = {
     attesa: ATTESA,
-    offerta: finta || (locale ? query.has('contatore') : ATTIVO) && !leggi() && !esaurite(),
+    offerta: finta || (locale ? query.has('contatore') : ATTIVO), // la chiave c'è a ogni visita, anche per chi l'ha già presa
     presa: false,
     prepara(cancello, apri, fine) {
       cancello.removeAttribute('aria-hidden');
@@ -46,19 +46,19 @@
       prepara();
       anta.insertAdjacentHTML('beforeend', '<img class="serratura" src="assets/serratura.svg" alt=""><button type="button" class="chiave"><img src="assets/chiave-biglietto.svg?v=3" alt=""></button><p class="chiave-invito"></p>');
       const chiave = anta.querySelector('.chiave'), invito = anta.querySelector('.chiave-invito');
-      invito.textContent = tt('C’è una chiave per te. Toccala!', 'There’s a key for you. Tap it!');
+      const mia = leggi();
+      let toccata = false;
+      invito.textContent = mia ? tt('Ecco la tua chiave. Toccala!', 'Here’s your key. Tap it!') : tt('C’è una chiave per te. Toccala!', 'There’s a key for you. Tap it!');
       chiave.setAttribute('aria-label', tt('Prendi la chiave e apri il cancello', 'Take the key and open the gate'));
-      // la chiave si vede subito; se intanto il contatore dice che sono finite, lo si spiega e si entra
-      disponibili.then((si) => { if (!si && !this.presa && !document.documentElement.classList.contains('entrato')) { avvisa(cancello, finite()); apri(); } });
       // vale un tocco ovunque sul cancello, così nessuno perde la chiave per un dito fuori posto
       cancello.addEventListener('click', async () => {
-        if (this.presa || document.documentElement.classList.contains('entrato')) return;
-        this.presa = true;
+        if (toccata || document.documentElement.classList.contains('entrato')) return;
+        toccata = this.presa = true;
+        if (mia) avvisa(cancello, tt(`Hai già preso la tua chiave: è la n. ${mia}. Che bello rivederti!`, `You already have your key: it’s no. ${mia}. Lovely to see you again!`));
         cancello.classList.add('gira');
-        const [numero] = await Promise.all([assegna().catch(() => undefined), this.scena ? this.scena.prendi() : new Promise((ok) => setTimeout(ok, 500))]);
-        if (!numero) {
-          if (numero === null) segnaFinite();
-          avvisa(cancello, numero === null ? finite() : tt('Non riesco a darti la chiave adesso. Riprova domani!', 'I can’t give you the key right now. Try again tomorrow!'));
+        const [numero] = await Promise.all([mia || assegna().catch(() => undefined), new Promise((ok) => { if (this.scena) this.scena.prendi().then(ok); setTimeout(ok, this.scena ? 4500 : 500); })]); // telefono lento: si apre comunque
+        if (mia || !numero) {
+          if (!mia) avvisa(cancello, numero === null ? finite() : tt('Non riesco a darti la chiave adesso. Riprova tra poco!', 'I can’t give you the key right now. Try again in a little while!'));
           this.presa = false; apri(); return;
         }
         if (!finta) { try { localStorage.setItem('chiave', numero); } catch (e) {} }
@@ -67,14 +67,11 @@
         biglietto(cancello, numero, fine);
       });
       // la scena 3D prende il posto delle immagini; senza WebGL resta la chiave disegnata
-      return anta.querySelector('.serratura').decode().then(() => { this.scena = window.chiave3d && chiave3d(cancello); }).catch(() => {}).then(() => { if (!this.scena) cancello.classList.add('senza-3d'); });
+      return anta.querySelector('.serratura').decode().then(() => { this.scena = !calmo && window.chiave3d && chiave3d(cancello); }).catch(() => {}).then(() => { if (!this.scena) cancello.classList.add('senza-3d'); });
     }
   };
 
-  const finite = () => tt(`Le ${TOTALE} chiavi sono appena finite. Entra lo stesso, sei il benvenuto!`, `All ${TOTALE} keys have just gone. Come on in anyway, you’re welcome!`);
-  // chi ha già saputo che sono finite non rivede l'invito, a meno che il totale non aumenti
-  const segnaFinite = () => { try { localStorage.setItem('chiaviFinite', TOTALE); } catch (e) {} };
-  const disponibili = finta || !window.chiaveDiCasa.offerta ? Promise.resolve(true) : chiedi({ chiave: 'stato' }, 8000).then((d) => { if (d.rimaste > 0) return true; segnaFinite(); return false; }, () => true);
+  const finite = () => tt(`Le ${TOTALE} chiavi sono già state prese tutte. Entra lo stesso, sei il benvenuto!`, `All ${TOTALE} keys have already been taken. Come on in anyway, you’re welcome!`);
 
   function avvisa(cancello, testo) {
     const p = document.createElement('p');
@@ -110,7 +107,7 @@
     salva.textContent = condivide ? tt('Salva o condividi', 'Save or share') : tt('Salva la chiave', 'Save the key');
     entra.textContent = tt('Entra in casa', 'Come on in');
     const pezzi = prepara();
-    const [[chiave, logo]] = await Promise.all([Promise.race([pezzi, new Promise((ok) => setTimeout(ok, 5000, []))]), new Promise((ok) => setTimeout(ok, 3400))]);
+    const [[chiave, logo]] = await Promise.all([Promise.race([pezzi, new Promise((ok) => setTimeout(ok, 5000, []))]), new Promise((ok) => setTimeout(ok, calmo ? 900 : 3400))]);
     disegna(tela, numero, chiave, logo);
     const resto = [...document.body.children].filter((e) => e !== cancello && !e.inert);
     resto.forEach((e) => { e.inert = true; });

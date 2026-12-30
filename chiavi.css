@@ -45,3 +45,11 @@ html:not(.entrato) .cancello .tela3d { outline: 2px solid #26352f; }
 @keyframes arriva { from { opacity: 0; transform: translateY(60px) rotate(-5deg) scale(.8); } }
 .entrato .cancello.con-biglietto { animation: none; }
 .entrato .cancello.con-biglietto.saluta { animation: svanisci .6s ease-in-out both; }
+
+/* Chi ha chiesto meno animazioni: chiave ferma, il cancello sfuma sul giardino */
+@media (prefers-reduced-motion: reduce) {
+  .cancello .chiave, .cancello .chiave::before, .cancello .biglietto, .entrato .cancello .anta, .entrato .cancello .anta::after, .entrato .cancello .insegna, .entrato .cancello .giardino { animation: none !important; }
+  .entrato .cancello .scena { animation: svanisci .6s both !important; }
+  .festa .petalo { display: none; }
+  .chiave-avviso, .festa, .festa .sera, .festa .luce { opacity: 1; }
+}

@@ -102,11 +102,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>
-    // L'ingresso dal cancello appare una volta al giorno; ?cancello lo mostra di nuovo.
+    // Il cancello compare a ogni visita, non passando da una pagina all'altra del sito né con un link a una sezione.
+    // A sorpresa spenta (chiavi.js) cottage.js lo toglie a chi l'ha già visto oggi.
     // Se c'è, le sue foto partono per prime e i caratteri non bloccano la pagina (che è ancora coperta).
     (() => {
       let c = false;
-      try { c = (localStorage.getItem('cancello') !== new Date().toDateString() && !location.hash || /[?&](cancello|chiave)/.test(location.search)) && !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      const n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      const interna = document.referrer.startsWith(location.origin + '/') && !(n && n.type === 'reload');
+      c = !location.hash && !interna || /[?&](cancello|chiave)/.test(location.search);
       const link = (o) => document.head.append(Object.assign(document.createElement('link'), o));
       const caratteri = ['https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@500&display=swap', 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200'];
       if (c) {
@@ -121,8 +124,8 @@
   <link rel="stylesheet" href="cinematic.css?v=hero-suffix-1" />
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="extras.css?v=8" />
-  <link rel="stylesheet" href="cottage.css?v=23" />
-  <link rel="stylesheet" href="chiavi.css?v=6" />
+  <link rel="stylesheet" href="cottage.css?v=24" />
+  <link rel="stylesheet" href="chiavi.css?v=7" />
 </head>
 
 <body>
@@ -791,8 +794,8 @@
   <script src="cinematic.js?v=cottage-4"></script>
   <script src="extras.js?v=8" defer></script>
   <script src="stagioni.js?v=4" defer></script>
-  <script src="chiave3d.js?v=7" defer></script>
-<script src="chiavi.js?v=9" defer></script>
-  <script src="cottage.js?v=20" defer></script>
+  <script src="chiave3d.js?v=8" defer></script>
+<script src="chiavi.js?v=11" defer></script>
+  <script src="cottage.js?v=22" defer></script>
 </body>
 </html>

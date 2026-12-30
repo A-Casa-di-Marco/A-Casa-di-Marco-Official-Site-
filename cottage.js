@@ -16,16 +16,19 @@
   const aggiorna = []; // funzioni da rieseguire al cambio lingua
 
   /* ---------- CANCELLO ----------
-     L'anta gira sui cardini verso il giardino e la telecamera entra. Una volta al giorno. Parte da sola; tocco, scorrimento o tasto la anticipano. */
+     L'anta gira sui cardini verso il giardino e la telecamera entra. Parte da sola; tocco, scorrimento o tasto la anticipano.
+     Con la sorpresa delle chiavi compare a ogni visita e si apre toccando la chiave (o Esc); senza, una volta al giorno. */
   const cancello = $('cancello'), radice = document.documentElement;
   if (!cancello.hidden) {
     const chiave = window.chiaveDiCasa && chiaveDiCasa.offerta ? chiaveDiCasa : null; // sorpresa di lancio, in chiavi.js
     const fine = () => { cancello.remove(); radice.classList.remove('ingresso', 'entrato'); };
+    let vistoOggi = false, giardino;
+    try { vistoOggi = localStorage.getItem('cancello') === new Date().toDateString() && !/[?&]cancello/.test(location.search); } catch (e) {}
     const segnali = ['pointerdown', 'wheel', 'touchmove', 'keydown'];
     let partito = false;
     const entra = (e) => {
       if (partito) return;
-      if (chiave && e && (chiave.presa || e.type === 'pointerdown' || e.type === 'touchmove' || ['Tab', 'Shift', 'Enter', ' '].includes(e.key))) return;
+      if (chiave && e && (chiave.presa || e.key !== 'Escape')) return;
       partito = true;
       // foto non ancora arrivate: niente schermo vuoto, si passa subito al sito (e si riprova alla prossima visita)
       if (!cancello.classList.contains('pronto')) { segnali.forEach((t) => removeEventListener(t, entra)); cancello.remove(); radice.classList.remove('ingresso'); return; }
@@ -38,12 +41,14 @@
         else setTimeout(fine, 3900);
       });
     };
+    if (!chiave && (vistoOggi || calmo)) { fine(); } else {
     segnali.forEach((t) => addEventListener(t, entra, { passive: true }));
-    const foto = (i) => { i.loading = 'eager'; return i.decode(); };
+    // decode() a volte fallisce anche con la foto buona: conta che sia arrivata
+    const foto = (i) => { i.loading = 'eager'; return i.decode().catch(() => { if (!i.complete || !i.naturalWidth) throw new Error('foto'); }); };
     // prima la porta, poi il giardino che c'è dietro
     const porta = Promise.all([...cancello.querySelectorAll('.anta img')].map(foto));
-    const giardino = porta.then(() => { radice.classList.add('porta-pronta'); return foto(cancello.querySelector('.giardino')); }).catch(() => {});
-    const attesa = setTimeout(() => entra(), 2500); // connessione lenta: non far aspettare
+    giardino = porta.then(() => { radice.classList.add('porta-pronta'); return foto(cancello.querySelector('.giardino')); }).catch(() => {});
+    const attesa = setTimeout(() => entra(), chiave ? 15000 : 2500); // connessione lenta: per la chiave si aspetta di più, con il segno della casa che pulsa
     // bastano porta e insegna per cominciare; la chiave compare insieme a loro
     porta.then(() => !partito && chiave && chiave.prepara(cancello, () => entra(), fine)).then(() => {
       if (partito) return;
@@ -52,6 +57,7 @@
       if (!chiave) { setTimeout(entra, 1100); return; }
       setTimeout(() => { if (!chiave.presa) entra(); }, chiave.attesa);
     }, () => entra());
+    }
   }
 
   /* ---------- TRAMONTO DI OGGI A SALERNO (calcolato, nessun servizio esterno) ---------- */

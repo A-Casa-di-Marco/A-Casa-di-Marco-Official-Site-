@@ -15,6 +15,9 @@ main { padding-bottom: 0; }
    --porta è la larghezza dell'anta (alta 2,243 volte tanto): copre sempre tutta l'altezza dello schermo. */
 .cancello { --porta: max(min(100vw, 78vh), 44.8vh); position: fixed; inset: 0; z-index: 3000; overflow: hidden; background: var(--verde-dark); perspective: 150vh; }
 .cancello[hidden] { display: none; }
+/* connessione lenta: mentre arriva la porta pulsa il segno della casa */
+.cancello:not(.pronto)::before { content: ''; position: absolute; inset: 0; background: url("assets/logo-segno.svg") center / 84px no-repeat; opacity: 0; animation: attesa 1.8s ease-in-out .7s infinite; }
+@keyframes attesa { 50% { opacity: .9; } }
 /* finché la porta non è arrivata, le altre foto grandi non le rubano banda */
 .ingresso:not(.porta-pronta) .dopo-porta { display: none; }
 .cancello .giardino { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
