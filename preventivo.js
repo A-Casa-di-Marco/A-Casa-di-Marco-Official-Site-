@@ -5,7 +5,7 @@
 const TASSA_SOGGIORNO = 3;            // € a notte per persona
 const TASSA_ETA_MINIMA = 12;          // sotto i 12 anni non si paga
 const ETA_MINIMA_OSPITE = 2;          // Airbnb non conta gli infant come ospiti
-const SCONTO_PREDEFINITO = 0.15;      // usato nei testi se prezzi.json non è disponibile
+const SCONTO_PREDEFINITO = 0.20;      // usato nei testi se prezzi.json non è disponibile
 
 /* Supplemento colazione rilevato su Booking il 22/12/2026 confrontando le tariffe
    "Flessibile" e "Flessibile + Colazione". Booking non è leggibile in automatico:

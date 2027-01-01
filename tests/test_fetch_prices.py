@@ -45,13 +45,13 @@ class Prices(unittest.TestCase):
 
     def test_every_night_and_rules(self):
         data = self.check(FakeAirbnb())
-        self.assertEqual(data["regole"]["pulizie"], {"airbnb": 40, "sito": 34})
-        self.assertEqual(data["regole"]["pulizie_soggiorno_breve"], {"airbnb": 20, "sito": 17})
-        self.assertEqual(data["regole"]["ospite_extra_notte"], {"airbnb": 20, "sito": 17})
+        self.assertEqual(data["regole"]["pulizie"], {"airbnb": 40, "sito": 32})
+        self.assertEqual(data["regole"]["pulizie_soggiorno_breve"], {"airbnb": 20, "sito": 16})
+        self.assertEqual(data["regole"]["ospite_extra_notte"], {"airbnb": 20, "sito": 16})
         self.assertEqual(data["regole"]["ospiti_inclusi"], 2)
         self.assertEqual(data["regole"]["sconto_settimanale"], 0.08)
         for day in data["giorni"].values():
-            self.assertEqual(day["sito"], round(day["airbnb"] * 0.85))
+            self.assertEqual(day["sito"], round(day["airbnb"] * 0.80))
 
     def test_gaps_of_five_three_and_one_night(self):
         # libere 20-24 (5 notti), 26-28 (3), 30 (1: non vendibile con minimo 2)

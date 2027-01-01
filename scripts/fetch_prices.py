@@ -28,7 +28,7 @@ from pathlib import Path
 ROOM_ID = "1181843855745217150"
 OUTPUT = Path(__file__).resolve().parent.parent / "data" / "prezzi.json"
 DAYS = 180
-DISCOUNT = 0.15
+DISCOUNT = 0.20
 MAX_GUESTS = 5
 WORKERS = 3
 RETRIES = 3

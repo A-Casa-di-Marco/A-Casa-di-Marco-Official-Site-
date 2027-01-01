@@ -77,7 +77,7 @@
     'x.a9': 'We are in Salerno, at Via di Brignano Inferiore 69 (the hilly Brignano area). Directions and check-in details are sent before your arrival.',
     'x.q10': 'Will I get help during my stay?',
     'x.a10': 'Yes, before and during your stay we are on WhatsApp. You also receive the digital guide with our local tips.',
-    'x.offer': 'Book direct: 15% off the Airbnb price',
+    'x.offer': 'Book direct: 20% off the Airbnb price',
     'x.faqMore': 'Another question?', 'x.faqAsk': 'Message us on WhatsApp'
   });
   const refreshI18n = () => { applyLang(); };

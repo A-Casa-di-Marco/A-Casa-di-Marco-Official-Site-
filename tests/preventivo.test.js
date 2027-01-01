@@ -6,7 +6,7 @@ const { calcolaPreventivo } = require('../preventivo.js');
 const giorni = {};
 for (let i = 0; i < 40; i++) giorni[new Date(Date.UTC(2027, 2, 10 + i)).toISOString().slice(0, 10)] = { airbnb: 140, sito: 126, min: 2 };
 const prezzi = {
-  aggiornato: '2027-03-01T03:00:00Z', sconto: 0.15, giorni,
+  aggiornato: '2027-03-01T03:00:00Z', sconto: 0.20, giorni,
   regole: {
     ospiti_inclusi: 2, ospite_extra_notte: { airbnb: 20, sito: 18 }, notti_soggiorno_breve: 2,
     pulizie_soggiorno_breve: { airbnb: 20, sito: 18 }, pulizie: { airbnb: 40, sito: 36 },
@@ -18,20 +18,20 @@ const calcola = (a, p, adulti = 2, eta = [], colazione = false, quando = ora) =>
 
 test('3 notti, 2 adulti', () => {
   const r = calcola('2027-03-10', '2027-03-13');
-  assert.deepEqual([r.piattaforme, r.soggiorno, r.risparmio, r.tassa, r.totale], [460, 391, 69, 18, 409]);
+  assert.deepEqual([r.piattaforme, r.soggiorno, r.risparmio, r.tassa, r.totale], [460, 368, 92, 18, 386]);
 });
-test('15% esatto sul totale, esclusa la tassa, anche con prezzi non tondi', () => {
+test('20% esatto sul totale, esclusa la tassa, anche con prezzi non tondi', () => {
   const p = structuredClone(prezzi);
   Object.values(p.giorni).forEach((g) => { g.airbnb = 126; g.sito = 113; });
   const r = calcolaPreventivo(p, '2027-03-10', '2027-03-13', 4, [], false, ora);
-  assert.deepEqual([r.piattaforme, r.soggiorno, r.totale], [538, 457.3, 493.3]);
+  assert.deepEqual([r.piattaforme, r.soggiorno, r.totale], [538, 430.4, 466.4]);
 });
 test('colazione: 20% sulla base per 2 ospiti, +10 €/notte dal 4° ospite', () => {
   const supplemento = (adulti, eta) => calcola('2027-03-10', '2027-03-13', adulti, eta, true).colazione;
   assert.deepEqual([supplemento(1), supplemento(2), supplemento(3), supplemento(4), supplemento(5)], [92, 92, 92, 122, 152]);
   assert.equal(supplemento(3, [1]), 92); // sotto i 2 anni non conta
   const r = calcola('2027-03-10', '2027-03-13', 2, [], true);
-  assert.deepEqual([r.piattaforme, r.soggiorno, r.tassa, r.totale], [552, 469.2, 18, 487.2]);
+  assert.deepEqual([r.piattaforme, r.soggiorno, r.tassa, r.totale], [552, 441.6, 18, 459.6]);
 });
 test('2 notti: pulizie ridotte', () => assert.equal(calcola('2027-03-10', '2027-03-12').piattaforme, 300));
 test('ospiti extra e tassa per età: 1, 5 e 14 anni', () => {
